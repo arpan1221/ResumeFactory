@@ -1,7 +1,5 @@
 // Side panel inbox: lists recent queue jobs and links to artifacts.
 
-import { getSettings } from "./settings.js";
-
 const $ = (id) => document.getElementById(id);
 
 $("refresh").addEventListener("click", refresh);
@@ -79,14 +77,14 @@ function renderRow(job) {
 
 async function openArtifact(e, kind, id) {
   e.preventDefault();
-  const { serverUrl } = await getSettings();
-  // The server exposes artifacts under /jobs/<id>/<file>. URLs here mirror
-  // the structure persist.py writes; the server doesn't currently serve
-  // them, so this opens whatever static path you've wired up. For now,
-  // we just open the queue detail endpoint so the user gets at least JSON.
   const map = { pdf: "resume.pdf", cover: "cover_letter.pdf", bundle: "bundle.zip" };
-  const url = `${serverUrl.replace(/\/$/, "")}/jobs/${id}/${map[kind] || "resume.pdf"}`;
-  chrome.tabs.create({ url });
+  const filename = map[kind] || "resume.pdf";
+  const resp = await sendMessage({ type: "artifact", id, filename });
+  if (!resp.ok) {
+    showError(`Could not open ${filename}: ${resp.error}`);
+    return;
+  }
+  chrome.tabs.create({ url: resp.data.dataUrl });
 }
 
 function sendMessage(msg) {

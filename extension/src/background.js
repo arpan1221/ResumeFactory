@@ -45,6 +45,9 @@ chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
       } else if (msg?.type === "flush") {
         const data = await postFlush();
         sendResponse({ ok: true, data });
+      } else if (msg?.type === "artifact") {
+        const data = await fetchArtifact(msg.id, msg.filename);
+        sendResponse({ ok: true, data });
       } else {
         sendResponse({ ok: false, error: `unknown message type: ${msg?.type}` });
       }
@@ -96,6 +99,27 @@ async function getJob(id) {
 
 async function postFlush() {
   return api("/queue/flush", { method: "POST" });
+}
+
+async function fetchArtifact(id, filename) {
+  // Browser tab navigations can't carry the Bearer header, so fetch the
+  // bytes here (the extension can) and hand back a data: URL the caller
+  // can open in a new tab.
+  const { serverUrl, apiKey } = await getSettings();
+  if (!serverUrl || !apiKey) throw new Error("Server URL or API key not set.");
+  const resp = await fetch(
+    `${serverUrl.replace(/\/$/, "")}/jobs/${encodeURIComponent(id)}/${encodeURIComponent(filename)}`,
+    { headers: { authorization: `Bearer ${apiKey}` } },
+  );
+  if (!resp.ok) {
+    const text = await resp.text().catch(() => "");
+    throw new Error(`HTTP ${resp.status}: ${text.slice(0, 200)}`);
+  }
+  const blob = await resp.blob();
+  // Service workers can't create object URLs, so encode as data URL.
+  const buf = await blob.arrayBuffer();
+  const b64 = btoa(String.fromCharCode(...new Uint8Array(buf)));
+  return { dataUrl: `data:${blob.type || "application/octet-stream"};base64,${b64}`, size: buf.byteLength };
 }
 
 async function stashForRetry(payload) {
