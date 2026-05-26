@@ -1,116 +1,187 @@
-% =============================================================================
-% Resume LaTeX template for Arpan Nookala
-% =============================================================================
-%
-% IMPORTANT: This is a working scaffold. Replace with Arpan's actual
-% production template (the one he has refined over ten months of use)
-% before the system goes live. The structural rules below MUST be preserved:
-%
-%   - Font: 11pt
-%   - \setstretch{0.78} default (range 0.68 - 0.78)
-%   - Bullets: $\circ$
-%   - Layout: paracol two-column with right column 4.5cm for dates
-%   - Color: primaryColor RGB{0, 79, 144}
-%   - Spacing: topsep/parsep 0.06cm, itemsep 0.02cm
-%   - Margins: top/bottom ~0.3cm, left/right ~0.5cm
-%   - Education uses onecolentry with \hfill for date alignment
-%   - Must compile to ONE PAGE with pdflatex -interaction=nonstopmode
-%   - fontawesome5 and lmodern may not be available; have fallbacks ready
-%
-% This template is rendered with a CUSTOM Jinja2 environment because LaTeX
-% uses { and } as part of its syntax. Use these delimiters in this file:
-%
-%   <<variable>>      for variable substitution
-%   <% if x %><% endif %>   for control flow
-%   <# comment #>     for comments
-%
-% Default {{ }} and {% %} are NOT processed here.
-% =============================================================================
+% Canonical LaTeX template for Arpan Nookala's resume.
+% The resume generator must reproduce the preamble + environment definitions
+% below VERBATIM, then emit dense body content between %%% BODY START / END %%%.
+% Density target: 4-6 bullets per experience role; the page must be FULL.
 
-\documentclass[11pt,letterpaper]{article}
+\documentclass[10.75pt, letterpaper]{article}
 
+% Packages:
 \usepackage[
-    top=0.3cm,
-    bottom=0.3cm,
-    left=0.5cm,
-    right=0.5cm,
+    ignoreheadfoot,
+    top=0.25 cm,
+    bottom=0 cm,
+    left=0.5 cm,
+    right=0.5 cm,
+    footskip=1.0 cm,
 ]{geometry}
-
-\usepackage{setspace}
-\setstretch{0.78}
-
-\usepackage{xcolor}
-\definecolor{primaryColor}{RGB}{0, 79, 144}
-
-\usepackage[hidelinks]{hyperref}
-\hypersetup{
-    colorlinks=true,
-    urlcolor=primaryColor,
-    linkcolor=primaryColor,
-}
-
-\usepackage{paracol}
-\usepackage{enumitem}
-\setlist[itemize]{
-    leftmargin=*,
-    topsep=0.06cm,
-    parsep=0.06cm,
-    itemsep=0.02cm,
-    label={$\circ$},
-}
-
 \usepackage{titlesec}
-\titleformat{\section}{\large\bfseries\color{primaryColor}}{}{0pt}{}[\titlerule]
-\titlespacing*{\section}{0pt}{0.2cm}{0.1cm}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage[dvipsnames]{xcolor}
+\definecolor{primaryColor}{RGB}{0, 79, 144}
+\usepackage{enumitem}
+\usepackage{fontawesome5}
+\usepackage{amsmath}
+\usepackage[
+    pdftitle={Ganesharpan Annajirao Nookala's CV},
+    pdfauthor={Ganesharpan Annajirao Nookala},
+    pdfcreator={LaTeX},
+    colorlinks=true,
+    urlcolor=primaryColor
+]{hyperref}
+\usepackage{setspace}
+\setstretch{0.80}
+\usepackage[pscoord]{eso-pic}
+\usepackage{calc}
+\usepackage{bookmark}
+\usepackage{lastpage}
+\usepackage{changepage}
+\usepackage{paracol}
+\usepackage{ifthen}
+\usepackage{needspace}
+\usepackage{iftex}
 
+\ifPDFTeX
+    \input{glyphtounicode}
+    \pdfgentounicode=1
+    \usepackage[utf8]{inputenc}
+    \usepackage{lmodern}
+\fi
+
+% Settings
+\AtBeginEnvironment{adjustwidth}{\partopsep0pt}
 \pagestyle{empty}
+\setcounter{secnumdepth}{0}
+\setlength{\parindent}{0pt}
+\setlength{\topskip}{0pt}
+\setlength{\columnsep}{0cm}
 
-% Helper for the date-aligned two-column entries.
-% Argument is the right-column text (e.g. dates). LaTeX disallows `#1` in
-% the end-body of \newenvironment, so we stash it in \twocolarg during begin
-% and emit it in end.
-\newenvironment{twocolentry}[1]{%
-    \def\twocolarg{#1}%
-    \columnratio{0.7}\begin{paracol}{2}%
-}{%
-    \switchcolumn\raggedleft\twocolarg\end{paracol}%
+\makeatletter
+\let\ps@customFooterStyle\ps@plain
+\patchcmd{\ps@customFooterStyle}{\thepage}{
+    \color{gray}\textit{}
+}{}{}
+\makeatother
+\pagestyle{customFooterStyle}
+
+\titleformat{\section}{\needspace{4\baselineskip}\bfseries\large}{}{0pt}{}[\vspace{1pt}\titlerule]
+
+\titlespacing{\section}{
+    -1pt
+}{
+    0.20 cm
+}{
+    0.12 cm
 }
 
-\newenvironment{onecolentry}{%
-    \begin{flushleft}%
-}{%
-    \end{flushleft}%
+\renewcommand\labelitemi{$\circ$}
+\newenvironment{highlights}{
+    \begin{itemize}[
+        topsep=0.06 cm,
+        parsep=0.06 cm,
+        partopsep=0pt,
+        itemsep=0pt,
+        leftmargin=0.4 cm + 10pt
+    ]
+}{
+    \end{itemize}
 }
+
+\newenvironment{onecolentry}{
+    \begin{adjustwidth}{
+        0.2 cm + 0.00001 cm
+    }{
+        0.2 cm + 0.00001 cm
+    }
+}{
+    \end{adjustwidth}
+}
+
+\newenvironment{twocolentry}[2][]{
+    \onecolentry
+    \def\secondColumn{#2}
+    \setcolumnwidth{\fill, 4.5 cm}
+    \begin{paracol}{2}
+}{
+    \switchcolumn \raggedleft \secondColumn
+    \end{paracol}
+    \endonecolentry
+}
+
+\newenvironment{header}{
+    \setlength{\topsep}{0pt}\par\kern\topsep\centering\linespread{1.5}
+}{
+    \par\kern\topsep
+}
+
+\let\hrefWithoutArrow\href
+\renewcommand{\href}[2]{\hrefWithoutArrow{#1}{\ifthenelse{\equal{#2}{}}{ }{#2 }\raisebox{.15ex}{\footnotesize \faExternalLink*}}}
 
 \begin{document}
+    \newcommand{\AND}{\unskip
+        \cleaders\copy\ANDbox\hskip\wd\ANDbox
+        \ignorespaces
+    }
+    \newsavebox\ANDbox
+    \sbox\ANDbox{}
 
-% ================== HEADER ==================
-\begin{center}
-    {\Large\bfseries Arpan Nookala}\\[2pt]
-    Houston, TX $\cdot$
-    \href{mailto:arpan.nookala@rutgers.edu}{arpan.nookala@rutgers.edu} $\cdot$
-    732-470-6360\\
-    \href{https://linkedin.com/in/arpan-nookala}{linkedin.com/in/arpan-nookala} $\cdot$
-    \href{https://github.com/arpan1221}{github.com/arpan1221}
-\end{center}
+    %%% HEADER (reproduce verbatim; name + location + email + phone + LinkedIn + GitHub + Portfolio) %%%
+    \begin{header}
+        \textbf{\fontsize{16 pt}{16 pt}\selectfont Ganesharpan Annajirao Nookala}
 
-% ================== BODY (filled by the generator) ==================
-% The generator fills <<body_content>> with section content following the
-% archetype's section order. Each experience entry uses twocolentry for
-% date alignment.
-%
-% Example structure the generator might produce here:
-%
-% \section{Experience}
-%
-% \begin{twocolentry}{Aug 2024 -- Present}
-%     \textbf{First/Founding Full Stack AI Engineer}, Parcyl.ai \hfill Austin, TX
-% \end{twocolentry}
-% \begin{itemize}
-%     \item Architected ...
-%     \item Reduced ...
-% \end{itemize}
+        \vspace{0.15 cm}
 
-<<body_content>>
+        \normalsize
+        \mbox{{\color{black}\footnotesize\faMapMarker*}\hspace*{0.13cm}Texas, US (Open to relocate to Austin, TX / Urbandale, IA)}%
+        \kern 0.25 cm%
+        \AND%
+        \kern 0.25 cm%
+        \mbox{\hrefWithoutArrow{mailto:arpan.nookala@rutgers.edu}{\color{black}{\footnotesize\faEnvelope[regular]}\hspace*{0.13cm}arpan.nookala@rutgers.edu}}%
+        \kern 0.25 cm%
+        \AND%
+        \kern 0.25 cm%
+        \mbox{\hrefWithoutArrow{tel:+1-732-470-6390}{\color{black}{\footnotesize\faPhone*}\hspace*{0.13cm}+1 732-470-6390}}%
+        \kern 0.25 cm%
+        \AND%
+        \kern 0.25 cm%
+        \mbox{\href{https://www.linkedin.com/in/arpan-nookala/}{\color{black}{\footnotesize\faLinkedinIn}\hspace*{0.13cm}LinkedIn}}%
+        \kern 0.25 cm%
+        \AND%
+        \kern 0.25 cm%
+        \mbox{\href{https://github.com/arpan1221}{\color{black}{\footnotesize\faGithub}\hspace*{0.13cm}GitHub}}%
+        \kern 0.25 cm%
+        \AND%
+        \kern 0.25 cm%
+        \mbox{\href{https://v0-lego-f1-portfolio.vercel.app/}{\color{black}{\footnotesize\faGlobe}\hspace*{0.13cm}Portfolio}}%
+    \end{header}
+
+    %%% BODY START %%%
+    % Fill in the sections below using retrieved experience chunks. Section order
+    % comes from the archetype playbook. Density target: 4-6 bullets per role,
+    % 1-2 lines each. The page MUST be full; if you stop at ~3/4 page you have
+    % under-written. Sections to consider, in typical order:
+    %
+    %   \section{Education}
+    %   \section{Technical Skills}
+    %   \section{Experience}    -- 2 or 3 roles with twocolentry + onecolentry+itemize
+    %   \section{Projects}      -- 2 projects with same structure
+    %   \section{Publications}  -- only if room and JD-relevant
+    %
+    % Each role/project entry pattern:
+    %
+    %   \begin{twocolentry}{\textit{<date range>}}
+    %       \textbf{<title>}
+    %
+    %       \textit{<company or org>}
+    %   \end{twocolentry}
+    %   \begin{onecolentry}
+    %   \begin{itemize}
+    %       \item ...
+    %       \item ...
+    %   \end{itemize}
+    %   \end{onecolentry}
+    %
+    %   \vspace{0.08 cm}
+    %%% BODY END %%%
 
 \end{document}

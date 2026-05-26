@@ -117,8 +117,17 @@ async function fetchArtifact(id, filename) {
   }
   const blob = await resp.blob();
   // Service workers can't create object URLs, so encode as data URL.
+  // Chunk the byte->string conversion: spreading 60k+ args into
+  // String.fromCharCode overflows the call stack ("Maximum call stack
+  // size exceeded" on multi-KB PDFs).
   const buf = await blob.arrayBuffer();
-  const b64 = btoa(String.fromCharCode(...new Uint8Array(buf)));
+  const bytes = new Uint8Array(buf);
+  const CHUNK = 0x8000;
+  let binary = "";
+  for (let i = 0; i < bytes.length; i += CHUNK) {
+    binary += String.fromCharCode.apply(null, bytes.subarray(i, i + CHUNK));
+  }
+  const b64 = btoa(binary);
   return { dataUrl: `data:${blob.type || "application/octet-stream"};base64,${b64}`, size: buf.byteLength };
 }
 

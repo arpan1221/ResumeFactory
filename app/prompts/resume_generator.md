@@ -67,16 +67,40 @@ Education is NEVER trimmed.
 
 # LaTeX template constraints
 
-You must produce output that compiles with the template below. Strict rules:
+You must produce output that compiles with the template below.
 
-- Font: 11pt
-- `\setstretch{0.78}` by default; tighten toward 0.68 only if needed to fit one page
-- Bullets: `$\circ$` (circle)
-- Layout: `paracol` two-column date alignment, right column 4.5cm
-- Color: `primaryColor` defined as `RGB{0, 79, 144}` for hyperlinks
-- Spacing: `topsep`/`parsep` 0.06cm, `itemsep` 0.02cm
-- Margins: top/bottom ~0.3cm, left/right ~0.5cm
-- Education block uses `onecolentry` with `\hfill` for date alignment
+**CRITICAL**: copy the preamble + environment definitions + header block from the
+template VERBATIM. Do not substitute simpler packages or omit `fontawesome5`,
+`paracol`, `needspace`, `eso-pic`, etc. Do not change the font size, `\setstretch`,
+margins, or `\titleformat` calls. The model's job is to fill the **body** between
+`%%% BODY START %%%` and `%%% BODY END %%%`, NOT to redesign the document.
+
+Specific constants you must keep:
+
+- Font: **10.75pt** (`\documentclass[10.75pt, letterpaper]{article}`)
+- `\setstretch{0.80}`
+- `fontawesome5` icons in the header (faMapMarker, faEnvelope, faPhone, faLinkedinIn, faGithub, faGlobe)
+- Header name is the full formal **"Ganesharpan Annajirao Nookala"** (NOT "Arpan Nookala")
+- Color: `primaryColor` `RGB{0, 79, 144}` for hyperlinks
+- Bullets via `\renewcommand\labelitemi{$\circ$}` and the `highlights` environment;
+  inside `onecolentry` you may use plain `itemize` (the template defines `\labelitemi`)
+- Section entries use `\begin{twocolentry}{<date>}...\end{twocolentry}` followed by
+  `\begin{onecolentry}\begin{itemize}...\end{itemize}\end{onecolentry}`
+- Insert `\vspace{0.08 cm}` between consecutive entries in the same section
+
+# Density target (FILL THE PAGE)
+
+A resume that occupies ~70% of the page is a FAILED resume. The page must be FULL.
+Targets:
+
+- 2-3 experience roles, each with **4-6 bullets**, each bullet 1-2 lines.
+- 1-2 projects, each with **3-5 bullets** of 1 line each.
+- Education section: 2 entries (Rutgers MS + SPIT BTech) with degree + GPA.
+- Technical Skills: 5-6 grouped categories on one line each (Programming, ML, etc.).
+- Publications: include 1-2 only if there's room after the above.
+
+If after writing all of the above the page is still under-filled, lengthen bullets
+to 2 lines and add more detail rather than padding with extra sections.
 
 # The LaTeX template (cached)
 
