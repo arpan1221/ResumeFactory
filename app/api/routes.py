@@ -8,10 +8,12 @@ from __future__ import annotations
 
 import asyncio
 import logging
+import re
 import uuid
 from typing import Annotated
 
 from fastapi import APIRouter, BackgroundTasks, Depends, Header, HTTPException, status
+from fastapi.responses import FileResponse
 
 from app.api.jobs import JobStore, get_job_store
 from app.config import Settings, get_settings
@@ -69,6 +71,31 @@ async def get_job(job_id: str, store: JobStore = Depends(get_job_store)) -> JobR
     if result is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, detail="job not found")
     return result
+
+
+_UUID_RE = re.compile(r"^[0-9a-fA-F-]{36}$")
+_ARTIFACT_ALLOWLIST = frozenset(
+    {"resume.tex", "resume.pdf", "cover_letter.tex", "cover_letter.pdf",
+     "answers.json", "bundle.zip", "metadata.json"}
+)
+
+
+@router.get("/jobs/{job_id}/{filename}", dependencies=[Depends(require_api_key)])
+async def get_artifact(
+    job_id: str,
+    filename: str,
+    settings: Settings = Depends(get_settings),
+) -> FileResponse:
+    """Serve a generated artifact file. Job_id must be a UUID; filename must
+    be in the allowlist — no traversal, no log files, no leaking other jobs."""
+    if not _UUID_RE.match(job_id):
+        raise HTTPException(status.HTTP_400_BAD_REQUEST, detail="invalid job_id")
+    if filename not in _ARTIFACT_ALLOWLIST:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, detail="artifact not allowed")
+    path = settings.output_dir / job_id / filename
+    if not path.exists() or not path.is_file():
+        raise HTTPException(status.HTTP_404_NOT_FOUND, detail="artifact not found")
+    return FileResponse(path)
 
 
 async def _run_job(job_id: str, payload: JobInput, store: JobStore) -> None:

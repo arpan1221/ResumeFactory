@@ -1,0 +1,32 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Resume Factory · Settings</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="options">
+    <main>
+      <h1>Resume Factory</h1>
+      <p class="muted">Point the extension at your server. Both fields are required.</p>
+      <form id="form">
+        <label>Server URL
+          <input id="serverUrl" type="url" placeholder="https://resume-factory.example.com" required />
+        </label>
+        <label>API key
+          <input id="apiKey" type="password" placeholder="RESUME_FACTORY_KEY from .env" required />
+        </label>
+        <label class="row">
+          <input id="notifyOnComplete" type="checkbox" />
+          Show a notification when a job finishes
+        </label>
+        <button type="submit">Save</button>
+        <span id="saved" hidden>Saved.</span>
+      </form>
+      <hr />
+      <button id="test">Test connection</button>
+      <div id="test-result" hidden></div>
+    </main>
+    <script type="module" src="options.js"></script>
+  </body>
+</html>

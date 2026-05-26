@@ -1,0 +1,30 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Queue this JD</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="popup">
+    <header>
+      <strong>Resume Factory</strong>
+      <a id="open-panel" href="#">Inbox</a>
+    </header>
+    <div id="error" class="error" hidden></div>
+    <div id="form">
+      <label>Notes (optional)
+        <textarea id="notes" rows="2" placeholder="Heard via referral; team is 8."></textarea>
+      </label>
+      <label class="row">
+        <input type="checkbox" id="priority" />
+        Priority (run now, skip batch)
+      </label>
+      <button id="queue-btn" type="button">Queue this JD</button>
+    </div>
+    <div id="status" hidden></div>
+    <footer>
+      <a id="open-options" href="#">Settings</a>
+    </footer>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>
