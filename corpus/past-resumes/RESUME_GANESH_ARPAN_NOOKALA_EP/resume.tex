@@ -1,0 +1,256 @@
+\documentclass[11pt, letterpaper]{article}
+
+% Packages:
+\usepackage[
+    ignoreheadfoot,
+    top=0.25 cm,
+    bottom=0 cm,
+    left=0.5 cm,
+    right=0.5 cm,
+    footskip=1.0 cm,
+]{geometry}
+\usepackage{titlesec}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage[dvipsnames]{xcolor}
+\definecolor{primaryColor}{RGB}{0, 79, 144}
+\usepackage{enumitem}
+\usepackage{fontawesome5}
+\usepackage{amsmath}
+\usepackage[
+    pdftitle={Ganesharpan Annajirao Nookala's CV},
+    pdfauthor={Ganesharpan Annajirao Nookala},
+    pdfcreator={LaTeX},
+    colorlinks=true,
+    urlcolor=primaryColor
+]{hyperref}
+\usepackage{setspace}
+\setstretch{0.80}
+\usepackage[pscoord]{eso-pic}
+\usepackage{calc}
+\usepackage{bookmark}
+\usepackage{lastpage}
+\usepackage{changepage}
+\usepackage{paracol}
+\usepackage{ifthen}
+\usepackage{needspace}
+\usepackage{iftex}
+
+\ifPDFTeX
+    \input{glyphtounicode}
+    \pdfgentounicode=1
+    \usepackage[utf8]{inputenc}
+    \usepackage{lmodern}
+\fi
+
+% Settings
+\AtBeginEnvironment{adjustwidth}{\partopsep0pt}
+\pagestyle{empty}
+\setcounter{secnumdepth}{0}
+\setlength{\parindent}{0pt}
+\setlength{\topskip}{0pt}
+\setlength{\columnsep}{0cm}
+
+\makeatletter
+\let\ps@customFooterStyle\ps@plain
+\patchcmd{\ps@customFooterStyle}{\thepage}{
+    \color{gray}\textit{}
+}{}{} 
+\makeatother
+\pagestyle{customFooterStyle}
+
+\titleformat{\section}{\needspace{4\baselineskip}\bfseries\large}{}{0pt}{}[\vspace{1pt}\titlerule]
+
+\titlespacing{\section}{
+    -1pt
+}{
+    0.20 cm
+}{
+    0.12 cm
+}
+
+\renewcommand\labelitemi{$\circ$}
+\newenvironment{highlights}{
+    \begin{itemize}[
+        topsep=0.06 cm,
+        parsep=0.06 cm,
+        partopsep=0pt,
+        itemsep=0pt,
+        leftmargin=0.4 cm + 10pt
+    ]
+}{
+    \end{itemize}
+}
+
+\newenvironment{onecolentry}{
+    \begin{adjustwidth}{
+        0.2 cm + 0.00001 cm
+    }{
+        0.2 cm + 0.00001 cm
+    }
+}{
+    \end{adjustwidth}
+}
+
+\newenvironment{twocolentry}[2][]{
+    \onecolentry
+    \def\secondColumn{#2}
+    \setcolumnwidth{\fill, 4.5 cm}
+    \begin{paracol}{2}
+}{
+    \switchcolumn \raggedleft \secondColumn
+    \end{paracol}
+    \endonecolentry
+}
+
+\newenvironment{header}{
+    \setlength{\topsep}{0pt}\par\kern\topsep\centering\linespread{1.5}
+}{
+    \par\kern\topsep
+}
+
+\let\hrefWithoutArrow\href
+\renewcommand{\href}[2]{\hrefWithoutArrow{#1}{\ifthenelse{\equal{#2}{}}{ }{#2 }\raisebox{.15ex}{\footnotesize \faExternalLink*}}}
+
+\begin{document}
+    \newcommand{\AND}{\unskip
+        \cleaders\copy\ANDbox\hskip\wd\ANDbox
+        \ignorespaces
+    }
+    \newsavebox\ANDbox
+    \sbox\ANDbox{}
+
+    \begin{header}
+        \textbf{\fontsize{16 pt}{16 pt}\selectfont Ganesharpan Annajirao Nookala}
+
+        \vspace{0.15 cm}
+
+        \normalsize
+        \mbox{{\color{black}\footnotesize\faMapMarker*}\hspace*{0.13cm}Austin, TX}%
+        \kern 0.25 cm%
+        \AND%
+        \kern 0.25 cm%
+        \mbox{\hrefWithoutArrow{mailto:arpan.nookala@rutgers.edu}{\color{black}{\footnotesize\faEnvelope[regular]}\hspace*{0.13cm}arpan.nookala@rutgers.edu}}%
+        \kern 0.25 cm%
+        \AND%
+        \kern 0.25 cm%
+        \mbox{\hrefWithoutArrow{tel:+1-732-470-6390}{\color{black}{\footnotesize\faPhone*}\hspace*{0.13cm}+1 732-470-6390}}%
+        \kern 0.25 cm%
+        \AND%
+        \kern 0.25 cm%
+        \mbox{\href{https://www.linkedin.com/in/arpan-nookala/}{\color{black}{\footnotesize\faLinkedinIn}\hspace*{0.13cm}LinkedIn}}%
+        \kern 0.25 cm%
+        \AND%
+        \kern 0.25 cm%
+        \mbox{\href{https://github.com/arpan1221}{\color{black}{\footnotesize\faGithub}\hspace*{0.13cm}GitHub}}%
+    \end{header}
+
+    \section{Education}
+    \begin{twocolentry}{\textit{Sep 23 – May 25}}
+        \textbf{Rutgers University} – New Brunswick, NJ
+        
+        \textit{Master of Science in Statistics and Data Science, GPA 3.8/4.0}
+    \end{twocolentry}
+    \vspace{0.06cm}
+    \begin{twocolentry}{\textit{Aug 19 – Jun 23}}
+        \textbf{Sardar Patel Institute of Technology} – Mumbai, India
+    \end{twocolentry}
+    \begin{onecolentry}
+        \textit{Bachelor of Technology in Electronics Engineering, Minor in Computer Engineering, GPA: 8.81/10}
+    \end{onecolentry}
+
+    \section{Technical Skills}
+    \begin{onecolentry}
+    \textbf{Machine Learning:} PyTorch, TensorFlow, Scikit-learn, XGBoost, Deep Learning, Traditional ML (Regression, Classification, Clustering) \\
+    \textbf{Generative AI \& LLMs:} RAG Pipelines, Prompt Engineering, LangChain, Agentic AI Systems, Model Fine-tuning \\
+    \textbf{Programming \& Tools:} Python (Pandas, NumPy, FastAPI), SQL, Spark, Git/GitHub, REST APIs, Microservices \\
+    \textbf{Cloud \& Production ML:} AWS, GCP, Docker, Kubernetes, CI/CD, Model Deployment, MLOps, Model Monitoring \\
+    \textbf{Data Engineering:} Apache Spark, PostgreSQL, PostGIS, BigQuery, Vector Databases, ETL Pipelines
+    \end{onecolentry}
+
+    \section{Experience}
+    \begin{twocolentry}{\textit{Aug 25 - Present}}
+        \textbf{AI Engineer / Founding Engineer}
+        
+        \textit{Syndnet}
+    \end{twocolentry}
+    \begin{onecolentry}
+    \begin{itemize}
+        \item Designed and deployed end-to-end agentic AI system (ScoutGPT) using Python and microservices architecture, processing 10M+ real estate records through Generative AI workflows with LangChain orchestration
+        \item Built production RAG pipelines integrating LLMs with PostgreSQL+PostGIS databases, implementing prompt engineering strategies and semantic search for intelligent query understanding and recommendation generation
+        \item Developed autonomous query decomposition framework with 95\% accuracy through multi-agent coordination, enabling complex text-to-SQL transformations and natural language search capabilities
+        \item Implementing MLOps practices including model monitoring and deployment automation while fine-tuning open-source LLMs with labeled datasets to improve production model performance
+    \end{itemize}
+    \end{onecolentry}
+
+    \vspace{0.08 cm}
+
+    \begin{twocolentry}{\textit{Feb 24 - Present}}
+        \textbf{Machine Learning Research Assistant}
+        
+        \textit{Rutgers Urban and Civic Informatics Laboratory}
+    \end{twocolentry}
+    \begin{onecolentry}
+    \begin{itemize}
+        \item Built predictive models using PyTorch and TensorFlow with ensemble methods, improving prediction accuracy by 11.7 percentage points and achieving F1 score of 0.85 across 40,000+ geographic units
+        \item Developed distributed data processing pipelines using Apache Spark for TB-scale datasets for large scale hypothesis testing, also developed python modules for statistical algorithms to improve performance by 90\% utilizing numpy vectorized operations and parallelization
+        \item Designed model evaluation frameworks with hypothesis testing and performance measurement techniques, ensuring statistical rigor and reproducibility in model development and deployment
+    \end{itemize}
+    \end{onecolentry}
+
+    \vspace{0.08 cm}
+
+    \begin{twocolentry}{\textit{Jul 21 – Jul 22}}
+        \textbf{Data Science Intern}
+        
+        \textit{Google via DKSH Smollan}
+    \end{twocolentry}
+    \begin{onecolentry}
+        \begin{itemize}
+        \item Built production data pipelines for 100+ smartphone products using Python and SQL on Google Cloud Platform, implementing automated reporting systems and data quality validation frameworks
+        \item Created analytics dashboards using Looker Studio and integrated BigQuery to reduce load times by almost 50\%, led a team of junior analysts for timely project delivery
+    \end{itemize}
+    \end{onecolentry}
+
+    \section{Projects}
+    \begin{twocolentry}{\textit{Oct 24 – Dec 24}}
+        \textbf{Academic Paper Recommendation System} \href{https://github.com/arpan1221/Research_Paper_Recommendation_System}{GitHub}
+    \end{twocolentry}
+    \begin{onecolentry}
+    \begin{itemize}
+        \item Built end-to-end recommendation system processing 99,942 academic papers using Python, implementing ranking algorithms with TF-IDF, Sentence-BERT, and AllenAI-Specter embeddings achieving 78.9\% accuracy
+        \item Designed hybrid scoring framework combining category relevance, clustering similarity, and temporal factors with model evaluation techniques including Precision@k, Recall@k, and Mean Reciprocal Rank (MRR)
+        \item Developed production infrastructure with LanceDB vector database storage, Docker containerization, and Streamlit deployment with RAG integration for explainable recommendations
+    \end{itemize}
+    \end{onecolentry}
+
+    \vspace{0.08 cm}
+
+    \begin{twocolentry}{\textit{2025}}
+        \textbf{ChatMap - AI-Powered Conversational Geospatial Search} \href{https://github.com/arpan1221/ChatMap}{GitHub}
+    \end{twocolentry}
+    \begin{onecolentry}
+    \begin{itemize}
+        \item Built intelligent agent system using LangChain with Ollama (Llama 3.2) for natural language query classification and multi-step reasoning, processing complex location queries with automatic intent detection
+        \item Developed microservices architecture using Next.js, TypeScript, and Python FastAPI with vector database (Qdrant) for semantic memory, enabling personalized recommendations through user preference learning
+        \item Implemented prompt engineering strategies for contextual conversation management achieving sub-100ms vector search with automatic retry logic and execution metrics tracking
+    \end{itemize}
+    \end{onecolentry}
+
+    \section{Publications}
+    \begin{twocolentry}{\textit{Aug 23}}
+    \textbf{Deep Reinforcement Learning for Intelligent Traffic Control} \href{https://doi.org/10.1109/TENSYMP55890.2023.10223639}{IEEE TENSYMP}
+    \end{twocolentry}
+    \begin{onecolentry}
+        \textit{First-authored research applying deep learning to real-time optimization problems}
+    \end{onecolentry}
+    
+    \vspace{0.04 cm}
+    \begin{twocolentry}{\textit{Oct 22}}
+    \textbf{Deep Reinforcement Learning for Automated Stock Trading} \href{https://link.springer.com/chapter/10.1007/978-3-031-16564-1_18}{Springer ISMIS}
+    \end{twocolentry}
+    \begin{onecolentry}
+        \textit{Co-authored research on ML applications in financial prediction and recommendation}
+    \end{onecolentry}
+
+\end{document}

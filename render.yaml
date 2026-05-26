@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: resume-factory
+    runtime: docker
+    plan: starter  # change to 'free' if you accept cold starts
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /healthz
+    disk:
+      name: data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: VOYAGE_API_KEY
+        sync: false
+      - key: RESUME_FACTORY_KEY
+        sync: false
+      - key: CORPUS_REPO_URL
+        sync: false
+      - key: CORPUS_REPO_TOKEN
+        sync: false
+      - key: ATS_PASS_THRESHOLD
+        value: "85"
+      - key: MAX_REFINEMENT_PASSES
+        value: "1"
+      - key: LOG_LEVEL
+        value: INFO

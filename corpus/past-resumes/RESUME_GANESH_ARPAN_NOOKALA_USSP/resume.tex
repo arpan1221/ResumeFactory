@@ -1,0 +1,290 @@
+\documentclass[11pt, letterpaper]{article}
+% Packages:
+\usepackage[
+    ignoreheadfoot,
+    top=0.25 cm,
+    bottom=0 cm,
+    left=0.5 cm,
+    right=0.5 cm,
+    footskip=1.0 cm,
+]{geometry}
+\usepackage{titlesec}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage[dvipsnames]{xcolor}
+\definecolor{primaryColor}{RGB}{0, 79, 144}
+\usepackage{enumitem}
+\usepackage{fontawesome5}
+\usepackage{amsmath}
+\usepackage[
+    pdftitle={Ganesharpan Annajirao Nookala's CV},
+    pdfauthor={Ganesharpan Annajirao Nookala},
+    pdfcreator={LaTeX},
+    colorlinks=true,
+    urlcolor=primaryColor
+]{hyperref}
+\usepackage{setspace}
+\setstretch{0.80}
+\usepackage[pscoord]{eso-pic}
+\usepackage{calc}
+\usepackage{bookmark}
+\usepackage{lastpage}
+\usepackage{changepage}
+\usepackage{paracol}
+\usepackage{ifthen}
+\usepackage{needspace}
+\usepackage{iftex}
+
+\ifPDFTeX
+    \input{glyphtounicode}
+    \pdfgentounicode=1
+    \usepackage[utf8]{inputenc}
+    \usepackage{lmodern}
+\fi
+
+% Settings
+\AtBeginEnvironment{adjustwidth}{\partopsep0pt}
+\pagestyle{empty}
+\setcounter{secnumdepth}{0}
+\setlength{\parindent}{0pt}
+\setlength{\topskip}{0pt}
+\setlength{\columnsep}{0cm}
+
+\makeatletter
+\let\ps@customFooterStyle\ps@plain
+\patchcmd{\ps@customFooterStyle}{\thepage}{
+    \color{gray}\textit{}
+}{}{} 
+\makeatother
+\pagestyle{customFooterStyle}
+
+\titleformat{\section}{\needspace{4\baselineskip}\bfseries\large}{}{0pt}{}[\vspace{1pt}\titlerule]
+
+\titlespacing{\section}{
+    -1pt
+}{
+    0.16 cm
+}{
+    0.08 cm
+}
+
+\renewcommand\labelitemi{$\circ$}
+\newenvironment{highlights}{
+    \begin{itemize}[
+        topsep=0.06 cm,
+        parsep=0.06 cm,
+        partopsep=0pt,
+        itemsep=0pt,
+        leftmargin=0.4 cm + 10pt
+    ]
+}{
+    \end{itemize}
+}
+
+\newenvironment{onecolentry}{
+    \begin{adjustwidth}{
+        0.2 cm + 0.00001 cm
+    }{
+        0.2 cm + 0.00001 cm
+    }
+}{
+    \end{adjustwidth}
+}
+
+\newenvironment{twocolentry}[2][]{
+    \onecolentry
+    \def\secondColumn{#2}
+    \setcolumnwidth{\fill, 4.5 cm}
+    \begin{paracol}{2}
+}{
+    \switchcolumn \raggedleft \secondColumn
+    \end{paracol}
+    \endonecolentry
+}
+
+\newenvironment{header}{
+    \setlength{\topsep}{0pt}\par\kern\topsep\centering\linespread{1.5}
+}{
+    \par\kern\topsep
+}
+
+\let\hrefWithoutArrow\href
+\renewcommand{\href}[2]{\hrefWithoutArrow{#1}{\ifthenelse{\equal{#2}{}}{ }{#2 }\raisebox{.15ex}{\footnotesize \faExternalLink*}}}
+
+\begin{document}
+    \newcommand{\AND}{\unskip
+        \cleaders\copy\ANDbox\hskip\wd\ANDbox
+        \ignorespaces
+    }
+    \newsavebox\ANDbox
+    \sbox\ANDbox{}
+
+    \begin{header}
+        \textbf{\fontsize{16 pt}{16 pt}\selectfont Ganesharpan Annajirao Nookala}
+
+        \vspace{0.05 cm}
+
+        \normalsize
+        \mbox{{\color{black}\footnotesize\faMapMarker*}\hspace*{0.13cm}Austin, TX}%
+        \kern 0.25 cm%
+        \AND%
+        \kern 0.25 cm%
+        \mbox{\hrefWithoutArrow{mailto:arpan.nookala@rutgers.edu}{\color{black}{\footnotesize\faEnvelope[regular]}\hspace*{0.13cm}arpan.nookala@rutgers.edu}}%
+        \kern 0.25 cm%
+        \AND%
+        \kern 0.25 cm%
+        \mbox{\hrefWithoutArrow{tel:+1-732-470-6390}{\color{black}{\footnotesize\faPhone*}\hspace*{0.13cm}+1 732-470-6390}}%
+        \kern 0.25 cm%
+        \AND%
+        \kern 0.25 cm%
+        \mbox{\href{https://www.linkedin.com/in/arpan-nookala/}{\color{black}{\footnotesize\faLinkedinIn}\hspace*{0.13cm}LinkedIn}}%
+        \kern 0.25 cm%
+        \AND%
+        \kern 0.25 cm%
+        \mbox{\href{https://github.com/arpan1221}{\color{black}{\footnotesize\faGithub}\hspace*{0.13cm}GitHub}}%
+    \end{header}
+
+\vspace{0.06 cm}
+
+    \section{Technical Skills}
+    \begin{onecolentry}
+    \textbf{AI/ML:} PyTorch, TensorFlow, Scikit-learn, XGBoost, NLP, Classification, Recommendation Systems, A/B Testing \\
+    \textbf{LLMs \& Gen AI:} LangChain, LangGraph, Anthropic Claude, OpenAI API, RAG, Prompt Engineering, Multi-Agent Systems \\
+    \textbf{MLOps \& Cloud:} AWS (S3, ECS, MWAA), GCP (BigQuery), Langfuse, LangSmith, Grafana, Docker, Apache Spark \\
+    \textbf{Programming \& Data:} Python, SQL, TypeScript, R, FastAPI, SQLAlchemy, PostgreSQL, Snowflake, Feature Engineering \\
+    \textbf{Vector Databases:} Qdrant, LanceDB, pgvector (PostGIS)
+    \end{onecolentry}
+
+    \vspace{0.06 cm}
+    
+    \section{Professional Experience}
+
+    \begin{twocolentry}{\textit{Aug 2025 -- Present}}
+        \textbf{Full Stack AI Engineer}
+        
+        \textit{Parcyl.ai (formerly Syndnet) -- Austin, TX (Remote)}
+    \end{twocolentry}
+    \begin{onecolentry}
+    \begin{itemize}
+        \item Built \textbf{ScoutGPT}, a production LLM-powered platform using LangChain and LangGraph, integrating Anthropic Claude and OpenAI models for enterprise real estate intelligence across 200M+ row datasets
+        \item Designed \textbf{ETL pipelines} from Snowflake to S3 to Neon DB; built GIS workflows with \textbf{AWS MWAA} to enrich records with geospatial data
+        \item Developed production \textbf{RAG pipelines} with PostgreSQL, PostGIS, and Qdrant for conversational search over structured and geospatial data
+        \item Engineered intelligent \textbf{model routing} across LLM providers, reducing latency from 45--60s to 0.25s
+    \end{itemize}
+    \end{onecolentry}
+
+    \vspace{0.10 cm}
+
+    \begin{twocolentry}{\textit{Jan 2026 -- Present}}
+        \textbf{AI Applications Engineer}
+        
+        \textit{Cloud2 Labs -- Remote}
+    \end{twocolentry}
+    \begin{onecolentry}
+    \begin{itemize}
+        \item Developed \textbf{RouteLLM orchestration system} with FastAPI, routing queries across CPU/GPU models to optimize enterprise inference cost and latency
+        \item Built \textbf{model monitoring dashboards} with Langfuse, LangSmith, and Grafana tracking e2e latency, tokens, and TTFT; validated router selected optimal model \textbf{80\%} of the time
+    \end{itemize}
+    \end{onecolentry}
+
+    \vspace{0.10 cm}
+
+    \begin{twocolentry}{\textit{Feb 2024 -- Dec 2025}}
+        \textbf{Machine Learning Research Engineer}
+        
+        \textit{Rutgers Urban and Civic Informatics Laboratory -- New Brunswick, NJ}
+    \end{twocolentry}
+    \begin{onecolentry}
+    \begin{itemize}
+        \item Trained \textbf{deep hurdle models} with heterogeneous feature augmentation in PyTorch, improving accuracy from \textbf{55\% to 75\%} using focal loss and subspace tuning
+        \item Built domain-adaptive neural networks and \textbf{CTABGAN} generators with PyTorch and XGBoost across 40,000+ units
+        \item Developed \textbf{ML pipelines} with Apache Spark for TB-scale data preprocessing and feature engineering
+    \end{itemize}
+    \end{onecolentry}
+
+    \vspace{0.10 cm}
+
+    \begin{twocolentry}{\textit{Jul 2021 -- Jul 2022}}
+        \textbf{Data Scientist}
+        
+        \textit{Google via DKSH Smollan -- Mumbai, India}
+    \end{twocolentry}
+    \begin{onecolentry}
+        \begin{itemize}
+        \item Built automated \textbf{ML pipelines on GCP} using Python, SQL, and BigQuery for predictive analytics across \textbf{5,000+ products}, reducing dashboard load times by 50\%
+        \item Integrated AI-driven analytics into enterprise workflows, collaborating cross-functionally with product and engineering teams
+    \end{itemize}
+    \end{onecolentry}
+
+\vspace{0.06 cm}
+
+    \section{Projects}
+
+    \begin{twocolentry}{\textit{Dec 2025}}
+        \textbf{Foldex -- Multimodal RAG System} \href{https://github.com/arpan1221/foldex}{GitHub}
+    \end{twocolentry}
+    \begin{onecolentry}
+    \begin{itemize}
+        \item Built multimodal \textbf{RAG pipeline} with LangChain, FastAPI, and LanceDB, processing 10+ document formats with Docker deployment
+    \end{itemize}
+    \end{onecolentry}
+
+    \vspace{0.06 cm}
+
+    \begin{twocolentry}{\textit{Oct 2025}}
+        \textbf{ChatMap -- Multi-Agent Geospatial Search} \href{https://github.com/arpan1221}{GitHub}
+    \end{twocolentry}
+    \begin{onecolentry}
+    \begin{itemize}
+        \item Designed \textbf{multi-agent system} with LangChain and LangGraph using PostgreSQL + PostGIS and Qdrant vector database
+    \end{itemize}
+    \end{onecolentry}
+
+    \vspace{0.06 cm}
+
+    \begin{twocolentry}{\textit{Oct 2024 -- Dec 2024}}
+        \textbf{Academic Paper Recommendation System} \href{https://github.com/arpan1221/Research_Paper_Recommendation_System}{GitHub}
+    \end{twocolentry}
+    \begin{onecolentry}
+    \begin{itemize}
+        \item Built hybrid \textbf{recommendation system} for 99,942 papers using TF-IDF, Sentence-BERT, and ensemble methods, achieving 78.9\% accuracy
+    \end{itemize}
+    \end{onecolentry}
+
+\vspace{0.06 cm}
+
+    \section{Education}
+
+    \begin{twocolentry}{\textit{Sep 2023 -- May 2025}}
+        \textbf{Rutgers University} -- New Brunswick, NJ
+        
+        \textit{Master of Science in Statistics and Data Science, GPA 3.8/4.0}
+    \end{twocolentry}
+    
+    \vspace{0.06cm}
+    
+    \begin{twocolentry}{\textit{Aug 2019 -- Jun 2023}}
+        \textbf{Sardar Patel Institute of Technology} -- Mumbai, India
+        
+        \textit{Bachelor of Technology in Electronics Engineering, Minor in Computer Engineering, GPA: 8.81/10}
+    \end{twocolentry}
+
+\vspace{0.06 cm}
+
+    \section{Publications}
+    \begin{twocolentry}{\textit{Aug 2023}}
+    \textbf{Deep Reinforcement Learning based Intelligent Traffic Control} \href{https://doi.org/10.1109/TENSYMP55890.2023.10223639}{IEEE}
+    \end{twocolentry}
+    \begin{onecolentry}
+        \textit{First Author -- IEEE TENSYMP 2023 (Canberra, Australia)}
+    \end{onecolentry}
+    
+    \vspace{0.06 cm}
+    \begin{twocolentry}{\textit{Oct 2022}}
+    \textbf{Deep Reinforcement Learning for Automated Stock Trading} \href{https://link.springer.com/chapter/10.1007/978-3-031-16564-1_18}{Springer}
+    \end{twocolentry}
+    \begin{onecolentry}
+        \textit{Co-Author -- 26th Intl. Symposium on Methodologies for Intelligent Systems (Cosenza, Italy)}
+    \end{onecolentry}
+
+\end{document}

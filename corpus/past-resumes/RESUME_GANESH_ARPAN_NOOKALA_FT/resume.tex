@@ -1,0 +1,238 @@
+\documentclass[10.75pt, letterpaper]{article}
+
+% Packages:
+\usepackage[
+    ignoreheadfoot,
+    top=0.25 cm,
+    bottom=0 cm,
+    left=0.5 cm,
+    right=0.5 cm,
+    footskip=1.0 cm,
+]{geometry}
+\usepackage{titlesec}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage[dvipsnames]{xcolor}
+\definecolor{primaryColor}{RGB}{0, 79, 144}
+\usepackage{enumitem}
+\usepackage{fontawesome5}
+\usepackage{amsmath}
+\usepackage[
+    pdftitle={Ganesharpan Annajirao Nookala's CV},
+    pdfauthor={Ganesharpan Annajirao Nookala},
+    pdfcreator={LaTeX},
+    colorlinks=true,
+    urlcolor=primaryColor
+]{hyperref}
+\usepackage{setspace}
+\setstretch{0.9}
+\usepackage[pscoord]{eso-pic}
+\usepackage{calc}
+\usepackage{bookmark}
+\usepackage{lastpage}
+\usepackage{changepage}
+\usepackage{paracol}
+\usepackage{ifthen}
+\usepackage{needspace}
+\usepackage{iftex}
+
+\ifPDFTeX
+    \input{glyphtounicode}
+    \pdfgentounicode=1
+    \usepackage[utf8]{inputenc}
+    \usepackage{lmodern}
+\fi
+
+% Settings
+\AtBeginEnvironment{adjustwidth}{\partopsep0pt}
+\pagestyle{empty}
+\setcounter{secnumdepth}{0}
+\setlength{\parindent}{0pt}
+\setlength{\topskip}{0pt}
+\setlength{\columnsep}{0cm}
+
+\makeatletter
+\let\ps@customFooterStyle\ps@plain
+\patchcmd{\ps@customFooterStyle}{\thepage}{
+    \color{gray}\textit{}
+}{}{} 
+\makeatother
+\pagestyle{customFooterStyle}
+
+\titleformat{\section}{\needspace{4\baselineskip}\bfseries\large}{}{0pt}{}[\vspace{1pt}\titlerule]
+
+\titlespacing{\section}{
+    -1pt
+}{
+    0.3 cm
+}{
+    0.2 cm
+}
+
+\renewcommand\labelitemi{$\circ$}
+\newenvironment{highlights}{
+    \begin{itemize}[
+        topsep=0.10 cm,
+        parsep=0.10 cm,
+        partopsep=0pt,
+        itemsep=0pt,
+        leftmargin=0.4 cm + 10pt
+    ]
+}{
+    \end{itemize}
+}
+
+\newenvironment{onecolentry}{
+    \begin{adjustwidth}{
+        0.2 cm + 0.00001 cm
+    }{
+        0.2 cm + 0.00001 cm
+    }
+}{
+    \end{adjustwidth}
+}
+
+\newenvironment{twocolentry}[2][]{
+    \onecolentry
+    \def\secondColumn{#2}
+    \setcolumnwidth{\fill, 4.5 cm}
+    \begin{paracol}{2}
+}{
+    \switchcolumn \raggedleft \secondColumn
+    \end{paracol}
+    \endonecolentry
+}
+
+\newenvironment{header}{
+    \setlength{\topsep}{0pt}\par\kern\topsep\centering\linespread{1.5}
+}{
+    \par\kern\topsep
+}
+
+\let\hrefWithoutArrow\href
+\renewcommand{\href}[2]{\hrefWithoutArrow{#1}{\ifthenelse{\equal{#2}{}}{ }{#2 }\raisebox{.15ex}{\footnotesize \faExternalLink*}}}
+
+\begin{document}
+    \newcommand{\AND}{\unskip
+        \cleaders\copy\ANDbox\hskip\wd\ANDbox
+        \ignorespaces
+    }
+    \newsavebox\ANDbox
+    \sbox\ANDbox{}
+
+    \begin{header}
+        \textbf{\fontsize{16 pt}{16 pt}\selectfont Ganesh Arpan Nookala}
+
+        \vspace{0.15 cm}
+
+        \normalsize
+        
+        \mbox{\hrefWithoutArrow{mailto:arpan.nookala@rutgers.edu}{\color{black}{\footnotesize\faEnvelope[regular]}\hspace*{0.13cm}arpan.nookala@rutgers.edu}}%
+        \kern 0.25 cm%
+        \AND%
+        \kern 0.25 cm%
+        \mbox{\hrefWithoutArrow{tel:+1-732-470-6390}{\color{black}{\footnotesize\faPhone*}\hspace*{0.13cm}+1 732-470-6390}}%
+        \kern 0.25 cm%
+        \AND%
+        \kern 0.25 cm%
+        \mbox{\href{https://www.linkedin.com/in/arpan-nookala/}{\color{black}{\footnotesize\faLinkedinIn}\hspace*{0.13cm}LinkedIn}}%
+        \kern 0.25 cm%
+        \AND%
+        \kern 0.25 cm%
+        \mbox{\href{https://github.com/arpannookala12}{\color{black}{\footnotesize\faGithub}\hspace*{0.13cm}GitHub}}%
+        \kern 0.25 cm%
+        \AND%
+        \kern 0.25 cm%
+        \mbox{\href{https://v0-lego-f1-portfolio.vercel.app/}{\color{black}{\footnotesize\faGlobe}\hspace*{0.13cm}Portfolio}}%
+    \end{header}
+    
+    \section{Technical Skills}
+    \begin{itemize}[leftmargin=*]
+        \item \textbf{Spatial AI \& Analytics:} \textbf{Spatial Microsimulation}, \textbf{Geospatial Data Processing}, Small Area Estimation, \textbf{Geographic Information Systems (GIS)}, QGIS, Leaflet
+        \item \textbf{LLM \& Natural Language Processing:} \textbf{Fine-tuned SBERT}, TF-IDF, \textbf{Natural Language SQL}, Conversational Interfaces, Semantic Search, Vector Embeddings
+        \item \textbf{Machine Learning \& AI:} \textbf{PyTorch, TensorFlow}, XGBoost, \textbf{Generative Adversarial Networks (GANs)}, Transfer Learning, Multi-modal Data Integration
+        \item \textbf{Programming \& Data Engineering:} \textbf{Python} (NumPy, Pandas, Scikit-learn), SQL, R, \textbf{Apache Spark}, Large-scale Data Processing, Performance Optimization
+       
+        \item \textbf{Production Systems:} Dashboard Development, Cloud Deployment, Git, Docker, Scalable ML Pipelines, Real-time Analytics
+    \end{itemize}
+    
+    \section{Experience}
+    \begin{twocolentry}{\textit{Feb 24 - Present}}
+        \textbf{Spatial AI Researcher \& Data Scientist}
+        
+        \textit{Rutgers Urban and Civic Informatics Laboratory}
+    \end{twocolentry}
+    \begin{onecolentry}
+        \begin{itemize}
+            \item Developing \textbf{advanced spatial microsimulation models} for Small Area Estimation across \textbf{40,000+ census block groups}, bridging spatial analytics with practical policy applications
+            \item Built \textbf{sophisticated spatial ML systems} using XGBoost (F1 score: 0.85) and \textbf{Conditional Tabular GANs} for synthetic population generation, enabling AI systems to understand complex spatial relationships
+            \item Engineered \textbf{6x performance improvements} in spatial algorithms through vectorized operations and distributed computing, optimizing geospatial data processing pipelines for large-scale applications
+            \item Integrated \textbf{multi-modal geospatial datasets} (ACS, HPS, CPS, PUMS) using advanced data fusion techniques, solving challenges in teaching LLMs to understand diverse spatial data formats
+            \item Created comprehensive \textbf{spatial visualizations and GIS-based analyses} using QGIS and Leaflet, developing automated mapping workflows for real-time spatial intelligence
+            \item Applied \textbf{natural language processing techniques} to spatial data interpretation, laying groundwork for conversational interfaces in geospatial analysis
+        \end{itemize}
+    \end{onecolentry}
+
+    \vspace{0.1 cm}
+
+    \begin{twocolentry}{\textit{Jul 21 – Jul 22}}
+        \textbf{Data Scientist \& Production Systems Engineer}
+        
+        \textit{Google via DKSH Smollan}
+    \end{twocolentry}
+    \begin{onecolentry}
+        \begin{itemize}
+            \item Built \textbf{scalable production dashboards} and analytics systems across 100+ products and 25 global markets, demonstrating expertise in deploying spatial intelligence at scale
+            \item Achieved \textbf{50\% performance improvement} in geospatial data processing through optimization and cloud infrastructure, establishing foundation for real-time spatial AI applications
+            \item Developed \textbf{automated data collection and processing workflows} with comprehensive quality control, creating robust pipelines essential for spatial AI model training
+            \item \textbf{Led cross-functional collaboration} with 5 team members, translating complex spatial analytics into actionable business insights for global stakeholders
+        \end{itemize}
+    \end{onecolentry>
+
+    \section{Spatial AI Projects}
+    \begin{twocolentry}{\textit{Dec 24 - Present}}
+        \textbf{Multi-Agent Spatial Intelligence Platform}
+    \end{twocolentry}
+    \begin{onecolentry}
+        \begin{itemize}
+            \item Developing \textbf{agentic AI system} for spatial reasoning using LangGraph and CrewAI, implementing LLM-powered agents for intelligent geospatial data orchestration and \textbf{natural language spatial query interface}
+        \end{itemize}
+    \end{onecolentry}
+
+    \begin{twocolentry}{\textit{Oct 24 – Dec 24}}
+        \textbf{Natural Language Processing System}
+    \end{twocolentry}
+    \begin{onecolentry}
+        \begin{itemize}
+            \item Built \textbf{recommendation engine using fine-tuned SBERT and TF-IDF}, achieving \textbf{78.9\% accuracy and F1 score of 79.64\%}, directly applicable to \textbf{natural language SQL capabilities}
+        \end{itemize}
+    \end{onecolentry}
+
+   
+
+    \section{Publications}
+    \begin{twocolentry}{\textit{Jul 22 – Aug 23}}
+        \textbf{Deep Reinforcement Learning based Intelligent Traffic Control} \href{https://ieeexplore.ieee.org/abstract/document/10223639}{Publication Link}
+        
+        \textit{First authored and presented at IEEE TENSYMP 2023 conference (Canberra, Australia)}
+    \end{twocolentry}
+    
+    \begin{twocolentry}{\textit{Jul 21 – Oct 22}}
+        \textbf{Deep Reinforcement Learning for Automated Stock Trading} \href{https://link.springer.com/chapter/10.1007/978-3-031-16564-1_18}{Publication Link}
+        
+        \textit{Second authored and presented at 26th International Symposium on Methodologies for Intelligent Systems (Cosenza, Italy)}
+    \end{twocolentry}
+
+    \section{Education}
+    \begin{twocolentry}{\textit{Sep 23 – May 25}}
+        \textbf{Rutgers University – New Brunswick, New Jersey}
+        
+        \textit{Master of Science in Data Science, GPA 3.8/4}
+    \end{twocolentry}
+    \begin{twocolentry}{\textit{Aug 19 – Jun 23}}
+        \textbf{Sardar Patel Institute of Technology – Mumbai, India}
+        
+        \textit{Bachelor of Technology in Electronics Engineering, Minor in Computer Engineering, GPA: 8.81/10}
+    \end{twocolentry}
+
+\end{document}

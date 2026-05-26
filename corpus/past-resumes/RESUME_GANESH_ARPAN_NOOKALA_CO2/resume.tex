@@ -1,0 +1,262 @@
+\documentclass[11pt, letterpaper]{article}
+% Packages:
+\usepackage[
+    ignoreheadfoot,
+    top=0.25 cm,
+    bottom=0 cm,
+    left=0.5 cm,
+    right=0.5 cm,
+    footskip=1.0 cm,
+]{geometry}
+\usepackage{titlesec}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage[dvipsnames]{xcolor}
+\definecolor{primaryColor}{RGB}{0, 79, 144}
+\usepackage{enumitem}
+\usepackage{fontawesome5}
+\usepackage{amsmath}
+\usepackage[
+    pdftitle={Ganesharpan Annajirao Nookala's CV},
+    pdfauthor={Ganesharpan Annajirao Nookala},
+    pdfcreator={LaTeX},
+    colorlinks=true,
+    urlcolor=primaryColor
+]{hyperref}
+\usepackage{setspace}
+\setstretch{0.80}
+\usepackage[pscoord]{eso-pic}
+\usepackage{calc}
+\usepackage{bookmark}
+\usepackage{lastpage}
+\usepackage{changepage}
+\usepackage{paracol}
+\usepackage{ifthen}
+\usepackage{needspace}
+\usepackage{iftex}
+
+\ifPDFTeX
+    \input{glyphtounicode}
+    \pdfgentounicode=1
+    \usepackage[utf8]{inputenc}
+    \usepackage{lmodern}
+\fi
+
+% Settings
+\AtBeginEnvironment{adjustwidth}{\partopsep0pt}
+\pagestyle{empty}
+\setcounter{secnumdepth}{0}
+\setlength{\parindent}{0pt}
+\setlength{\topskip}{0pt}
+\setlength{\columnsep}{0cm}
+
+\makeatletter
+\let\ps@customFooterStyle\ps@plain
+\patchcmd{\ps@customFooterStyle}{\thepage}{
+    \color{gray}\textit{}
+}{}{} 
+\makeatother
+\pagestyle{customFooterStyle}
+
+\titleformat{\section}{\needspace{4\baselineskip}\bfseries\large}{}{0pt}{}[\vspace{1pt}\titlerule]
+
+\titlespacing{\section}{
+    -1pt
+}{
+    0.16 cm
+}{
+    0.08 cm
+}
+
+\renewcommand\labelitemi{$\circ$}
+
+\newenvironment{onecolentry}{
+    \begin{adjustwidth}{
+        0.2 cm + 0.00001 cm
+    }{
+        0.2 cm + 0.00001 cm
+    }
+}{
+    \end{adjustwidth}
+}
+
+\newenvironment{twocolentry}[2][]{
+    \onecolentry
+    \def\secondColumn{#2}
+    \setcolumnwidth{\fill, 4.5 cm}
+    \begin{paracol}{2}
+}{
+    \switchcolumn \raggedleft \secondColumn
+    \end{paracol}
+    \endonecolentry
+}
+
+\newenvironment{header}{
+    \setlength{\topsep}{0pt}\par\kern\topsep\centering\linespread{1.5}
+}{
+    \par\kern\topsep
+}
+
+\let\hrefWithoutArrow\href
+\renewcommand{\href}[2]{\hrefWithoutArrow{#1}{\ifthenelse{\equal{#2}{}}{ }{#2 }\raisebox{.15ex}{\footnotesize \faExternalLink*}}}
+
+\begin{document}
+    \newcommand{\AND}{\unskip
+        \cleaders\copy\ANDbox\hskip\wd\ANDbox
+        \ignorespaces
+    }
+    \newsavebox\ANDbox
+    \sbox\ANDbox{}
+
+    \begin{header}
+        \textbf{\fontsize{16 pt}{16 pt}\selectfont Ganesharpan Annajirao Nookala}
+
+        \vspace{0.05 cm}
+
+        \normalsize
+        \mbox{{\color{black}\footnotesize\faMapMarker*}\hspace*{0.13cm}Austin, TX}%
+        \kern 0.25 cm%
+        \AND%
+        \kern 0.25 cm%
+        \mbox{\hrefWithoutArrow{mailto:arpan.nookala@rutgers.edu}{\color{black}{\footnotesize\faEnvelope[regular]}\hspace*{0.13cm}arpan.nookala@rutgers.edu}}%
+        \kern 0.25 cm%
+        \AND%
+        \kern 0.25 cm%
+        \mbox{\hrefWithoutArrow{tel:+1-732-470-6390}{\color{black}{\footnotesize\faPhone*}\hspace*{0.13cm}+1 732-470-6390}}%
+        \kern 0.25 cm%
+        \AND%
+        \kern 0.25 cm%
+        \mbox{\href{https://www.linkedin.com/in/arpan-nookala/}{\color{black}{\footnotesize\faLinkedinIn}\hspace*{0.13cm}LinkedIn}}%
+        \kern 0.25 cm%
+        \AND%
+        \kern 0.25 cm%
+        \mbox{\href{https://github.com/arpan1221}{\color{black}{\footnotesize\faGithub}\hspace*{0.13cm}GitHub}}%
+    \end{header}
+
+\vspace{0.06 cm}
+
+    \section{Technical Skills}
+    \begin{onecolentry}
+    \textbf{Programming \& Scripting:} Python, SQL, R, Spark, Git, Data Cleaning, ETL Pipelines, Process Automation \\
+    \textbf{Data Platforms:} Snowflake, PostgreSQL, BigQuery, AWS (S3, MWAA), Neon DB, Data Warehousing, Data Quality Management \\
+    \textbf{Visualization \& BI:} Looker, Grafana, Tableau, Power BI, matplotlib, Geospatial Visualization (PostGIS), Dashboard Design \\
+    \textbf{Analytics \& Methods:} Pandas, NumPy, Scikit-learn, Statistical Analysis, Predictive Modeling, Feature Engineering, Agile/Scrum
+    \end{onecolentry}
+
+    \vspace{0.06 cm}
+    
+    \section{Professional Experience}
+
+    \begin{twocolentry}{\textit{Jul 2021 -- Jul 2022}}
+        \textbf{Data Scientist}
+        
+        \textit{Google via DKSH Smollan -- Mumbai, India}
+    \end{twocolentry}
+    \begin{onecolentry}
+        \begin{itemize}
+        \item Automated \textbf{data pipelines} using Python, SQL, and BigQuery on GCP for analytics across \textbf{5,000+ smartphone and smart home products}, mining complex data from multiple sources and platforms to reduce dashboard load times by 50\%
+        \item Created reporting dashboards and \textbf{data visualizations in Looker}, partnering with business stakeholders to design metrics, KPIs, and self-service reporting frameworks that drove product strategy decisions
+        \item Enforced \textbf{data cleaning, validation, and quality checks} across varied data sources and structures; maintained data lineage, metadata, and technical documentation for production reporting systems
+        \item Collaborated cross-functionally with product and engineering teams in an \textbf{agile} environment, providing consultancy to translate business needs into analytical tools, techniques, and insights
+    \end{itemize}
+    \end{onecolentry}
+
+    \vspace{0.10 cm}
+
+    \begin{twocolentry}{\textit{Aug 2025 -- Present}}
+        \textbf{Founding AI Engineer}
+        
+        \textit{Parcyl.ai (formerly Syndnet) -- Austin, TX (Remote)}
+    \end{twocolentry}
+    \begin{onecolentry}
+    \begin{itemize}
+        \item Architected \textbf{ETL pipelines} ingesting data from \textbf{Snowflake} into S3 data lake, transforming and loading into Neon DB with data cleaning, validation, and \textbf{data quality management} enforced throughout each pipeline stage
+        \item Orchestrated GIS-specific \textbf{data workflows} using AWS MWAA to extract geospatial layer information and enrich property records, managing data lineage, metadata, and business definitions across diverse sources
+        \item Deployed production data platform processing \textbf{200M+ rows across 14 tables}, writing SQL and Python scripts to clean, standardize, and structure data for downstream analytics and \textbf{self-service querying} frameworks
+        \item Established \textbf{data access governance} patterns using SQLAlchemy ORM, AsyncPG, and role-based access controls, ensuring secure and well-managed data solutions across the application stack
+    \end{itemize}
+    \end{onecolentry}
+
+    \vspace{0.10 cm}
+
+    \begin{twocolentry}{\textit{Jan 2026 -- Present}}
+        \textbf{AI Applications Engineer}
+        
+        \textit{Cloud2 Labs -- Remote}
+    \end{twocolentry}
+    \begin{onecolentry}
+    \begin{itemize}
+        \item Instrumented \textbf{monitoring dashboards and reporting tools} using Langfuse, LangSmith, and Grafana to track performance metrics (latency, token usage, TTFT), enabling data-driven operational insights for enterprise clients
+        \item Constructed data pipelines and analysis tooling for inference systems using Python, FastAPI, and Docker, exploring and quickly adopting new open-source technologies to progress varied initiatives
+    \end{itemize}
+    \end{onecolentry}
+
+    \vspace{0.10 cm}
+
+    \begin{twocolentry}{\textit{Feb 2024 -- Dec 2025}}
+        \textbf{Machine Learning Research Engineer}
+        
+        \textit{Rutgers Urban and Civic Informatics Laboratory -- New Brunswick, NJ}
+    \end{twocolentry}
+    \begin{onecolentry}
+    \begin{itemize}
+        \item Automated \textbf{data pipelines} with Spark processing TB-scale datasets from varied sources, writing Python and SQL scripts to clean, transform, and standardize messy real-world data, reducing computation time by 80\%
+        \item Conducted exploratory data analysis on \textbf{geospatial datasets} across 40,000+ units using PostGIS, tracking performance metrics and documenting results with clear technical reports for interdisciplinary teams
+        \item Implemented statistical models in PyTorch and Scikit-learn with rigorous feature engineering and model validation, improving prediction accuracy from \textbf{55\% to 75\%} through iterative process improvement
+    \end{itemize}
+    \end{onecolentry}
+
+\vspace{0.06 cm}
+
+    \section{Projects}
+
+    \begin{twocolentry}{\textit{Dec 2025}}
+        \textbf{Foldex -- Document Processing \& Analytics System} \href{https://github.com/arpan1221/foldex}{GitHub}
+    \end{twocolentry}
+    \begin{onecolentry}
+    \begin{itemize}
+        \item Constructed data processing pipeline with Python, FastAPI, and LanceDB, processing 10+ unstructured document formats (PDFs, audio, images) with automated data validation, cleaning, and quality scripts
+    \end{itemize}
+    \end{onecolentry}
+
+    \vspace{0.06 cm}
+
+    \begin{twocolentry}{\textit{Oct 2025}}
+        \textbf{ChatMap -- Geospatial Data Analytics System} \href{https://github.com/arpan1221}{GitHub}
+    \end{twocolentry}
+    \begin{onecolentry}
+    \begin{itemize}
+        \item Designed analytics system using PostgreSQL + PostGIS for \textbf{geospatial data analysis and visualization} with Qdrant for unstructured data retrieval, combining and querying data from multiple sources and structures
+    \end{itemize}
+    \end{onecolentry}
+
+    \vspace{0.06 cm}
+
+    \begin{twocolentry}{\textit{Oct 2024 -- Dec 2024}}
+        \textbf{Academic Paper Recommendation System} \href{https://github.com/arpan1221/Research_Paper_Recommendation_System}{GitHub}
+    \end{twocolentry}
+    \begin{onecolentry}
+    \begin{itemize}
+        \item Engineered data processing and analysis system for 99,942 records using open-source tools (TF-IDF, Sentence-BERT, LanceDB) with iterative data cleaning and feature engineering, achieving 78.9\% accuracy
+    \end{itemize}
+    \end{onecolentry}
+
+\vspace{0.06 cm}
+
+    \section{Education}
+
+    \begin{twocolentry}{\textit{Sep 2023 -- May 2025}}
+        \textbf{Rutgers University} -- New Brunswick, NJ
+        
+        \textit{Master of Science in Statistics and Data Science, GPA 3.8/4.0}
+    \end{twocolentry}
+    
+    \vspace{0.06cm}
+    
+    \begin{twocolentry}{\textit{Aug 2019 -- Jun 2023}}
+        \textbf{Sardar Patel Institute of Technology} -- Mumbai, India
+        
+        \textit{Bachelor of Technology in Electronics Engineering, Minor in Computer Engineering, GPA: 8.81/10}
+    \end{twocolentry}
+
+\end{document}

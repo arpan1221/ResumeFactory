@@ -1,0 +1,10 @@
+{
+  "job_description": "We are looking for an AI Engineer to join our small team. You will own end-to-end development of LLM-powered features in production, working with LangChain, FastAPI, and Postgres. The ideal candidate has shipped agentic systems at startups, can navigate ambiguity, and is comfortable with both backend infrastructure and frontend integration. Must have experience reducing latency in production LLM systems and managing vector retrieval at scale. Bonus: experience with DuckDB, Snowflake, or similar OLAP systems.",
+  "questions": [
+    "Why are you interested in this role at our company?",
+    "Describe a time you reduced latency in a production system. What was the bottleneck, how did you diagnose it, and what was the impact?"
+  ],
+  "company": "Acme AI",
+  "role_title": "Senior AI Engineer",
+  "notes": "Heard about this role through a referral. They mentioned the team is 8 people and the engineering org is 3."
+}

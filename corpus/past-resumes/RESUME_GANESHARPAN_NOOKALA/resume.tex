@@ -1,0 +1,265 @@
+\documentclass[10.75pt, letterpaper]{article}
+
+% Packages:
+\usepackage[
+    ignoreheadfoot,
+    top=0.25 cm,
+    bottom=0 cm,
+    left=0.5 cm,
+    right=0.5 cm,
+    footskip=1.0 cm,
+]{geometry}
+\usepackage{titlesec}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage[dvipsnames]{xcolor}
+\definecolor{primaryColor}{RGB}{0, 79, 144}
+\usepackage{enumitem}
+\usepackage{fontawesome5}
+\usepackage{amsmath}
+\usepackage[
+    pdftitle={Ganesharpan Annajirao Nookala's CV},
+    pdfauthor={Ganesharpan Annajirao Nookala},
+    pdfcreator={LaTeX},
+    colorlinks=true,
+    urlcolor=primaryColor
+]{hyperref}
+\usepackage{setspace}
+\setstretch{0.80}
+\usepackage[pscoord]{eso-pic}
+\usepackage{calc}
+\usepackage{bookmark}
+\usepackage{lastpage}
+\usepackage{changepage}
+\usepackage{paracol}
+\usepackage{ifthen}
+\usepackage{needspace}
+\usepackage{iftex}
+
+\ifPDFTeX
+    \input{glyphtounicode}
+    \pdfgentounicode=1
+    \usepackage[utf8]{inputenc}
+    \usepackage{lmodern}
+\fi
+
+% Settings
+\AtBeginEnvironment{adjustwidth}{\partopsep0pt}
+\pagestyle{empty}
+\setcounter{secnumdepth}{0}
+\setlength{\parindent}{0pt}
+\setlength{\topskip}{0pt}
+\setlength{\columnsep}{0cm}
+
+\makeatletter
+\let\ps@customFooterStyle\ps@plain
+\patchcmd{\ps@customFooterStyle}{\thepage}{
+    \color{gray}\textit{}
+}{}{} 
+\makeatother
+\pagestyle{customFooterStyle}
+
+\titleformat{\section}{\needspace{4\baselineskip}\bfseries\large}{}{0pt}{}[\vspace{1pt}\titlerule]
+
+\titlespacing{\section}{
+    -1pt
+}{
+    0.20 cm
+}{
+    0.12 cm
+}
+
+\renewcommand\labelitemi{$\circ$}
+\newenvironment{highlights}{
+    \begin{itemize}[
+        topsep=0.06 cm,
+        parsep=0.06 cm,
+        partopsep=0pt,
+        itemsep=0pt,
+        leftmargin=0.4 cm + 10pt
+    ]
+}{
+    \end{itemize}
+}
+
+\newenvironment{onecolentry}{
+    \begin{adjustwidth}{
+        0.2 cm + 0.00001 cm
+    }{
+        0.2 cm + 0.00001 cm
+    }
+}{
+    \end{adjustwidth}
+}
+
+\newenvironment{twocolentry}[2][]{
+    \onecolentry
+    \def\secondColumn{#2}
+    \setcolumnwidth{\fill, 4.5 cm}
+    \begin{paracol}{2}
+}{
+    \switchcolumn \raggedleft \secondColumn
+    \end{paracol}
+    \endonecolentry
+}
+
+\newenvironment{header}{
+    \setlength{\topsep}{0pt}\par\kern\topsep\centering\linespread{1.5}
+}{
+    \par\kern\topsep
+}
+
+\let\hrefWithoutArrow\href
+\renewcommand{\href}[2]{\hrefWithoutArrow{#1}{\ifthenelse{\equal{#2}{}}{ }{#2 }\raisebox{.15ex}{\footnotesize \faExternalLink*}}}
+
+\begin{document}
+    \newcommand{\AND}{\unskip
+        \cleaders\copy\ANDbox\hskip\wd\ANDbox
+        \ignorespaces
+    }
+    \newsavebox\ANDbox
+    \sbox\ANDbox{}
+
+    \begin{header}
+        \textbf{\fontsize{16 pt}{16 pt}\selectfont Ganesharpan Annajirao Nookala}
+
+        \vspace{0.15 cm}
+
+        \normalsize
+        \mbox{{\color{black}\footnotesize\faMapMarker*}\hspace*{0.13cm}Texas, US}%
+        \kern 0.25 cm%
+        \AND%
+        \kern 0.25 cm%
+        \mbox{\hrefWithoutArrow{mailto:arpan.nookala@rutgers.edu}{\color{black}{\footnotesize\faEnvelope[regular]}\hspace*{0.13cm}arpan.nookala@rutgers.edu}}%
+        \kern 0.25 cm%
+        \AND%
+        \kern 0.25 cm%
+        \mbox{\hrefWithoutArrow{tel:+1-732-470-6390}{\color{black}{\footnotesize\faPhone*}\hspace*{0.13cm}+1 732-470-6390}}%
+        \kern 0.25 cm%
+        \AND%
+        \kern 0.25 cm%
+        \mbox{\href{https://www.linkedin.com/in/arpan-nookala/}{\color{black}{\footnotesize\faLinkedinIn}\hspace*{0.13cm}LinkedIn}}%
+        \kern 0.25 cm%
+        \AND%
+        \kern 0.25 cm%
+        \mbox{\href{https://github.com/arpan1221}{\color{black}{\footnotesize\faGithub}\hspace*{0.13cm}GitHub}}%
+        \kern 0.25 cm%
+        \AND%
+        \kern 0.25 cm%
+        \mbox{\href{https://v0-lego-f1-portfolio.vercel.app/}{\color{black}{\footnotesize\faGlobe}\hspace*{0.13cm}Portfolio}}%
+    \end{header}
+
+    \section{Education}
+    \begin{twocolentry}{\textit{Sep 23 – May 25}}
+        \textbf{Rutgers University} – New Brunswick, NJ
+        
+        \textit{Master of Science in Data Science, GPA 3.8/4.0}
+    \end{twocolentry}
+    \vspace{0.06cm}
+    \begin{twocolentry}{\textit{Aug 19 – Jun 23}}
+        \textbf{Sardar Patel Institute of Technology} – Mumbai, India
+    \end{twocolentry}
+    \begin{onecolentry}
+        \textit{Bachelor of Technology in Electronics Engineering, Minor in Computer Engineering, GPA: 8.81/10}
+    \end{onecolentry}
+
+    \section{Technical Skills}
+    \begin{onecolentry}
+    \textbf{Programming \& Statistical Analysis:} Python (Pandas, NumPy, Scikit-learn), SQL, R, Statistical Modeling, Hypothesis Testing \\
+    \textbf{Google Cloud Platform:} Cloud Functions, Cloud Run, BigQuery, Pub/Sub, Cloud Storage, Cloud Build, Google Cloud SDK \\
+    \textbf{AWS \& Infrastructure:} ECS/Fargate, RDS, S3, Lambda, CloudWatch, Application Load Balancer, VPC \\
+    \textbf{Data Engineering:} Apache Airflow (MWAA), ETL Pipelines, PostgreSQL+PostGIS, Apache Spark \\
+    \textbf{Machine Learning \& Analytics:} PyTorch, TensorFlow, XGBoost, A/B Testing, Time Series Analysis, Spatial Statistics \\
+    \textbf{Development Tools:} Docker, Terraform, JIRA, GitHub, CI/CD Pipelines, pytest, REST APIs, Matplotlib, Plotly
+    \end{onecolentry}
+
+    \section{Experience}
+    \begin{twocolentry}{\textit{Aug 25 - Present}}
+        \textbf{Founding ML Engineer}
+        
+        \textit{Syndnet}
+    \end{twocolentry}
+    \begin{onecolentry}
+    \begin{itemize}
+        \item Architected and deployed ScoutGPT real estate intelligence platform processing 10M+ property records using AWS ECS/Fargate, RDS PostgreSQL+PostGIS, and Application Load Balancer with auto-scaling capabilities
+        \item Built enterprise data infrastructure using Apache Airflow on AWS MWAA to orchestrate ETL pipelines processing property data with 99.9\% uptime and automated failure recovery
+        \item Designed scalable microservices architecture with FastAPI containerized on Docker, deployed via AWS CodePipeline with CloudWatch monitoring and S3-based artifact storage
+        \item Implemented statistical analysis framework using regression modeling and spatial statistics achieving 95\% query classification accuracy and $<$200ms response times
+    \end{itemize}
+    \end{onecolentry}
+
+    \vspace{0.08 cm}
+
+    \begin{twocolentry}{\textit{Feb 24 - Present}}
+        \textbf{Machine Learning Research Assistant}
+        
+        \textit{Rutgers Urban and Civic Informatics Laboratory}
+    \end{twocolentry}
+    \begin{onecolentry}
+    \begin{itemize}
+        \item Developed predictive models using PyTorch and TensorFlow, improving accuracy by 11.7 percentage points across 40,000+ geographic units through Moran's I spatial autocorrelation analysis
+        \item Built scalable data processing pipelines using Apache Spark on and also developed parallelized algorithms for known statistical methods reducing computation time by 93\% for TB-scale census datasets
+        \item Performed advanced statistical analysis including spatial autocorrelation testing and regression modeling, achieving F1 score of 0.85 in XGBoost classification models
+    \end{itemize}
+    \end{onecolentry}
+
+    \vspace{0.08 cm}
+
+    \begin{twocolentry}{\textit{Jul 21 – Jul 22}}
+        \textbf{Data Science Intern}
+        
+        \textit{Google via DKSH Smollan}
+    \end{twocolentry}
+    \begin{onecolentry}
+        \begin{itemize}
+        \item Built production microservices architecture for 5000+ smartphone and smart home products using Python Cloud Functions, Cloud Run, and Pub/Sub messaging on Google Cloud Platform
+        \item Developed pipelines using BigQuery SQL and Python for performance optimization, that improved system performance by 50\%
+        \item Designed automated reporting system with Cloud Functions triggered by Cloud Scheduler, generating statistical reports with confidence intervals and significance testing
+        \item Mentored 3 junior interns on GCP best practices, Python development, and statistical analysis techniques, leading code reviews and technical guidance sessions
+        \item Collaborated with cross-functional teams using monday.com for project management and GitHub for version control with comprehensive documentation
+    \end{itemize}
+    \end{onecolentry}
+
+    \section{Projects}
+    \begin{twocolentry}{\textit{2025}}
+        \textbf{ChatMap - Conversational Geospatial Search Application} \href{https://github.com/arpan1221/ChatMap}{GitHub}
+    \end{twocolentry}
+    \begin{onecolentry}
+    \begin{itemize}
+        \item Built production-ready conversational mapping application using Next.js, TypeScript, and Python with Docker containerization and CI/CD pipelines
+        \item Designed scalable data pipeline integrating multiple external APIs with error handling, rate limiting, and caching strategies for optimal performance
+        \item Implemented advanced NLP system using Ollama LLM achieving 95\% query classification accuracy through custom intent recognition algorithms
+        \item Built semantic memory system using Qdrant vector database for conversation context management and user preference learning
+    \end{itemize}
+    \end{onecolentry}
+
+    \vspace{0.08 cm}
+
+    \begin{twocolentry}{\textit{Oct 24 – Dec 24}}
+        \textbf{Academic Paper Recommendation System}
+    \end{twocolentry}
+    \begin{onecolentry}
+    \begin{itemize}
+        \item Developed recommendation engine processing 99,942 academic papers using Python with comprehensive statistical modeling and A/B testing framework
+        \item Performed rigorous statistical analysis including hypothesis testing and correlation analysis achieving 78.9\% accuracy in paper recommendations
+        \item Implemented evaluation framework using precision, recall, and F1-score metrics with statistical significance testing to validate model performance
+    \end{itemize}
+    \end{onecolentry}
+
+    \section{Publications}
+    \begin{twocolentry}{\textit{Aug 23}}
+    \textbf{Deep Reinforcement Learning based Intelligent Traffic Control} \href{https://doi.org/10.1109/TENSYMP55890.2023.10223639}{IEEE TENSYMP 2023}
+    \end{twocolentry}
+    \begin{onecolentry}
+        \textit{First-authored research applying machine learning to optimization problems, presented at international conference}
+    \end{onecolentry}
+    
+    \vspace{0.04 cm}
+    \begin{twocolentry}{\textit{Oct 22}}
+    \textbf{Deep Reinforcement Learning for Automated Stock Trading} \href{https://link.springer.com/chapter/10.1007/978-3-031-16564-1_18}{Springer}
+    \end{twocolentry}
+    \begin{onecolentry}
+        \textit{Co-authored research on machine learning algorithms for financial systems, presented at international symposium}
+    \end{onecolentry}
+
+\end{document}

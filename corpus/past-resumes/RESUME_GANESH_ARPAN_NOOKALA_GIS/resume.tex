@@ -1,0 +1,197 @@
+\documentclass[10.75pt, letterpaper]{article}
+
+% Use existing template packages and settings
+\usepackage[ignoreheadfoot, top=0.25 cm, bottom=0 cm, left=0.5 cm, right=0.5 cm, footskip=1.0 cm]{geometry}
+\usepackage{titlesec}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage[dvipsnames]{xcolor}
+\definecolor{primaryColor}{RGB}{0, 79, 144}
+\usepackage{enumitem}
+\usepackage{fontawesome5}
+\usepackage{amsmath}
+\usepackage[pdftitle={Ganesharpan Annajirao Nookala's CV}, pdfauthor={Ganesharpan Annajirao Nookala}, pdfcreator={LaTeX}, colorlinks=true, urlcolor=primaryColor]{hyperref}
+\usepackage{setspace}
+\setstretch{0.9}
+\usepackage[pscoord]{eso-pic}
+\usepackage{calc}
+\usepackage{bookmark}
+\usepackage{lastpage}
+\usepackage{changepage}
+\usepackage{paracol}
+\usepackage{ifthen}
+\usepackage{needspace}
+\usepackage{iftex}
+
+\ifPDFTeX
+    \input{glyphtounicode}
+    \pdfgentounicode=1
+    \usepackage[utf8]{inputenc}
+    \usepackage{lmodern}
+\fi
+
+% Settings
+\AtBeginEnvironment{adjustwidth}{\partopsep0pt}
+\pagestyle{empty}
+\setcounter{secnumdepth}{0}
+\setlength{\parindent}{0pt}
+\setlength{\topskip}{0pt}
+\setlength{\columnsep}{0cm}
+
+\makeatletter
+\let\ps@customFooterStyle\ps@plain
+\patchcmd{\ps@customFooterStyle}{\thepage}{\color{gray}\textit{}}{}{}
+\makeatother
+\pagestyle{customFooterStyle}
+
+\titleformat{\section}{\needspace{4\baselineskip}\bfseries\large}{}{0pt}{}[\vspace{1pt}\titlerule]
+\titlespacing{\section}{-1pt}{0.3 cm}{0.2 cm}
+
+\renewcommand\labelitemi{$\circ$}
+\newenvironment{highlights}{\begin{itemize}[topsep=0.10 cm, parsep=0.10 cm, partopsep=0pt, itemsep=0pt, leftmargin=0.4 cm + 10pt]}{\end{itemize}}
+
+\newenvironment{onecolentry}{\begin{adjustwidth}{0.2 cm + 0.00001 cm}{0.2 cm + 0.00001 cm}}{\end{adjustwidth}}
+
+\newenvironment{twocolentry}[2][]{\onecolentry \def\secondColumn{#2} \setcolumnwidth{\fill, 4.5 cm} \begin{paracol}{2}}{\switchcolumn \raggedleft \secondColumn \end{paracol} \endonecolentry}
+
+\newenvironment{header}{\setlength{\topsep}{0pt}\par\kern\topsep\centering\linespread{1.5}}{\par\kern\topsep}
+
+\let\hrefWithoutArrow\href
+\renewcommand{\href}[2]{\hrefWithoutArrow{#1}{\ifthenelse{\equal{#2}{}}{ }{#2 }\raisebox{.15ex}{\footnotesize \faExternalLink*}}}
+
+\begin{document}
+    \newcommand{\AND}{\unskip \cleaders\copy\ANDbox\hskip\wd\ANDbox \ignorespaces}
+    \newsavebox\ANDbox
+    \sbox\ANDbox{}
+
+    \begin{header}
+        \textbf{\fontsize{16 pt}{16 pt}\selectfont Ganesharpan Annajirao Nookala}
+
+        \vspace{0.15 cm}
+
+        \normalsize
+        \mbox{{\color{black}\footnotesize\faMapMarker*}\hspace*{0.13cm}Austin, TX / Remote}%
+        \kern 0.25 cm%
+        \AND%
+        \kern 0.25 cm%
+        \mbox{\hrefWithoutArrow{mailto:arpan.nookala@rutgers.edu}{\color{black}{\footnotesize\faEnvelope[regular]}\hspace*{0.13cm}arpan.nookala@rutgers.edu}}%
+        \kern 0.25 cm%
+        \AND%
+        \kern 0.25 cm%
+        \mbox{\hrefWithoutArrow{tel:+1-732-470-6390}{\color{black}{\footnotesize\faPhone*}\hspace*{0.13cm}+1 732-470-6390}}%
+        \kern 0.25 cm%
+        \AND%
+        \kern 0.25 cm%
+        \mbox{\href{https://www.linkedin.com/in/arpan-nookala/}{\color{black}{\footnotesize\faLinkedinIn}\hspace*{0.13cm}LinkedIn}}%
+        \kern 0.25 cm%
+        \AND%
+        \kern 0.25 cm%
+        \mbox{\href{https://github.com/arpannookala12}{\color{black}{\footnotesize\faGithub}\hspace*{0.13cm}GitHub}}%
+        \kern 0.25 cm%
+        \AND%
+        \kern 0.25 cm%
+        \mbox{\href{https://v0-lego-f1-portfolio.vercel.app/}{\color{black}{\footnotesize\faGlobe}\hspace*{0.13cm}Portfolio}}%
+    \end{header}
+
+    \section{Technical Skills}
+    \begin{onecolentry}
+    \textbf{Geospatial \& GIS:} Python (GeoPandas, Shapely, Rasterio), PostGIS, Spatial Data Processing, Geographic Coordinate Systems, Census Block Group Analysis \\
+    \textbf{Programming \& Databases:} Python, R, SQL (PostgreSQL, MySQL, SQLite), Apache Spark, Docker, Kubernetes, Git/GitHub \\
+    \textbf{Machine Learning \& Analytics:} PyTorch, TensorFlow, XGBoost, Spatial Microsimulation, Transfer Learning, Statistical Modeling \\
+    \textbf{Cloud \& Infrastructure:} Google Cloud (BigQuery, Functions, Kubernetes Engine), AWS, Microservices Architecture, REST APIs, System Architecture
+    \end{onecolentry}
+
+    \section{Experience}
+    \begin{twocolentry}{\textit{Feb 24 - Present}}
+        \textbf{Data Science \& Machine Learning Analyst}
+        
+        \textit{Rutgers Urban and Civic Informatics Laboratory}
+    \end{twocolentry}
+    \begin{onecolentry}
+    \begin{itemize}
+        \item Conducting \textbf{Small Area Estimation (SAE)} for modeling \textbf{telework propensity} at the \textbf{census block group level}, integrating key federal datasets using \textbf{Python, R and SQL}
+        \item Engineered and optimized a \textbf{6x faster Python-based} implementation of \textbf{Iterative Proportional Fitting (IPF)}, significantly improving computational performance and scalability compared to existing R-based methods
+        \item Developed and evaluated advanced empirical models, including a \textbf{binary classifier using XGBoost} (F1 score: 0.85) and \textbf{Probit modeling} for marginal effects and policy insight analysis on telework patterns
+        \item Advanced \textbf{spatial microsimulation methods} by incorporating \textbf{Transfer Learning, Ensemble Learning}, and \textbf{Generative Adversarial Networks (GANs)}, enhancing the accuracy of small-area telework propensity estimation across \textbf{40,000+ census block groups} in 12 states
+        \item Optimized large-scale data management and processing by integrating \textbf{SQLite}, converting data to \textbf{Parquet} format, and employing \textbf{Apache Spark} for distributed computing, substantially enhancing efficiency and scalability for geospatial workflows
+        \item Built \textbf{scalable spatial data systems} processing TB-scale demographic datasets, implementing automated validation frameworks achieving 97.1\% constraint satisfaction across multiple geographic hierarchies
+    \end{itemize}
+    \end{onecolentry}
+
+    \vspace{0.2 cm}
+
+    \begin{twocolentry}{\textit{Jul 21 – Jul 22}}
+        \textbf{Data Scientist}
+        
+        \textit{Google via DKSH Smollan}
+    \end{twocolentry}
+    \begin{onecolentry}
+        \begin{itemize}
+        \item \textbf{Developed custom Selenium scrapers} to extract smartphone and smart home product pricing data from retail websites across \textbf{Asia, Europe, and North America}, storing data using \textbf{Docker-containerized microservices} deployed on \textbf{Google Cloud Functions}
+        \item \textbf{Architected and implemented scalable data systems} processing geographic market data across multiple regions, optimizing dashboard performance by nearly \textbf{50\%} through \textbf{Google BigQuery} integration
+        \item \textbf{Led a team of five junior interns}, overseeing script development and microservice integration to ensure \textbf{timely project delivery} while maintaining system architecture best practices
+        \item Built \textbf{automated data ingestion pipelines} handling product data across diverse geographic markets, implementing quality control and validation processes for reliable business intelligence
+    \end{itemize}
+    \end{onecolentry}
+
+    \section{Projects}
+    
+    \begin{twocolentry}{\textit{Oct 24 – Dec 24}}
+        \textbf{Research Paper Recommendation System}
+    \end{twocolentry}
+    \begin{onecolentry}
+        \begin{itemize}
+        \item \textbf{Developed a Research Paper Recommendation System} using \textbf{TF-IDF} and \textbf{fine-tuned SBERT (all-MiniLM-L6-v2)}, achieving \textbf{78.9\% accuracy} and an \textbf{F1 score of 79.64\%}, with embeddings efficiently stored and retrieved from \textbf{LanceDB}
+        \item Built \textbf{searchable data systems} with optimized vector storage and sub-second query response times across 10,000+ documents
+        \end{itemize}
+    \end{onecolentry}
+
+    \vspace{0.15 cm}
+
+    \begin{twocolentry}{\textit{Current Development}}
+        \textbf{Cell Phone Mobility Validation Framework}
+    \end{twocolentry}
+    \begin{onecolentry}
+        \begin{itemize}
+        \item Developing \textbf{external validation methodology} using Dewey (Advan Research) cell phone flow data to validate synthetic population models through \textbf{device movement pattern analysis at census block group level}
+        \item Implementing \textbf{geospatial data processing workflows} for large-scale mobility data ingestion and analysis
+        \end{itemize}
+    \end{onecolentry}
+
+    \vspace{0.15 cm}
+
+    
+
+    \section{Publications}
+    \begin{twocolentry}{\textit{Aug 23}}
+    \textbf{Deep Reinforcement Learning based Intelligent Traffic Control \href{https://doi.org/10.1109/TENSYMP55890.2023.10223639}{Publication Link}}
+    \end{twocolentry}
+    \begin{onecolentry}
+        \textit{First authored and presented at IEEE TENSYMP 2023 conference (Canberra, Australia) - Spatial optimization and infrastructure systems}
+    \end{onecolentry}
+    
+    \vspace{0.15 cm}
+    \begin{twocolentry}{\textit{Oct 22}}
+    \textbf{Deep Reinforcement Learning for Automated Stock Trading \href{https://link.springer.com/chapter/10.1007/978-3-031-16564-1_18}{Publication Link}}
+    \end{twocolentry}
+    \begin{onecolentry}
+        \textit{Second authored and presented at the 26th International Symposium on Methodologies for Intelligent Systems (Cosenza, Italy)}
+    \end{onecolentry}
+
+    \section{Education}
+    \begin{twocolentry}{\textit{Sep 23 – May 25}}
+        \textbf{Rutgers University – New Brunswick, New Jersey}
+        
+        \textit{Master of Science in Data Science, GPA 3.8/4}
+    \end{twocolentry}
+    \vspace{0.1cm}
+    \begin{twocolentry}{\textit{Aug 19 – Jun 23}}
+        \textbf{Sardar Patel Institute of Technology – Mumbai, India}
+    \end{twocolentry}
+    \begin{onecolentry}
+        \textit{Bachelor of Technology in Electronics Engineering, Minor in Computer Engineering, GPA: 8.81/10}
+    \end{onecolentry}
+
+
+
+\end{document}

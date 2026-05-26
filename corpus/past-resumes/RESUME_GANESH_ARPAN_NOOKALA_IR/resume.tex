@@ -1,0 +1,251 @@
+\documentclass[11pt, letterpaper]{article}
+% Packages:
+\usepackage[
+    ignoreheadfoot,
+    top=0.25 cm,
+    bottom=0 cm,
+    left=0.5 cm,
+    right=0.5 cm,
+    footskip=1.0 cm,
+]{geometry}
+\usepackage{titlesec}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage[dvipsnames]{xcolor}
+\definecolor{primaryColor}{RGB}{0, 79, 144}
+\usepackage{enumitem}
+\usepackage{fontawesome5}
+\usepackage{amsmath}
+\usepackage[
+    pdftitle={Ganesharpan Annajirao Nookala's CV},
+    pdfauthor={Ganesharpan Annajirao Nookala},
+    pdfcreator={LaTeX},
+    colorlinks=true,
+    urlcolor=primaryColor
+]{hyperref}
+\usepackage{setspace}
+\setstretch{0.80}
+\usepackage[pscoord]{eso-pic}
+\usepackage{calc}
+\usepackage{bookmark}
+\usepackage{lastpage}
+\usepackage{changepage}
+\usepackage{paracol}
+\usepackage{ifthen}
+\usepackage{needspace}
+\usepackage{iftex}
+
+\ifPDFTeX
+    \input{glyphtounicode}
+    \pdfgentounicode=1
+    \usepackage[utf8]{inputenc}
+    \usepackage{lmodern}
+\fi
+
+% Settings
+\AtBeginEnvironment{adjustwidth}{\partopsep0pt}
+\pagestyle{empty}
+\setcounter{secnumdepth}{0}
+\setlength{\parindent}{0pt}
+\setlength{\topskip}{0pt}
+\setlength{\columnsep}{0cm}
+
+\makeatletter
+\let\ps@customFooterStyle\ps@plain
+\patchcmd{\ps@customFooterStyle}{\thepage}{
+    \color{gray}\textit{}
+}{}{} 
+\makeatother
+\pagestyle{customFooterStyle}
+
+\titleformat{\section}{\needspace{4\baselineskip}\bfseries\large}{}{0pt}{}[\vspace{1pt}\titlerule]
+
+\titlespacing{\section}{
+    -1pt
+}{
+    0.20 cm
+}{
+    0.12 cm
+}
+
+\renewcommand\labelitemi{$\circ$}
+\newenvironment{highlights}{
+    \begin{itemize}[
+        topsep=0.06 cm,
+        parsep=0.06 cm,
+        partopsep=0pt,
+        itemsep=0pt,
+        leftmargin=0.4 cm + 10pt
+    ]
+}{
+    \end{itemize}
+}
+
+\newenvironment{onecolentry}{
+    \begin{adjustwidth}{
+        0.2 cm + 0.00001 cm
+    }{
+        0.2 cm + 0.00001 cm
+    }
+}{
+    \end{adjustwidth}
+}
+
+\newenvironment{twocolentry}[2][]{
+    \onecolentry
+    \def\secondColumn{#2}
+    \setcolumnwidth{\fill, 4.5 cm}
+    \begin{paracol}{2}
+}{
+    \switchcolumn \raggedleft \secondColumn
+    \end{paracol}
+    \endonecolentry
+}
+
+\newenvironment{header}{
+    \setlength{\topsep}{0pt}\par\kern\topsep\centering\linespread{1.5}
+}{
+    \par\kern\topsep
+}
+
+\let\hrefWithoutArrow\href
+\renewcommand{\href}[2]{\hrefWithoutArrow{#1}{\ifthenelse{\equal{#2}{}}{ }{#2 }\raisebox{.15ex}{\footnotesize \faExternalLink*}}}
+
+\begin{document}
+    \newcommand{\AND}{\unskip
+        \cleaders\copy\ANDbox\hskip\wd\ANDbox
+        \ignorespaces
+    }
+    \newsavebox\ANDbox
+    \sbox\ANDbox{}
+
+    \begin{header}
+        \textbf{\fontsize{16 pt}{16 pt}\selectfont Ganesharpan Annajirao Nookala}
+
+        \vspace{0.05 cm}
+
+        \normalsize
+        \mbox{{\color{black}\footnotesize\faMapMarker*}\hspace*{0.13cm}Open to Relocation}%
+        \kern 0.25 cm%
+        \AND%
+        \kern 0.25 cm%
+        \mbox{\hrefWithoutArrow{mailto:arpan.nookala@rutgers.edu}{\color{black}{\footnotesize\faEnvelope[regular]}\hspace*{0.13cm}arpan.nookala@rutgers.edu}}%
+        \kern 0.25 cm%
+        \AND%
+        \kern 0.25 cm%
+        \mbox{\hrefWithoutArrow{tel:+1-732-470-6390}{\color{black}{\footnotesize\faPhone*}\hspace*{0.13cm}+1 732-470-6390}}%
+        \kern 0.25 cm%
+        \AND%
+        \kern 0.25 cm%
+        \mbox{\href{https://www.linkedin.com/in/arpan-nookala/}{\color{black}{\footnotesize\faLinkedinIn}\hspace*{0.13cm}LinkedIn}}%
+        \kern 0.25 cm%
+        \AND%
+        \kern 0.25 cm%
+        \mbox{\href{https://github.com/arpan1221}{\color{black}{\footnotesize\faGithub}\hspace*{0.13cm}GitHub}}%
+    \end{header}
+\vspace{0.1 cm}
+    \section{Technical Skills}
+    \begin{onecolentry}
+    \textbf{Python Development:} Python, Pandas, NumPy, SQLAlchemy, Flask, FastAPI, Data Analysis, ETL Development \\
+    \textbf{SQL \& Databases:} PostgreSQL, MySQL, BigQuery, SQL Query Optimization, Database Design, Performance Tuning \\
+    \textbf{Data Engineering:} ETL Pipelines, Apache Spark, Data Modeling, Cloud Functions, Data Warehousing, Batch Processing \\
+    \textbf{APIs \& Integration:} RESTful APIs, JSON, API Development, Third-Party Integration, Google Drive API, Webhooks \\
+    \textbf{Cloud \& DevOps:} Google Cloud Platform, AWS, Docker, Git, Version Control, CI/CD, Microservices \\
+    \textbf{Additional Tools:} PostGIS, ChromaDB, LanceDB, Redis, SQLite, WebSockets, OAuth2
+    \end{onecolentry}
+
+    \vspace{0.1 cm}
+    
+    \section{Experience}
+    \begin{twocolentry}{\textit{Aug 2024 - Present}}
+        \textbf{Founding AI Engineer}
+        
+        \textit{Syndnet (AI Startup) - Austin, TX}
+    \end{twocolentry}
+    \begin{onecolentry}
+    \begin{itemize}
+        \item Designed and implemented complete PostgreSQL database schema from scratch with 10 normalized tables for real estate intelligence platform, utilizing PostGIS for geospatial indexing and implementing strategic materialized views that reduced query response times by 25\%
+        \item Developed Python backend microservices using FastAPI and SQLAlchemy ORM for database operations, implementing optimized SQL queries, complex joins, and performance tuning to handle millions of real estate records with sub-second response times
+        \item Built production-grade ETL pipelines processing real-time geospatial data with Python (Pandas, NumPy), transforming and loading structured property data into PostgreSQL while maintaining data integrity through validation and error handling
+        \item Engineered RESTful API endpoints serving JSON responses to React/Next.js frontend, implementing proper error handling, logging, and API documentation for seamless client-server integration
+    \end{itemize}
+    \end{onecolentry}
+
+    \vspace{0.15 cm}
+
+   \begin{twocolentry}{\textit{Feb 2024 - Dec 2024}}
+        \textbf{Machine Learning Research Engineer}
+        
+        \textit{Rutgers Urban and Civic Informatics Laboratory - New Brunswick, NJ}
+    \end{twocolentry}
+    \begin{onecolentry}
+    \begin{itemize}
+        \item Developed scalable data processing workflows using Python (Pandas, NumPy) and Apache Spark, consuming TB-scale mobility datasets through cluster API endpoints and performing complex data transformations for 40,000+ geographic units
+        \item Implemented custom Python data pipeline with NumPy vectorized operations and parallel processing, achieving 93\% reduction in computation time through algorithmic optimization and efficient memory management
+        \item Collaborated with interdisciplinary research team to deliver reproducible analytical solutions, maintaining comprehensive documentation and version control with Git for all data processing scripts and SQL queries
+    \end{itemize}
+    \end{onecolentry}
+
+    \vspace{0.15 cm}
+
+    \begin{twocolentry}{\textit{Jul 2021 – Jul 2022}}
+        \textbf{Data Scientist \& Full-Stack Developer}
+        
+        \textit{Google via DKSH Smollan - Mumbai, India}
+    \end{twocolentry}
+    \begin{onecolentry}
+        \begin{itemize}
+        \item Built end-to-end ETL pipelines on Google Cloud Platform using Python Cloud Functions for web scraping, data cleaning, and transformation of 100+ smartphone products, storing processed data in Cloud SQL before loading into BigQuery
+        \item Optimized SQL queries and implemented caching strategies in BigQuery, reducing dashboard load times by 50\% through query performance tuning, strategic indexing, and efficient data aggregation patterns
+        \item Developed automated data workflows with Python scripts scheduled via Cloud Functions, ensuring data freshness and reliability through robust error handling and monitoring
+    \end{itemize}
+    \end{onecolentry}
+\vspace{0.2 cm}
+    \section{Technical Projects}
+    \begin{twocolentry}{\textit{Dec 2024}}
+        \textbf{Foldex - Multimodal Document Processing System} \href{https://github.com/arpan1221/foldex}{GitHub}
+    \end{twocolentry}
+    \begin{onecolentry}
+    \begin{itemize}
+        \item Built full-stack document intelligence application with Python FastAPI backend, SQLite database with SQLAlchemy ORM, and React frontend, integrating Google Drive API for OAuth2 authentication and document retrieval
+        \item Designed relational database schema and implemented RESTful API endpoints for document management, processing 10+ file formats with real-time WebSocket updates and efficient SQL query patterns
+    \end{itemize}
+    \end{onecolentry}
+
+    \vspace{0.1 cm}
+
+    \begin{twocolentry}{\textit{Oct 2024}}
+        \textbf{ChatMap - Geospatial Query System} \href{https://github.com/arpan1221/ChatMap}{GitHub}
+    \end{twocolentry}
+    \begin{onecolentry}
+    \begin{itemize}
+        \item Developed serverless application with Next.js/TypeScript and Python backend, integrating Qdrant vector database with SQL-like querying capabilities for geospatial data retrieval and real-time API integration
+    \end{itemize}
+    \end{onecolentry}
+
+    \vspace{0.1 cm}
+
+    \begin{twocolentry}{\textit{Oct 2024 – Dec 2024}}
+        \textbf{Academic Paper Recommendation System} \href{https://github.com/arpan1221/Research_Paper_Recommendation_System}{GitHub}
+    \end{twocolentry}
+    \begin{onecolentry}
+    \begin{itemize}
+        \item Processed and analyzed 99,942 academic papers using Python (Pandas, NumPy, Scikit-learn), implementing data preprocessing pipelines and achieving 78.9\% recommendation accuracy through feature engineering
+    \end{itemize}
+    \end{onecolentry}
+\vspace{0.1 cm}
+    \section{Education}
+    \begin{twocolentry}{\textit{Sep 2023 – May 2025}}
+        \textbf{Rutgers University} – New Brunswick, NJ
+        
+        \textit{Master of Science in Statistics and Data Science, GPA 3.8/4.0}
+    \end{twocolentry}
+    
+    \vspace{0.1cm}
+    \begin{twocolentry}{\textit{Aug 2019 – Jun 2023}}
+        \textbf{Sardar Patel Institute of Technology} – Mumbai, India
+        
+        \textit{Bachelor of Technology in Electronics Engineering, Minor in Computer Engineering, GPA: 8.81/10}
+    \end{twocolentry}
+
+\end{document}

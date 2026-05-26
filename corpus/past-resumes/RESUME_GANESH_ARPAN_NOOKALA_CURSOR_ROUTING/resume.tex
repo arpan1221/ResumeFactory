@@ -1,0 +1,73 @@
+Ganesharpan Annajirao Nookala
+* Austin, TX [regular] arpan.nookala@rutgers.edu * +1 732-470-6390 LinkedIn * GitHub *
+Technical Skills
+Inference & Serving: vLLM, TGI, FastAPI, OpenAI-Compatible APIs, Streaming, Token-Cost Economics, Multi-
+Provider Routing, Failover, Load Balancing
+Distributed Systems & Reliability: Docker, BuildKit, Backpressure, Admission Control, Capacity Planning, La-
+tency/Throughput Profiling, Caching, Retries
+Production Python: Python, FastAPI, SQLAlchemy, AsyncPG, REST APIs, Async I/O, CI/CD, Production Observ-
+ability
+Evaluation & Telemetry: Langfuse, LangSmith, Grafana, RouteLLM Validation, TTFT/Latency Profiling, Quality
+Metrics, Regression Detection
+Data & Cloud: DuckDB, MotherDuck, Snowflake, Dagster, PostgreSQL, GCP (BigQuery, Vertex AI), PyTorch, Git
+Professional Experience
+AI Applications Engineer
+Cloud2 Labs – Remote
+Jan 2026 – Present
+◦Constructed the production inference stack for sovereign multilingual LLM serving onvLLM and TGI, packaging
+custom Docker images via BuildKit and exposing OpenAI-compatible streaming APIs through FastAPI for enterprise
+workloads
+◦Architected aninference gatewayabstraction over heterogeneous provider semantics; validated amatrix-factorization
+router (RouteLLM) that selects the optimal backend model 80% of the time based on cost, latency, and quality
+signals
+◦Instrumented observability and capacity-planning dashboards with Langfuse, LangSmith, and Grafana track-
+ing e2e latency, TTFT, token usage, and GPU utilization, surfacing routing-tier regressions before user-visible
+degradation
+◦Enforced backpressure and failover patterns across multi-provider deployments so traffic spikes and single-
+provider outages never cascade into cross-tenant impact
+Founding AI Engineer
+Parcyl.ai (formerly Syndnet) – Austin, TX (Remote)
+Aug 2025 – Present
+◦Architected ScoutGPT, a high-throughput agentic Python application on LangChain/LangGraph over a DuckDB
+OLAP engine, shipping production traffic across 200M+ rows with admission control, retries, and graceful degra-
+dation
+◦Engineered intelligent model routing across multiple LLM providers, cutting end-to-end response latency from
+45s to 0.25s (180x) via systematic benchmarking, request batching, and cost/performance trade-off analysis at
+scale
+◦Orchestrated Snowflake→Dagster→DuckDB/MotherDuck data pipelines feeding the inference path; deployed
+FastAPI services with SQLAlchemy/AsyncPG handling millions of structured-output and tool-calling requests
+Machine Learning Research Engineer
+Rutgers Urban and Civic Informatics Laboratory – New Brunswick, NJ
+Feb 2024 – Dec 2025
+◦Reimplemented Iterative Proportional Fitting from R to vectorized Python, restructuring convergence logic
+and matrix operations for a 6x computational speedup on TB-scale workloads
+◦Trained deep hurdle models in PyTorch with focal loss and subspace tuning, lifting prediction accuracy from 55%
+to 75%; automated Spark pipelines for feature engineering and rigorous model validation
+Data Scientist
+Google via DKSH Smollan – Mumbai, India
+Jul 2021 – Jul 2022
+◦Deployed data and ML pipelines on GCP (Python, SQL, BigQuery, Vertex AI) across 5,000+ products; reduced
+dashboard load times by 50% by profiling query plans and caching aggregates
+Projects
+Foldex – Multimodal RAG System GitHub * Dec 2025
+◦Constructed end-to-end RAG pipeline with LangChain, FastAPI, and LanceDB ingesting 10+ document formats,
+deployed via Docker with streaming token delivery and rate-limited request handling
+ChatMap – Multi-Agent Conversational AI GitHub * Oct 2025
+◦Designed multi-agent LLM system in Next.js with LangChain orchestration, Ollama inference, and Qdrant vector
+retrieval, exposing tool-calling agents over a single API abstraction
+Education
+Rutgers University – New Brunswick, NJ
+M.S. in Statistics and Data Science, GPA 3.8/4.0
+Sep 2023 – May 2025
+Sardar Patel Institute of Technology – Mumbai, India
+B.Tech in Electronics Engineering, Minor Computer Engineering, 8.81/10
+Aug 2019 – Jun 2023
+Publications
+Deep Reinforcement Learning based Intelligent Traffic Control IEEE TENSYMP
+2023 *
+Aug 2023
+First Author – IEEE TENSYMP 2023, Canberra, Australia (DOI: 10.1109/TENSYMP55890.2023.10223639)
+Deep Reinforcement Learning based Automated Stock Trading: Inclusion of Short
+Selling Springer ISMIS 2022 *
+Oct 2022
+Co-Author – 26th Intl. Symposium on Methodologies for Intelligent Systems, Cosenza, Italy

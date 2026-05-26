@@ -1,0 +1,249 @@
+\documentclass[10.75pt, letterpaper]{article}
+
+% Packages:
+\usepackage[
+    ignoreheadfoot,
+    top=0.25 cm,
+    bottom=0 cm,
+    left=0.5 cm,
+    right=0.5 cm,
+    footskip=1.0 cm,
+]{geometry}
+\usepackage{titlesec}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage[dvipsnames]{xcolor}
+\definecolor{primaryColor}{RGB}{0, 79, 144}
+\usepackage{enumitem}
+\usepackage{fontawesome5}
+\usepackage{amsmath}
+\usepackage[
+    pdftitle={Ganesharpan Annajirao Nookala's CV},
+    pdfauthor={Ganesharpan Annajirao Nookala},
+    pdfcreator={LaTeX},
+    colorlinks=true,
+    urlcolor=primaryColor
+]{hyperref}
+\usepackage{setspace}
+\setstretch{0.9}
+\usepackage[pscoord]{eso-pic}
+\usepackage{calc}
+\usepackage{bookmark}
+\usepackage{lastpage}
+\usepackage{changepage}
+\usepackage{paracol}
+\usepackage{ifthen}
+\usepackage{needspace}
+\usepackage{iftex}
+
+\ifPDFTeX
+    \input{glyphtounicode}
+    \pdfgentounicode=1
+    \usepackage[utf8]{inputenc}
+    \usepackage{lmodern}
+\fi
+
+% Settings
+\AtBeginEnvironment{adjustwidth}{\partopsep0pt}
+\pagestyle{empty}
+\setcounter{secnumdepth}{0}
+\setlength{\parindent}{0pt}
+\setlength{\topskip}{0pt}
+\setlength{\columnsep}{0cm}
+
+\makeatletter
+\let\ps@customFooterStyle\ps@plain
+\patchcmd{\ps@customFooterStyle}{\thepage}{
+    \color{gray}\textit{}
+}{}{} 
+\makeatother
+\pagestyle{customFooterStyle}
+
+\titleformat{\section}{\needspace{4\baselineskip}\bfseries\large}{}{0pt}{}[\vspace{1pt}\titlerule]
+
+\titlespacing{\section}{
+    -1pt
+}{
+    0.3 cm
+}{
+    0.2 cm
+}
+
+\renewcommand\labelitemi{$\circ$}
+\newenvironment{highlights}{
+    \begin{itemize}[
+        topsep=0.10 cm,
+        parsep=0.10 cm,
+        partopsep=0pt,
+        itemsep=0pt,
+        leftmargin=0.4 cm + 10pt
+    ]
+}{
+    \end{itemize}
+}
+
+\newenvironment{onecolentry}{
+    \begin{adjustwidth}{
+        0.2 cm + 0.00001 cm
+    }{
+        0.2 cm + 0.00001 cm
+    }
+}{
+    \end{adjustwidth}
+}
+
+\newenvironment{twocolentry}[2][]{
+    \onecolentry
+    \def\secondColumn{#2}
+    \setcolumnwidth{\fill, 4.5 cm}
+    \begin{paracol}{2}
+}{
+    \switchcolumn \raggedleft \secondColumn
+    \end{paracol}
+    \endonecolentry
+}
+
+\newenvironment{header}{
+    \setlength{\topsep}{0pt}\par\kern\topsep\centering\linespread{1.5}
+}{
+    \par\kern\topsep
+}
+
+\let\hrefWithoutArrow\href
+\renewcommand{\href}[2]{\hrefWithoutArrow{#1}{\ifthenelse{\equal{#2}{}}{ }{#2 }\raisebox{.15ex}{\footnotesize \faExternalLink*}}}
+
+\begin{document}
+    \newcommand{\AND}{\unskip
+        \cleaders\copy\ANDbox\hskip\wd\ANDbox
+        \ignorespaces
+    }
+    \newsavebox\ANDbox
+    \sbox\ANDbox{}
+
+    \begin{header}
+        \textbf{\fontsize{16 pt}{16 pt}\selectfont Ganesharpan Annajirao Nookala}
+
+        \vspace{0.15 cm}
+
+        \normalsize
+        \mbox{{\color{black}\footnotesize\faMapMarker*}\hspace*{0.13cm}New Jersey}%
+        \kern 0.25 cm%
+        \AND%
+        \kern 0.25 cm%
+        \mbox{\hrefWithoutArrow{mailto:arpan.nookala@rutgers.edu}{\color{black}{\footnotesize\faEnvelope[regular]}\hspace*{0.13cm}arpan.nookala@rutgers.edu}}%
+        \kern 0.25 cm%
+        \AND%
+        \kern 0.25 cm%
+        \mbox{\hrefWithoutArrow{tel:+1-732-470-6390}{\color{black}{\footnotesize\faPhone*}\hspace*{0.13cm}+1 732-470-6390}}%
+        \kern 0.25 cm%
+        \AND%
+        \kern 0.25 cm%
+        \mbox{\href{https://www.linkedin.com/in/arpan-nookala/}{\color{black}{\footnotesize\faLinkedinIn}\hspace*{0.13cm}LinkedIn}}%
+        \kern 0.25 cm%
+        \AND%
+        \kern 0.25 cm%
+        \mbox{\href{https://github.com/arpannookala12}{\color{black}{\footnotesize\faGithub}\hspace*{0.13cm}GitHub}}%
+        \kern 0.25 cm%
+        \AND%
+        \kern 0.25 cm%
+        \mbox{\href{https://v0-lego-f1-portfolio.vercel.app/}{\color{black}{\footnotesize\faGlobe}\hspace*{0.13cm}Portfolio}}%
+    \end{header}
+    
+    \section{Technical Skills}
+    \begin{itemize}[leftmargin=*]
+        \item \textbf{Core ML/AI:} \textbf{PyTorch, TensorFlow}, \textbf{HuggingFace Transformers}, Scikit-learn, \textbf{XGBoost}, Deep Learning, Neural Networks
+        \item \textbf{Programming \& Development:} \textbf{Python} (NumPy, Pandas, Matplotlib), SQL, JavaScript, R, Git, \textbf{Effective coding and documentation}
+        \item \textbf{Agentic Systems \& NLP:} \textbf{Multi-turn Conversationality}, \textbf{Information Retrieval}, \textbf{Textual RAG Systems}, LLM Applications, Multi-modal Embeddings
+        \item \textbf{Data Management:} \textbf{Apache Spark}, \textbf{Qdrant}, PostgreSQL, SQLite, AWS S3, Data Exploration, Large-scale Data Processing
+        \item \textbf{MLOps \& Deployment:} \textbf{Docker}, AWS, Model Deployment, Production ML Systems, \textbf{Kubernetes}, CI/CD Pipelines, Model Monitoring
+        \item \textbf{Statistical Methods:} \textbf{Advanced Statistical Modeling}, Time Series Analysis, Experimental Design, A/B Testing, Mathematical Optimization
+    \end{itemize}
+    
+    \section{Experience}
+    \begin{twocolentry}{\textit{Feb 24 - Present}}
+        \textbf{Machine Learning Engineer \& Researcher}
+        
+        \textit{Rutgers Urban and Civic Informatics Laboratory}
+    \end{twocolentry}
+    \begin{onecolentry}
+        \begin{itemize}
+            \item Designed and built \textbf{scalable production-ready ML systems} for spatial analysis across 40,000+ geographic regions, applying \textbf{advanced NLP techniques} to extract insights from unstructured survey data
+            \item Developed \textbf{ensemble machine learning models} including XGBoost classifiers (F1 score: 0.85) with comprehensive model experimentation, deployment, and monitoring workflows
+            \item Engineered \textbf{6x performance optimization} through algorithmic improvements and distributed computing with \textbf{Apache Spark}, demonstrating expertise in \textbf{scalable ML system design}
+            \item Actively participated in \textbf{full ML model lifecycle} from problem framing and data exploration to production deployment, implementing automated quality control and continuous improvement processes
+            \item \textbf{Communicated complex methods and results} to non-technical academic stakeholders, effectively translating technical ML solutions into actionable policy insights
+        \end{itemize}
+    \end{onecolentry}
+
+    \vspace{0.1 cm}
+
+    \begin{twocolentry}{\textit{Jul 21 – Jul 22}}
+        \textbf{Machine Learning Engineer}
+        
+        \textit{Google via DKSH Smollan}
+    \end{twocolentry}
+    \begin{onecolentry}
+        \begin{itemize}
+            \item Built and maintained \textbf{production ML systems} for automated data collection across 100+ products and 25 global markets, implementing robust model deployment and monitoring solutions
+            \item Achieved \textbf{50\% system performance improvement} through ML-driven optimization and cloud infrastructure scaling, demonstrating expertise in \textbf{production ML system optimization}
+            \item \textbf{Worked in cross-functional teams} with product managers, engineers, and designers to deliver exceptional ML-powered products for global stakeholder analytics
+            \item Implemented comprehensive \textbf{documentation and communication practices}, ensuring effective knowledge transfer and system maintainability across technical and business teams
+        \end{itemize}
+    \end{onecolentry}
+
+    \section{Projects}
+    \begin{twocolentry}{\textit{Dec 24 - Present}}
+        \textbf{Multi-Agent Research Discovery Platform}
+    \end{twocolentry}
+    \begin{onecolentry}
+        \begin{itemize}
+            \item Developing \textbf{agentic orchestration system} using LangGraph and CrewAI with 5 specialized agents, implementing \textbf{multi-turn conversationality} and \textbf{LLM tool utilization}
+            \item Built comprehensive \textbf{textual RAG system} with \textbf{Qdrant vector database}, \textbf{multi-modal embeddings}, and \textbf{information retrieval} for intelligent research assistance
+        \end{itemize}
+    \end{onecolentry}
+
+    \begin{twocolentry}{\textit{Oct 24 – Dec 24}}
+        \textbf{Advanced NLP Recommendation Engine}
+    \end{twocolentry}
+    \begin{onecolentry}
+        \begin{itemize}
+            \item Designed ML system using \textbf{HuggingFace Transformers} and fine-tuned SBERT models, achieving \textbf{78.9\% accuracy and F1 score of 79.64\%} with production-ready deployment
+            \item Implemented scalable \textbf{information retrieval system} with vector embeddings and real-time inference capabilities, demonstrating expertise in \textbf{NLP and text classification}
+        \end{itemize}
+    \end{onecolentry}
+
+    \begin{twocolentry}{\textit{2023 - 2024}}
+        \textbf{ML-Driven Quantitative Trading System}
+    \end{twocolentry}
+    \begin{onecolentry}
+        \begin{itemize}
+            \item Applied \textbf{advanced machine learning methods} to model real financial data, implementing statistical models with comprehensive backtesting and risk management frameworks
+        \end{itemize}
+    \end{onecolentry}
+
+    \section{Publications}
+    \begin{twocolentry}{\textit{Jul 22 – Aug 23}}
+        \textbf{Deep Reinforcement Learning based Intelligent Traffic Control} \href{https://ieeexplore.ieee.org/abstract/document/10223639}{Publication Link}
+        
+        \textit{First authored and presented at IEEE TENSYMP 2023 conference (Canberra, Australia)}
+    \end{twocolentry}
+    
+    \begin{twocolentry}{\textit{Jul 21 – Oct 22}}
+        \textbf{Deep Reinforcement Learning for Automated Stock Trading} \href{https://link.springer.com/chapter/10.1007/978-3-031-16564-1_18}{Publication Link}
+        
+        \textit{Second authored and presented at 26th International Symposium on Methodologies for Intelligent Systems (Cosenza, Italy)}
+    \end{twocolentry}
+
+    \section{Education}
+    \begin{twocolentry}{\textit{Sep 23 – May 25}}
+        \textbf{Rutgers University – New Brunswick, New Jersey}
+        
+        \textit{Master of Science in Data Science, GPA 3.8/4}
+    \end{twocolentry}
+    \begin{twocolentry}{\textit{Aug 19 – Jun 23}}
+        \textbf{Sardar Patel Institute of Technology – Mumbai, India}
+        
+        \textit{Bachelor of Technology in Electronics Engineering, Minor in Computer Engineering, GPA: 8.81/10}
+    \end{twocolentry}
+
+\end{document}

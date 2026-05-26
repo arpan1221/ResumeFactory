@@ -1,0 +1,274 @@
+\documentclass[11pt, letterpaper]{article}
+% Packages:
+\usepackage[
+    ignoreheadfoot,
+    top=0.25 cm,
+    bottom=0 cm,
+    left=0.5 cm,
+    right=0.5 cm,
+    footskip=1.0 cm,
+]{geometry}
+\usepackage{titlesec}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage[dvipsnames]{xcolor}
+\definecolor{primaryColor}{RGB}{0, 79, 144}
+\usepackage{enumitem}
+\usepackage{fontawesome5}
+\usepackage{amsmath}
+\usepackage[
+    pdftitle={Ganesharpan Annajirao Nookala's CV},
+    pdfauthor={Ganesharpan Annajirao Nookala},
+    pdfcreator={LaTeX},
+    colorlinks=true,
+    urlcolor=primaryColor
+]{hyperref}
+\usepackage{setspace}
+\setstretch{0.80}
+\usepackage[pscoord]{eso-pic}
+\usepackage{calc}
+\usepackage{bookmark}
+\usepackage{lastpage}
+\usepackage{changepage}
+\usepackage{paracol}
+\usepackage{ifthen}
+\usepackage{needspace}
+\usepackage{iftex}
+
+\ifPDFTeX
+    \input{glyphtounicode}
+    \pdfgentounicode=1
+    \usepackage[utf8]{inputenc}
+    \usepackage{lmodern}
+\fi
+
+% Settings
+\AtBeginEnvironment{adjustwidth}{\partopsep0pt}
+\pagestyle{empty}
+\setcounter{secnumdepth}{0}
+\setlength{\parindent}{0pt}
+\setlength{\topskip}{0pt}
+\setlength{\columnsep}{0cm}
+
+\makeatletter
+\let\ps@customFooterStyle\ps@plain
+\patchcmd{\ps@customFooterStyle}{\thepage}{
+    \color{gray}\textit{}
+}{}{} 
+\makeatother
+\pagestyle{customFooterStyle}
+
+\titleformat{\section}{\needspace{4\baselineskip}\bfseries\large}{}{0pt}{}[\vspace{1pt}\titlerule]
+
+\titlespacing{\section}{
+    -1pt
+}{
+    0.16 cm
+}{
+    0.08 cm
+}
+
+\renewcommand\labelitemi{$\circ$}
+\newenvironment{highlights}{
+    \begin{itemize}[
+        topsep=0.06 cm,
+        parsep=0.06 cm,
+        partopsep=0pt,
+        itemsep=0pt,
+        leftmargin=0.4 cm + 10pt
+    ]
+}{
+    \end{itemize}
+}
+
+\newenvironment{onecolentry}{
+    \begin{adjustwidth}{
+        0.2 cm + 0.00001 cm
+    }{
+        0.2 cm + 0.00001 cm
+    }
+}{
+    \end{adjustwidth}
+}
+
+\newenvironment{twocolentry}[2][]{
+    \onecolentry
+    \def\secondColumn{#2}
+    \setcolumnwidth{\fill, 4.5 cm}
+    \begin{paracol}{2}
+}{
+    \switchcolumn \raggedleft \secondColumn
+    \end{paracol}
+    \endonecolentry
+}
+
+\newenvironment{header}{
+    \setlength{\topsep}{0pt}\par\kern\topsep\centering\linespread{1.5}
+}{
+    \par\kern\topsep
+}
+
+\let\hrefWithoutArrow\href
+\renewcommand{\href}[2]{\hrefWithoutArrow{#1}{\ifthenelse{\equal{#2}{}}{ }{#2 }\raisebox{.15ex}{\footnotesize \faExternalLink*}}}
+
+\begin{document}
+    \newcommand{\AND}{\unskip
+        \cleaders\copy\ANDbox\hskip\wd\ANDbox
+        \ignorespaces
+    }
+    \newsavebox\ANDbox
+    \sbox\ANDbox{}
+
+    \begin{header}
+        \textbf{\fontsize{16 pt}{16 pt}\selectfont Ganesharpan Annajirao Nookala}
+
+        \vspace{0.05 cm}
+
+        \normalsize
+        \mbox{{\color{black}\footnotesize\faMapMarker*}\hspace*{0.13cm}Austin, TX}%
+        \kern 0.25 cm%
+        \AND%
+        \kern 0.25 cm%
+        \mbox{\hrefWithoutArrow{mailto:arpan.nookala@rutgers.edu}{\color{black}{\footnotesize\faEnvelope[regular]}\hspace*{0.13cm}arpan.nookala@rutgers.edu}}%
+        \kern 0.25 cm%
+        \AND%
+        \kern 0.25 cm%
+        \mbox{\hrefWithoutArrow{tel:+1-732-470-6390}{\color{black}{\footnotesize\faPhone*}\hspace*{0.13cm}+1 732-470-6390}}%
+        \kern 0.25 cm%
+        \AND%
+        \kern 0.25 cm%
+        \mbox{\href{https://www.linkedin.com/in/arpan-nookala/}{\color{black}{\footnotesize\faLinkedinIn}\hspace*{0.13cm}LinkedIn}}%
+        \kern 0.25 cm%
+        \AND%
+        \kern 0.25 cm%
+        \mbox{\href{https://github.com/arpan1221}{\color{black}{\footnotesize\faGithub}\hspace*{0.13cm}GitHub}}%
+    \end{header}
+
+\vspace{0.06 cm}
+
+    \section{Technical Skills}
+    \begin{onecolentry}
+    \textbf{Programming:} Python, SQL, R, Git (version control), Data Cleaning, ETL Pipelines, Relational Databases (PostgreSQL, BigQuery) \\
+    \textbf{AI Tools:} Claude, ChatGPT, Cursor AI, GitHub Copilot for code generation, debugging, test cases, documentation \\
+    \textbf{Data Science:} Pandas, NumPy, Scikit-learn, PyTorch, TensorFlow, Statistical Analysis, Predictive Modeling \\
+    \textbf{Cloud \& MLOps:} AWS, Azure, Databricks, Apache Airflow, Apache Spark, Docker, FastAPI, Pydantic, SQLAlchemy \\
+    \textbf{Visualization:} Tableau, Power BI, matplotlib, Looker, Geospatial visualization (PostGIS)
+    \end{onecolentry}
+
+    \vspace{0.06 cm}
+    
+    \section{Professional Experience}
+
+    \begin{twocolentry}{\textit{Aug 2025 - Present}}
+        \textbf{Founding AI Engineer}
+        
+        \textit{Syndnet (AI Startup) - Austin, TX (Remote)}
+    \end{twocolentry}
+    \begin{onecolentry}
+    \begin{itemize}
+        \item Built enterprise AI chatbot (ScoutGPT) using Python, LangChain, and LangGraph, processing complex raw datasets (200M rows, 14 tables) with SQL queries and Python scripts to clean, validate, and standardize data pipelines
+        \item Use Claude and Cursor AI daily to accelerate development, generating test cases, debugging edge cases, and creating technical documentation, shipping multiple features weekly through AI-assisted coding workflows
+        \item Designed production RAG pipelines with PostgreSQL, PostGIS, and vector databases, implementing intelligent routing and reducing query latency from 45-60 seconds to 0.25 seconds through optimization
+        \item Collaborate with founding team to translate business requirements into technical solutions, explaining analytical methodologies to non-technical stakeholders
+    \end{itemize}
+    \end{onecolentry}
+
+    \vspace{0.10 cm}
+
+    \begin{twocolentry}{\textit{Jan 2026 - Present}}
+        \textbf{AI Applications Engineer}
+        
+        \textit{Cloud2 Labs - Remote}
+    \end{twocolentry}
+    \begin{onecolentry}
+    \begin{itemize}
+        \item Developed RouteLLM system using Python, FastAPI, and Pydantic for data validation, implementing intelligent query routing with Docker containerization and CI/CD pipelines
+        \item Delivered POC within 2-week timeline by leveraging AI coding assistants, demonstrating ability to ship production solutions in fast-paced startup environment
+    \end{itemize}
+    \end{onecolentry}
+
+    \vspace{0.10 cm}
+
+    \begin{twocolentry}{\textit{Feb 2024 - Dec 2025}}
+        \textbf{Machine Learning Research Engineer}
+        
+        \textit{Rutgers Urban and Civic Informatics Laboratory - New Brunswick, NJ}
+    \end{twocolentry}
+    \begin{onecolentry}
+    \begin{itemize}
+        \item Developed ML framework using PyTorch and XGBoost achieving R² of 0.85-0.92 across 40,000+ units through feature engineering, statistical analysis, hyperparameter tuning, and model validation
+        \item Implemented data pipelines with Apache Spark processing TB-scale datasets, writing Python and SQL scripts to clean and standardize messy real-world data, reducing computation time by 80\%
+        \item Conducted exploratory data analysis on geospatial datasets, tracking performance metrics and documenting results while collaborating with interdisciplinary teams to communicate technical findings
+    \end{itemize}
+    \end{onecolentry}
+
+    \vspace{0.10 cm}
+
+    \begin{twocolentry}{\textit{Jul 2021 – Jul 2022}}
+        \textbf{Data Scientist}
+        
+        \textit{Google via DKSH Smollan - Mumbai, India}
+    \end{twocolentry}
+    \begin{onecolentry}
+        \begin{itemize}
+        \item Built automated ML pipelines on GCP using Python, SQL, and BigQuery for predictive analytics, writing efficient queries to clean and validate data, reducing dashboard load times by 50\%
+        \item Developed production data systems processing 100+ products, creating technical documentation explaining analytical approaches to business stakeholders and account managers
+        \item Collaborated with cross-functional teams to translate business questions into technical solutions
+    \end{itemize}
+    \end{onecolentry}
+
+\vspace{0.06 cm}
+
+    \section{Projects}
+
+    \begin{twocolentry}{\textit{Dec 2025}}
+        \textbf{Foldex - Multimodal RAG System} \href{https://github.com/arpan1221/foldex}{GitHub}
+    \end{twocolentry}
+    \begin{onecolentry}
+    \begin{itemize}
+        \item Built data processing pipeline using Python, LangChain, FastAPI, and Pydantic, processing 10+ document formats with data cleaning and validation scripts for unstructured data (PDFs, audio, images)
+        \item Leveraged Claude and Cursor AI to accelerate development by generating boilerplate code, creating test cases, and synthesizing technical documentation, demonstrating practical AI fluency
+    \end{itemize}
+    \end{onecolentry}
+
+    \vspace{0.06 cm}
+
+    \begin{twocolentry}{\textit{Oct 2025}}
+        \textbf{ChatMap - Geospatial Analytics System} \href{https://github.com/arpan1221}{GitHub}
+    \end{twocolentry}
+    \begin{onecolentry}
+    \begin{itemize}
+        \item Designed multi-agent AI system using LangChain and LangGraph with PostgreSQL + PostGIS for geospatial data analysis, implementing intelligent query routing with Qdrant vector database
+    \end{itemize}
+    \end{onecolentry}
+
+    \vspace{0.06 cm}
+
+    \begin{twocolentry}{\textit{Oct 2024 – Dec 2024}}
+        \textbf{Academic Paper Recommendation System} \href{https://github.com/arpan1221/Research_Paper_Recommendation_System}{GitHub}
+    \end{twocolentry}
+    \begin{onecolentry}
+    \begin{itemize}
+        \item Developed hybrid ML system processing 99,942 papers, implementing data cleaning workflows and using TF-IDF, Sentence-BERT embeddings, and ensemble methods, achieving 78.9\% accuracy through iterative feature engineering
+    \end{itemize}
+    \end{onecolentry}
+
+\vspace{0.06 cm}
+
+    \section{Education}
+
+    \begin{twocolentry}{\textit{Sep 2023 – May 2025}}
+        \textbf{Rutgers University} – New Brunswick, NJ
+        
+        \textit{Master of Science in Statistics and Data Science, GPA 3.8/4.0}
+    \end{twocolentry}
+    
+    \vspace{0.06cm}
+    
+    \begin{twocolentry}{\textit{Aug 2019 – Jun 2023}}
+        \textbf{Sardar Patel Institute of Technology} – Mumbai, India
+        
+        \textit{Bachelor of Technology in Electronics Engineering, Minor in Computer Engineering, GPA: 8.81/10}
+    \end{twocolentry}
+
+\end{document}

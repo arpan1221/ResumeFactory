@@ -1,0 +1,266 @@
+\documentclass[11pt, letterpaper]{article}
+% Packages:
+\usepackage[
+    ignoreheadfoot,
+    top=0.25 cm,
+    bottom=0 cm,
+    left=0.5 cm,
+    right=0.5 cm,
+    footskip=1.0 cm,
+]{geometry}
+\usepackage{titlesec}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage[dvipsnames]{xcolor}
+\definecolor{primaryColor}{RGB}{0, 79, 144}
+\usepackage{enumitem}
+\usepackage{fontawesome5}
+\usepackage{amsmath}
+\usepackage[
+    pdftitle={Ganesharpan Annajirao Nookala's CV},
+    pdfauthor={Ganesharpan Annajirao Nookala},
+    pdfcreator={LaTeX},
+    colorlinks=true,
+    urlcolor=primaryColor
+]{hyperref}
+\usepackage{setspace}
+\setstretch{0.80}
+\usepackage[pscoord]{eso-pic}
+\usepackage{calc}
+\usepackage{bookmark}
+\usepackage{lastpage}
+\usepackage{changepage}
+\usepackage{paracol}
+\usepackage{ifthen}
+\usepackage{needspace}
+\usepackage{iftex}
+
+\ifPDFTeX
+    \input{glyphtounicode}
+    \pdfgentounicode=1
+    \usepackage[utf8]{inputenc}
+    \usepackage{lmodern}
+\fi
+
+% Settings
+\AtBeginEnvironment{adjustwidth}{\partopsep0pt}
+\pagestyle{empty}
+\setcounter{secnumdepth}{0}
+\setlength{\parindent}{0pt}
+\setlength{\topskip}{0pt}
+\setlength{\columnsep}{0cm}
+
+\makeatletter
+\let\ps@customFooterStyle\ps@plain
+\patchcmd{\ps@customFooterStyle}{\thepage}{
+    \color{gray}\textit{}
+}{}{} 
+\makeatother
+\pagestyle{customFooterStyle}
+
+\titleformat{\section}{\needspace{4\baselineskip}\bfseries\large}{}{0pt}{}[\vspace{1pt}\titlerule]
+
+\titlespacing{\section}{
+    -1pt
+}{
+    0.16 cm
+}{
+    0.08 cm
+}
+
+\renewcommand\labelitemi{$\circ$}
+
+\newenvironment{onecolentry}{
+    \begin{adjustwidth}{
+        0.2 cm + 0.00001 cm
+    }{
+        0.2 cm + 0.00001 cm
+    }
+}{
+    \end{adjustwidth}
+}
+
+\newenvironment{twocolentry}[2][]{
+    \onecolentry
+    \def\secondColumn{#2}
+    \setcolumnwidth{\fill, 4.5 cm}
+    \begin{paracol}{2}
+}{
+    \switchcolumn \raggedleft \secondColumn
+    \end{paracol}
+    \endonecolentry
+}
+
+\newenvironment{header}{
+    \setlength{\topsep}{0pt}\par\kern\topsep\centering\linespread{1.5}
+}{
+    \par\kern\topsep
+}
+
+\let\hrefWithoutArrow\href
+\renewcommand{\href}[2]{\hrefWithoutArrow{#1}{\ifthenelse{\equal{#2}{}}{ }{#2 }\raisebox{.15ex}{\footnotesize \faExternalLink*}}}
+
+\begin{document}
+    \newcommand{\AND}{\unskip
+        \cleaders\copy\ANDbox\hskip\wd\ANDbox
+        \ignorespaces
+    }
+    \newsavebox\ANDbox
+    \sbox\ANDbox{}
+
+    \begin{header}
+        \textbf{\fontsize{16 pt}{16 pt}\selectfont Ganesharpan Annajirao Nookala}
+
+        \vspace{0.025 cm}
+
+        \normalsize
+        \mbox{{\color{black}\footnotesize\faMapMarker*}\hspace*{0.13cm}Austin, TX}%
+        \kern 0.25 cm%
+        \AND%
+        \kern 0.25 cm%
+        \mbox{\hrefWithoutArrow{mailto:arpan.nookala@rutgers.edu}{\color{black}{\footnotesize\faEnvelope[regular]}\hspace*{0.13cm}arpan.nookala@rutgers.edu}}%
+        \kern 0.25 cm%
+        \AND%
+        \kern 0.25 cm%
+        \mbox{\hrefWithoutArrow{tel:+1-732-470-6390}{\color{black}{\footnotesize\faPhone*}\hspace*{0.13cm}+1 732-470-6390}}%
+        \kern 0.25 cm%
+        \AND%
+        \kern 0.25 cm%
+        \mbox{\href{https://www.linkedin.com/in/arpan-nookala/}{\color{black}{\footnotesize\faLinkedinIn}\hspace*{0.13cm}LinkedIn}}%
+        \kern 0.25 cm%
+        \AND%
+        \kern 0.25 cm%
+        \mbox{\href{https://github.com/arpan1221}{\color{black}{\footnotesize\faGithub}\hspace*{0.13cm}GitHub}}%
+    \end{header}
+
+    \vspace{0.1 cm}
+
+    \section{Technical Skills}
+    \begin{onecolentry}
+    \textbf{Languages:} Python, SQL, JavaScript/TypeScript, HTML/CSS \\
+    \textbf{Software Engineering:} FastAPI, REST APIs, SQLAlchemy ORM, Unit Testing, Design Patterns, Agile/Scrum \\
+    \textbf{Data Infrastructure:} DuckDB, PostgreSQL, Snowflake, BigQuery, Dagster, Spark, Relational Databases \\
+    \textbf{Containerization \& DevOps:} Docker, BuildKit, Kubernetes, GCP, AWS (S3, ECS), Git, CI/CD \\
+    \textbf{Analysis \& ML:} PyTorch, NumPy, SciPy, Pandas, XGBoost, Data Visualization, Performance Profiling
+    \end{onecolentry}
+
+    \vspace{0.1 cm}
+
+    \section{Professional Experience}
+
+    \begin{twocolentry}{\textit{Aug 2025 -- Present}}
+        \textbf{Full Stack Software Engineer}
+        
+        \textit{Parcyl.ai (formerly Syndnet) -- Austin, TX (Remote)}
+    \end{twocolentry}
+    \begin{onecolentry}
+    \begin{itemize}
+        \item Designed and built \textbf{data infrastructure and user experience} end-to-end as a founding engineer, architecting a high-performance OLAP query engine over DuckDB for search, analysis, and report generation across 200M+ rows of structured and geospatial data
+        \item Constructed scalable \textbf{ETL pipelines} from Snowflake through Dagster to DuckDB/MotherDuck, independently owning data ingestion, geospatial enrichment, and downstream data infrastructure with rigorous quality assurance
+        \item Optimized \textbf{query performance and reliability} by evaluating execution plans across data modalities, reducing end-to-end query latency from 45--60 seconds to 0.25 seconds through systematic profiling and architectural iteration
+        \item Owned \textbf{full-stack delivery} from backend (FastAPI, SQLAlchemy ORM, AsyncPG) to frontend (TypeScript), participating in architecture reviews and maintaining high standards for code quality, testing, and maintainability
+    \end{itemize}
+    \end{onecolentry}
+
+    \vspace{0.10 cm}
+
+    \begin{twocolentry}{\textit{Jan 2026 -- Present}}
+        \textbf{AI Applications Engineer}
+        
+        \textit{Cloud2 Labs -- Remote}
+    \end{twocolentry}
+    \begin{onecolentry}
+    \begin{itemize}
+        \item Engineered \textbf{containerized deployment infrastructure} using Docker and BuildKit, packaging custom images and orchestrating multi-service pods on enterprise hardware with FastAPI serving layers
+        \item Instrumented \textbf{performance monitoring} using Langfuse and Grafana, tracking latency, throughput, and resource utilization; validated routing logic selected optimal configuration \textbf{80\%} of the time through systematic benchmarking
+        \item Worked cross-functionally with \textbf{enterprise engineering teams} to translate requirements into performant software solutions, maintaining code quality and documentation standards across deployments
+    \end{itemize}
+    \end{onecolentry}
+
+    \vspace{0.10 cm}
+
+    \begin{twocolentry}{\textit{Feb 2024 -- Dec 2025}}
+        \textbf{Software \& Research Engineer}
+        
+        \textit{Rutgers Urban and Civic Informatics Laboratory -- New Brunswick, NJ}
+    \end{twocolentry}
+    \begin{onecolentry}
+    \begin{itemize}
+        \item Reimplemented \textbf{Iterative Proportional Fitting} from R to vectorized Python, restructuring convergence logic, matrix operations, and numerical algorithms for a \textbf{6x computational speedup} -- demonstrating strong focus on performance optimization
+        \item Designed and implemented \textbf{deep learning models} in PyTorch with custom loss functions and feature augmentation, improving prediction accuracy from \textbf{55\% to 75\%} through systematic experiment design and error analysis
+        \item Constructed \textbf{CTABGAN} synthetic data generators with PyTorch and XGBoost across 40,000+ geographic units; validated output quality with spatial autocorrelation analysis and distributional testing
+        \item Automated \textbf{data processing pipelines} with Spark for TB-scale preprocessing, feature engineering, and cross-validated evaluation, maintaining reproducibility and code quality across the research team
+    \end{itemize}
+    \end{onecolentry}
+
+    \vspace{0.10 cm}
+
+    \begin{twocolentry}{\textit{Jul 2021 -- Jul 2022}}
+        \textbf{Data Scientist}
+        
+        \textit{Google via DKSH Smollan -- Mumbai, India}
+    \end{twocolentry}
+    \begin{onecolentry}
+    \begin{itemize}
+        \item Automated \textbf{data pipelines on GCP} using Python, SQL, and BigQuery for analytics across \textbf{5,000+ products}, reducing dashboard load times by 50\% through query optimization and infrastructure redesign
+        \item Engineered \textbf{Selenium/Python} data extraction pipelines with automated scheduling, ensuring data accuracy and reliability across large-scale web collection workflows
+    \end{itemize}
+    \end{onecolentry}
+
+    \vspace{0.1 cm}
+
+    \section{Projects}
+
+    \begin{twocolentry}{\textit{Dec 2025}}
+        \textbf{Foldex -- Full-Stack Data Processing System} \href{https://github.com/arpan1221/foldex}{GitHub}
+    \end{twocolentry}
+    \begin{onecolentry}
+    \begin{itemize}
+        \item Built end-to-end data processing pipeline using FastAPI and LanceDB, handling 10+ document formats with containerized Docker deployment; owned full lifecycle from architecture design to deployment
+    \end{itemize}
+    \end{onecolentry}
+
+    \vspace{0.1 cm}
+
+    \begin{twocolentry}{\textit{Oct 2025}}
+        \textbf{ChatMap -- Real-Time Geospatial Analysis Tool} \href{https://github.com/arpan1221}{GitHub}
+    \end{twocolentry}
+    \begin{onecolentry}
+    \begin{itemize}
+        \item Designed multi-service application with Next.js frontend, Python backend, and vector database; iterated on architecture and user experience based on query-type performance evaluation
+    \end{itemize}
+    \end{onecolentry}
+
+    \vspace{0.1 cm}
+
+    \section{Publications}
+    \begin{twocolentry}{\textit{Aug 2023}}
+    \textbf{Deep RL based Intelligent Traffic Control} \href{https://doi.org/10.1109/TENSYMP55890.2023.10223639}{IEEE}
+    \textit{-- 1st Author,IEEE-TENSYMP 2023}
+    \end{twocolentry}
+
+    \vspace{0.05 cm}
+    \begin{twocolentry}{\textit{Oct 2022}}
+    \textbf{Deep RL for Automated Stock Trading} \href{https://link.springer.com/chapter/10.1007/978-3-031-16564-1_18}{Springer}
+    \textit{-- Co-Author, ISMIS 2022}
+    \end{twocolentry}
+
+    \vspace{0.1 cm}
+
+    \section{Education}
+
+    \begin{twocolentry}{\textit{Sep 2023 -- May 2025}}
+        \textbf{Rutgers University} -- New Brunswick, NJ
+        
+        \textit{M.S. in Statistics and Data Science, GPA 3.8/4.0}
+    \end{twocolentry}
+    
+    \vspace{0.1cm}
+    
+    \begin{twocolentry}{\textit{Aug 2019 -- Jun 2023}}
+        \textbf{Sardar Patel Institute of Technology} -- Mumbai, India
+        
+        \textit{B.Tech in Electronics Engineering, Minor Computer Engineering, 8.81/10}
+    \end{twocolentry}
+
+\end{document}

@@ -1,0 +1,116 @@
+% =============================================================================
+% Resume LaTeX template for Arpan Nookala
+% =============================================================================
+%
+% IMPORTANT: This is a working scaffold. Replace with Arpan's actual
+% production template (the one he has refined over ten months of use)
+% before the system goes live. The structural rules below MUST be preserved:
+%
+%   - Font: 11pt
+%   - \setstretch{0.78} default (range 0.68 - 0.78)
+%   - Bullets: $\circ$
+%   - Layout: paracol two-column with right column 4.5cm for dates
+%   - Color: primaryColor RGB{0, 79, 144}
+%   - Spacing: topsep/parsep 0.06cm, itemsep 0.02cm
+%   - Margins: top/bottom ~0.3cm, left/right ~0.5cm
+%   - Education uses onecolentry with \hfill for date alignment
+%   - Must compile to ONE PAGE with pdflatex -interaction=nonstopmode
+%   - fontawesome5 and lmodern may not be available; have fallbacks ready
+%
+% This template is rendered with a CUSTOM Jinja2 environment because LaTeX
+% uses { and } as part of its syntax. Use these delimiters in this file:
+%
+%   <<variable>>      for variable substitution
+%   <% if x %><% endif %>   for control flow
+%   <# comment #>     for comments
+%
+% Default {{ }} and {% %} are NOT processed here.
+% =============================================================================
+
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[
+    top=0.3cm,
+    bottom=0.3cm,
+    left=0.5cm,
+    right=0.5cm,
+]{geometry}
+
+\usepackage{setspace}
+\setstretch{0.78}
+
+\usepackage{xcolor}
+\definecolor{primaryColor}{RGB}{0, 79, 144}
+
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+    colorlinks=true,
+    urlcolor=primaryColor,
+    linkcolor=primaryColor,
+}
+
+\usepackage{paracol}
+\usepackage{enumitem}
+\setlist[itemize]{
+    leftmargin=*,
+    topsep=0.06cm,
+    parsep=0.06cm,
+    itemsep=0.02cm,
+    label={$\circ$},
+}
+
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries\color{primaryColor}}{}{0pt}{}[\titlerule]
+\titlespacing*{\section}{0pt}{0.2cm}{0.1cm}
+
+\pagestyle{empty}
+
+% Helper for the date-aligned two-column entries.
+% Argument is the right-column text (e.g. dates). LaTeX disallows `#1` in
+% the end-body of \newenvironment, so we stash it in \twocolarg during begin
+% and emit it in end.
+\newenvironment{twocolentry}[1]{%
+    \def\twocolarg{#1}%
+    \columnratio{0.7}\begin{paracol}{2}%
+}{%
+    \switchcolumn\raggedleft\twocolarg\end{paracol}%
+}
+
+\newenvironment{onecolentry}{%
+    \begin{flushleft}%
+}{%
+    \end{flushleft}%
+}
+
+\begin{document}
+
+% ================== HEADER ==================
+\begin{center}
+    {\Large\bfseries Arpan Nookala}\\[2pt]
+    Houston, TX $\cdot$
+    \href{mailto:arpan.nookala@rutgers.edu}{arpan.nookala@rutgers.edu} $\cdot$
+    732-470-6360\\
+    \href{https://linkedin.com/in/arpan-nookala}{linkedin.com/in/arpan-nookala} $\cdot$
+    \href{https://github.com/arpan1221}{github.com/arpan1221}
+\end{center}
+
+% ================== BODY (filled by the generator) ==================
+% The generator fills <<body_content>> with section content following the
+% archetype's section order. Each experience entry uses twocolentry for
+% date alignment.
+%
+% Example structure the generator might produce here:
+%
+% \section{Experience}
+%
+% \begin{twocolentry}{Aug 2024 -- Present}
+%     \textbf{First/Founding Full Stack AI Engineer}, Parcyl.ai \hfill Austin, TX
+% \end{twocolentry}
+% \begin{itemize}
+%     \item Architected ...
+%     \item Reduced ...
+% \end{itemize}
+
+<<body_content>>
+
+\end{document}

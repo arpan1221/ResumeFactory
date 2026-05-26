@@ -1,0 +1,51 @@
+% =============================================================================
+% Cover Letter LaTeX template for Arpan Nookala
+% =============================================================================
+%
+% Same color and font conventions as the resume. One page. 250-400 words.
+%
+% This template is rendered with a CUSTOM Jinja2 environment. Use:
+%   <<variable>>      for variable substitution
+%   <% if x %><% endif %>   for control flow
+%   <# comment #>     for comments
+%
+% Default {{ }} and {% %} are NOT processed here.
+% =============================================================================
+
+\documentclass[11pt,letterpaper]{letter}
+
+\usepackage[margin=0.7in]{geometry}
+\usepackage{xcolor}
+\definecolor{primaryColor}{RGB}{0, 79, 144}
+
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+    colorlinks=true,
+    urlcolor=primaryColor,
+    linkcolor=primaryColor,
+}
+
+\signature{Warm regards,\\Arpan Nookala}
+\address{%
+    Arpan Nookala\\%
+    Houston, TX\\%
+    \href{mailto:arpan.nookala@rutgers.edu}{arpan.nookala@rutgers.edu}\\%
+    732-470-6360\\%
+    \href{https://linkedin.com/in/arpan-nookala}{linkedin.com/in/arpan-nookala}%
+}
+
+\begin{document}
+
+\begin{letter}{%
+    <<recipient_name | default("Hiring Manager")>>\\%
+    <<company_name>>%
+}
+
+\opening{Dear <<recipient_salutation | default("Hiring Manager")>>,}
+
+<<body_paragraphs>>
+
+\closing{Warm regards,}
+
+\end{letter}
+\end{document}

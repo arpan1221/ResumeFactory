@@ -1,0 +1,73 @@
+Ganesharpan Annajirao Nookala
+* Austin, TX [regular] arpan.nookala@rutgers.edu * +1 732-470-6390 LinkedIn * GitHub *
+Technical Skills
+LLM Inference & Optimization: vLLM, TGI, PagedAttention, KV-Cache Reuse, Continuous & Chunked Prefill,
+Quantization, Speculative Decoding, LoRA Adapters, OpenAI-Compatible Streaming APIs
+ML Libraries & Frameworks: PyTorch, PyTorch Profiler, Hugging Face Transformers, FastAPI; familiarity with
+TensorRT, SGLang, CUDA toolchain concepts
+GPU Containers & Deployment: Docker, BuildKit, GPU-Aware Image Packaging, CI/CD, Linux; Kubernetes
+(working knowledge)
+Observability & Performance: Langfuse, LangSmith, Grafana, e2e Latency / TTFT / Throughput Profiling, Token-
+Cost Economics, Regression Detection
+Production Python & Data: Python, FastAPI, SQLAlchemy, AsyncPG, REST APIs, DuckDB, Snowflake, Dagster,
+PostgreSQL, GCP (BigQuery, Vertex AI), Git
+Professional Experience
+AI Applications Engineer
+Cloud2 Labs – Remote
+Jan 2026 – Present
+◦Deployed sovereign multilingual open-source LLMs as dedicated production inference servers on vLLM and
+TGI, productionizing PagedAttention KV-cache reuse , continuous batching, and chunked prefill for high-
+throughput multi-tenant traffic
+◦Tuned LLM optimization techniques — weight quantization, speculative decoding, and LoRA adapter hot-
+swap — to lower TTFT and per-token cost; packaged GPU-aware custom Docker images via BuildKit and exposed
+OpenAI-compatible streaming APIs via FastAPI
+◦Instrumented Langfuse, LangSmith, and Grafana dashboards tracking e2e latency, TTFT, GPU utilization, and
+token-cost economics, isolating regressions and surfacing kernel-, scheduler-, and request-batching-level bottlenecks
+to upstream peers
+◦Validated a matrix-factorization model router (RouteLLM) that selects the optimal backend 80% of the
+time across multi-provider deployments, benchmarked over 1,000+ requests
+Founding AI Engineer
+Parcyl.ai (formerly Syndnet) – Austin, TX (Remote)
+Aug 2025 – Present
+◦Architected ScoutGPT to production as the founding engineer: an LLM-powered agent on LangChain/LangGraph
+over a DuckDB OLAP engine spanning 200M+ rows of structured and geospatial data, owning prompting, tool-
+calling, eval, and deployment
+◦Engineered intelligent model routing across multiple LLM providers and drove end-to-end response latency from
+45s to 0.25s (180x) via systematic benchmarking, request batching, and inference-server tuning
+◦Orchestrated Snowflake→Dagster→DuckDB/MotherDuck pipelines and shipped FastAPI/SQLAlchemy/AsyncPG
+services with reference patterns adopted by downstream consumers
+Machine Learning Research Engineer
+Rutgers Urban and Civic Informatics Laboratory – New Brunswick, NJ
+Feb 2024 – Dec 2025
+◦Trained deep hurdle models in PyTorch with heterogeneous feature augmentation, focal loss, and subspace
+tuning, lifting classification accuracy from 55% to 75% on TB-scale tabular data
+◦Reimplemented Iterative Proportional Fitting from R to vectorized Python for a6x system-level speedup; profiled
+hot loops and refactored memory access patterns to remove the dominant bottleneck
+Data Scientist
+Google via DKSH Smollan – Mumbai, India
+Jul 2021 – Jul 2022
+◦Deployed data and ML pipelines on GCP (Python, SQL, BigQuery, Vertex AI) across 5,000+ products ; cut
+dashboard load times 50% via query-plan profiling and aggregate caching
+Projects
+Foldex – Multimodal RAG Inference System GitHub * Dec 2025
+◦Constructed end-to-end RAG inference pipeline with LangChain, FastAPI, and LanceDB ingesting 10+ document
+formats with streaming token delivery; Docker-deployed as a public reference architecture
+ChatMap – Local-Inference Conversational AI GitHub * Oct 2025
+◦Designed multi-agent LLM system in Next.js with LangChain orchestration, Ollama local inference, and Qdrant
+vector retrieval over an OpenAI-compatible API surface
+Education
+Rutgers University – New Brunswick, NJ
+M.S. in Statistics and Data Science, GPA 3.8/4.0
+Sep 2023 – May 2025
+Sardar Patel Institute of Technology – Mumbai, India
+B.Tech in Electronics Engineering, Minor Computer Engineering, 8.81/10
+Aug 2019 – Jun 2023
+Publications
+Deep Reinforcement Learning based Intelligent Traffic Control IEEE TENSYMP
+2023 *
+Aug 2023
+First Author – IEEE TENSYMP 2023, Canberra, Australia (DOI: 10.1109/TENSYMP55890.2023.10223639)
+Deep Reinforcement Learning based Automated Stock Trading: Inclusion of Short
+Selling Springer ISMIS 2022 *
+Oct 2022
+Co-Author – 26th Intl. Symposium on Methodologies for Intelligent Systems, Cosenza, Italy

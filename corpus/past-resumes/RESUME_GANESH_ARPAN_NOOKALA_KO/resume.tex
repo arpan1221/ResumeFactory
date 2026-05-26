@@ -1,0 +1,264 @@
+\documentclass[10.75pt, letterpaper]{article}
+
+% Packages:
+\usepackage[
+    ignoreheadfoot,
+    top=0.25 cm,
+    bottom=0 cm,
+    left=0.5 cm,
+    right=0.5 cm,
+    footskip=1.0 cm,
+]{geometry}
+\usepackage{titlesec}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage[dvipsnames]{xcolor}
+\definecolor{primaryColor}{RGB}{0, 79, 144}
+\usepackage{enumitem}
+\usepackage{fontawesome5}
+\usepackage{amsmath}
+\usepackage[
+    pdftitle={Ganesharpan Annajirao Nookala's CV},
+    pdfauthor={Ganesharpan Annajirao Nookala},
+    pdfcreator={LaTeX},
+    colorlinks=true,
+    urlcolor=primaryColor
+]{hyperref}
+\usepackage{setspace}
+\setstretch{0.80}
+\usepackage[pscoord]{eso-pic}
+\usepackage{calc}
+\usepackage{bookmark}
+\usepackage{lastpage}
+\usepackage{changepage}
+\usepackage{paracol}
+\usepackage{ifthen}
+\usepackage{needspace}
+\usepackage{iftex}
+
+\ifPDFTeX
+    \input{glyphtounicode}
+    \pdfgentounicode=1
+    \usepackage[utf8]{inputenc}
+    \usepackage{lmodern}
+\fi
+
+% Settings
+\AtBeginEnvironment{adjustwidth}{\partopsep0pt}
+\pagestyle{empty}
+\setcounter{secnumdepth}{0}
+\setlength{\parindent}{0pt}
+\setlength{\topskip}{0pt}
+\setlength{\columnsep}{0cm}
+
+\makeatletter
+\let\ps@customFooterStyle\ps@plain
+\patchcmd{\ps@customFooterStyle}{\thepage}{
+    \color{gray}\textit{}
+}{}{} 
+\makeatother
+\pagestyle{customFooterStyle}
+
+\titleformat{\section}{\needspace{4\baselineskip}\bfseries\large}{}{0pt}{}[\vspace{1pt}\titlerule]
+
+\titlespacing{\section}{
+    -1pt
+}{
+    0.20 cm
+}{
+    0.12 cm
+}
+
+\renewcommand\labelitemi{$\circ$}
+\newenvironment{highlights}{
+    \begin{itemize}[
+        topsep=0.06 cm,
+        parsep=0.06 cm,
+        partopsep=0pt,
+        itemsep=0pt,
+        leftmargin=0.4 cm + 10pt
+    ]
+}{
+    \end{itemize}
+}
+
+\newenvironment{onecolentry}{
+    \begin{adjustwidth}{
+        0.2 cm + 0.00001 cm
+    }{
+        0.2 cm + 0.00001 cm
+    }
+}{
+    \end{adjustwidth}
+}
+
+\newenvironment{twocolentry}[2][]{
+    \onecolentry
+    \def\secondColumn{#2}
+    \setcolumnwidth{\fill, 4.5 cm}
+    \begin{paracol}{2}
+}{
+    \switchcolumn \raggedleft \secondColumn
+    \end{paracol}
+    \endonecolentry
+}
+
+\newenvironment{header}{
+    \setlength{\topsep}{0pt}\par\kern\topsep\centering\linespread{1.5}
+}{
+    \par\kern\topsep
+}
+
+\let\hrefWithoutArrow\href
+\renewcommand{\href}[2]{\hrefWithoutArrow{#1}{\ifthenelse{\equal{#2}{}}{ }{#2 }\raisebox{.15ex}{\footnotesize \faExternalLink*}}}
+
+\begin{document}
+    \newcommand{\AND}{\unskip
+        \cleaders\copy\ANDbox\hskip\wd\ANDbox
+        \ignorespaces
+    }
+    \newsavebox\ANDbox
+    \sbox\ANDbox{}
+
+    \begin{header}
+        \textbf{\fontsize{16 pt}{16 pt}\selectfont Ganesharpan Annajirao Nookala}
+
+        \vspace{0.15 cm}
+
+        \normalsize
+        \mbox{{\color{black}\footnotesize\faMapMarker*}\hspace*{0.13cm}Texas, US}%
+        \kern 0.25 cm%
+        \AND%
+        \kern 0.25 cm%
+        \mbox{\hrefWithoutArrow{mailto:arpan.nookala@rutgers.edu}{\color{black}{\footnotesize\faEnvelope[regular]}\hspace*{0.13cm}arpan.nookala@rutgers.edu}}%
+        \kern 0.25 cm%
+        \AND%
+        \kern 0.25 cm%
+        \mbox{\hrefWithoutArrow{tel:+1-732-470-6390}{\color{black}{\footnotesize\faPhone*}\hspace*{0.13cm}+1 732-470-6390}}%
+        \kern 0.25 cm%
+        \AND%
+        \kern 0.25 cm%
+        \mbox{\href{https://www.linkedin.com/in/arpan-nookala/}{\color{black}{\footnotesize\faLinkedinIn}\hspace*{0.13cm}LinkedIn}}%
+        \kern 0.25 cm%
+        \AND%
+        \kern 0.25 cm%
+        \mbox{\href{https://github.com/arpan1221}{\color{black}{\footnotesize\faGithub}\hspace*{0.13cm}GitHub}}%
+        \kern 0.25 cm%
+        \AND%
+        \kern 0.25 cm%
+        \mbox{\href{https://v0-lego-f1-portfolio.vercel.app/}{\color{black}{\footnotesize\faGlobe}\hspace*{0.13cm}Portfolio}}%
+    \end{header}
+
+    \section{Education}
+    \begin{twocolentry}{\textit{Sep 23 – May 25}}
+        \textbf{Rutgers University} – New Brunswick, NJ
+        
+        \textit{Master of Science in Data Science, GPA 3.8/4.0}
+    \end{twocolentry}
+    \vspace{0.06cm}
+    \begin{twocolentry}{\textit{Aug 19 – Jun 23}}
+        \textbf{Sardar Patel Institute of Technology} – Mumbai, India
+    \end{twocolentry}
+    \begin{onecolentry}
+        \textit{Bachelor of Technology in Electronics Engineering, Minor in Computer Engineering, GPA: 8.81/10}
+    \end{onecolentry}
+
+    \section{Technical Skills}
+    \begin{onecolentry}
+    \textbf{Programming \& ML Frameworks:} Python (Pandas, NumPy, Scikit-learn), TensorFlow, PyTorch, LLM Integration \\
+    \textbf{Agentic AI \& LLMs:} LLM-based Agents, Multi-Agent Systems, Autonomous Workflows, Reinforcement Learning \\
+    \textbf{Multimodal AI:} NLP (BERT, Sentence Transformers), Computer Vision, Information Extraction, Text-to-SQL \\
+    \textbf{Cloud Platforms \& Deployment:} AWS (ECS, Lambda, S3), GCP (Cloud Functions, BigQuery), Docker, Kubernetes \\
+    \textbf{Enterprise Automation:} FastAPI, REST APIs, Distributed Systems, Apache Spark, Ray Framework \\
+    \textbf{Data Engineering:} PostgreSQL+PostGIS, ETL Pipelines, Real-time Processing, SQL, Statistical Analysis
+    \end{onecolentry}
+
+    \section{Experience}
+    \begin{twocolentry}{\textit{Aug 25 - Present}}
+        \textbf{Applied ML Engineer / Founding Engineer}
+        
+        \textit{Syndnet}
+    \end{twocolentry}
+    \begin{onecolentry}
+    \begin{itemize}
+        \item Designed and deployed ScoutGPT agentic framework with LLM-based query understanding for text-to-SQL and text-to-map automation, processing 10M+ real estate records with 95\% query classification accuracy
+        \item Built multimodal information extraction system processing unstructured data from property records, permits, and spatial datasets, converting raw enterprise data into structured insights for automated workflows
+        \item Implemented intelligent query routing system where AI processes natural language queries, plans database operations, and executes spatial analysis tasks, enabling reliable real estate automation
+        \item Deployed scalable enterprise platform using AWS infrastructure with PostgreSQL+PostGIS backend, serving real-time property queries with optimized response times
+        \item Developed LLM-based query understanding system with custom entity extraction achieving 95\% classification accuracy, integrating latest advances in natural language processing for enterprise automation
+    \end{itemize}
+    \end{onecolentry}
+
+    \vspace{0.08 cm}
+
+    \begin{twocolentry}{\textit{Feb 24 - Present}}
+        \textbf{Machine Learning Research Assistant}
+        
+        \textit{Rutgers Urban and Civic Informatics Laboratory}
+    \end{twocolentry}
+    \begin{onecolentry}
+    \begin{itemize}
+        \item Developed and deployed predictive ML models using PyTorch and TensorFlow, improving accuracy by 11.7 percentage points across 40,000+ geographic units through advanced model optimization techniques
+        \item Built distributed data processing pipelines using Apache Spark for processing TB-scale census datasets, reducing computation time by 93\% through optimized data partitioning and parallel processing
+        \item Performed advanced statistical analysis including Moran's I spatial autocorrelation testing and feature engineering, achieving F1 score of 0.85 in XGBoost classification models
+    \end{itemize}
+    \end{onecolentry}
+
+    \vspace{0.08 cm}
+
+    \begin{twocolentry}{\textit{Jul 21 – Jul 22}}
+        \textbf{Data Science Intern}
+        
+        \textit{Google via DKSH Smollan}
+    \end{twocolentry}
+    \begin{onecolentry}
+        \begin{itemize}
+        \item Built production ML pipelines for 5000+ smartphone and smart home products using Python, GCP Cloud Functions, and distributed processing frameworks, improving system performance by 50\%
+        \item Implemented automated information extraction from enterprise datasets using ML models, processing structured and unstructured data to generate actionable business insights
+        \item Deployed robust ML solutions on Google Cloud Platform with BigQuery integration, ensuring scalability for large-scale enterprise automation needs while maintaining regulatory compliance
+        \item Mentored junior team members on ML best practices and production deployment strategies, fostering knowledge transfer and team growth in fast-paced environment
+    \end{itemize}
+    \end{onecolentry}
+
+    \section{Projects}
+    \begin{twocolentry}{\textit{2024}}
+        \textbf{ChatMap - Agentic Geospatial AI System} \href{https://github.com/arpan1221/ChatMap}{GitHub}
+    \end{twocolentry}
+    \begin{onecolentry}
+    \begin{itemize}
+        \item Built autonomous AI agent system using LLMs for conversational geospatial automation, implementing multi-agent workflows that perceive, reason, and act within complex mapping interfaces
+        \item Designed multimodal information extraction pipeline processing natural language, geographic data, and real-time APIs to enable reliable spatial automation with minimal human intervention
+        \item Implemented agentic reasoning framework achieving 95\% intent classification accuracy, where AI agents plan and execute location-based tasks while adapting to changing environmental conditions
+        \item Deployed scalable enterprise solution using Docker and cloud infrastructure, demonstrating practical application of cutting-edge AI research in production environments
+    \end{itemize}
+    \end{onecolentry}
+
+    \vspace{0.08 cm}
+
+    \begin{twocolentry}{\textit{Oct 24 – Dec 24}}
+        \textbf{Academic Paper Recommendation System with ML Agents}
+    \end{twocolentry}
+    \begin{onecolentry}
+    \begin{itemize}
+        \item Developed intelligent recommendation agents processing 99,942 academic papers using advanced ML frameworks, implementing multi-agent system for automated content analysis and user preference learning
+        \item Built reinforcement learning-based recommendation system achieving 78.9\% accuracy through statistical modeling and comprehensive evaluation, demonstrating practical application of ML research techniques
+    \end{itemize}
+    \end{onecolentry}
+
+    \section{Publications \& Research}
+    \begin{twocolentry}{\textit{Aug 23}}
+    \textbf{Deep Reinforcement Learning based Intelligent Traffic Control} \href{https://doi.org/10.1109/TENSYMP55890.2023.10223639}{IEEE TENSYMP 2023}
+    \end{twocolentry}
+    \begin{onecolentry}
+        \textit{First-authored research on autonomous agent systems for optimization problems, demonstrating expertise in reinforcement learning}
+    \end{onecolentry}
+    
+    \vspace{0.04 cm}
+    \begin{twocolentry}{\textit{Oct 22}}
+    \textbf{Deep Reinforcement Learning for Automated Stock Trading} \href{https://link.springer.com/chapter/10.1007/978-3-031-16564-1_18}{Springer}
+    \end{twocolentry}
+    \begin{onecolentry}
+        \textit{Co-authored research on agentic workflows for financial automation, showcasing application of cutting-edge AI research to solve complex enterprise challenges}
+    \end{onecolentry}
+
+\end{document}

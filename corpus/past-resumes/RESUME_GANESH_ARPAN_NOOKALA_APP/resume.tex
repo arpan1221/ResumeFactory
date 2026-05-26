@@ -1,0 +1,272 @@
+\documentclass[11pt, letterpaper]{article}
+% Packages:
+\usepackage[
+    ignoreheadfoot,
+    top=0.25 cm,
+    bottom=0 cm,
+    left=0.5 cm,
+    right=0.5 cm,
+    footskip=1.0 cm,
+]{geometry}
+\usepackage{titlesec}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage[dvipsnames]{xcolor}
+\definecolor{primaryColor}{RGB}{0, 79, 144}
+\usepackage{enumitem}
+\usepackage{fontawesome5}
+\usepackage{amsmath}
+\usepackage[
+    pdftitle={Ganesharpan Annajirao Nookala's CV},
+    pdfauthor={Ganesharpan Annajirao Nookala},
+    pdfcreator={LaTeX},
+    colorlinks=true,
+    urlcolor=primaryColor
+]{hyperref}
+\usepackage{setspace}
+\setstretch{0.80}
+\usepackage[pscoord]{eso-pic}
+\usepackage{calc}
+\usepackage{bookmark}
+\usepackage{lastpage}
+\usepackage{changepage}
+\usepackage{paracol}
+\usepackage{ifthen}
+\usepackage{needspace}
+\usepackage{iftex}
+
+\ifPDFTeX
+    \input{glyphtounicode}
+    \pdfgentounicode=1
+    \usepackage[utf8]{inputenc}
+    \usepackage{lmodern}
+\fi
+
+% Settings
+\AtBeginEnvironment{adjustwidth}{\partopsep0pt}
+\pagestyle{empty}
+\setcounter{secnumdepth}{0}
+\setlength{\parindent}{0pt}
+\setlength{\topskip}{0pt}
+\setlength{\columnsep}{0cm}
+
+\makeatletter
+\let\ps@customFooterStyle\ps@plain
+\patchcmd{\ps@customFooterStyle}{\thepage}{
+    \color{gray}\textit{}
+}{}{} 
+\makeatother
+\pagestyle{customFooterStyle}
+
+\titleformat{\section}{\needspace{4\baselineskip}\bfseries\large}{}{0pt}{}[\vspace{1pt}\titlerule]
+
+\titlespacing{\section}{
+    -1pt
+}{
+    0.16 cm
+}{
+    0.08 cm
+}
+
+\renewcommand\labelitemi{$\circ$}
+\newenvironment{highlights}{
+    \begin{itemize}[
+        topsep=0.06 cm,
+        parsep=0.06 cm,
+        partopsep=0pt,
+        itemsep=0pt,
+        leftmargin=0.4 cm + 10pt
+    ]
+}{
+    \end{itemize}
+}
+
+\newenvironment{onecolentry}{
+    \begin{adjustwidth}{
+        0.2 cm + 0.00001 cm
+    }{
+        0.2 cm + 0.00001 cm
+    }
+}{
+    \end{adjustwidth}
+}
+
+\newenvironment{twocolentry}[2][]{
+    \onecolentry
+    \def\secondColumn{#2}
+    \setcolumnwidth{\fill, 4.5 cm}
+    \begin{paracol}{2}
+}{
+    \switchcolumn \raggedleft \secondColumn
+    \end{paracol}
+    \endonecolentry
+}
+
+\newenvironment{header}{
+    \setlength{\topsep}{0pt}\par\kern\topsep\centering\linespread{1.5}
+}{
+    \par\kern\topsep
+}
+
+\let\hrefWithoutArrow\href
+\renewcommand{\href}[2]{\hrefWithoutArrow{#1}{\ifthenelse{\equal{#2}{}}{ }{#2 }\raisebox{.15ex}{\footnotesize \faExternalLink*}}}
+
+\begin{document}
+    \newcommand{\AND}{\unskip
+        \cleaders\copy\ANDbox\hskip\wd\ANDbox
+        \ignorespaces
+    }
+    \newsavebox\ANDbox
+    \sbox\ANDbox{}
+
+    \begin{header}
+        \textbf{\fontsize{16 pt}{16 pt}\selectfont Ganesharpan Annajirao Nookala}
+
+        \vspace{0.05 cm}
+
+        \normalsize
+        \mbox{{\color{black}\footnotesize\faMapMarker*}\hspace*{0.13cm}Austin, TX}%
+        \kern 0.25 cm%
+        \AND%
+        \kern 0.25 cm%
+        \mbox{\hrefWithoutArrow{mailto:arpan.nookala@rutgers.edu}{\color{black}{\footnotesize\faEnvelope[regular]}\hspace*{0.13cm}arpan.nookala@rutgers.edu}}%
+        \kern 0.25 cm%
+        \AND%
+        \kern 0.25 cm%
+        \mbox{\hrefWithoutArrow{tel:+1-732-470-6390}{\color{black}{\footnotesize\faPhone*}\hspace*{0.13cm}+1 732-470-6390}}%
+        \kern 0.25 cm%
+        \AND%
+        \kern 0.25 cm%
+        \mbox{\href{https://www.linkedin.com/in/arpan-nookala/}{\color{black}{\footnotesize\faLinkedinIn}\hspace*{0.13cm}LinkedIn}}%
+        \kern 0.25 cm%
+        \AND%
+        \kern 0.25 cm%
+        \mbox{\href{https://github.com/arpan1221}{\color{black}{\footnotesize\faGithub}\hspace*{0.13cm}GitHub}}%
+    \end{header}
+
+\vspace{0.06 cm}
+
+    \section{Technical Skills}
+    \begin{onecolentry}
+    \textbf{Machine Learning:} Anomaly Detection, Recommendation Systems, Time-Series Modeling, Feature Engineering, Model Validation (A/B Testing, Precision/Recall, ROC AUC), Predictive Modeling, Ensemble Methods \\
+    \textbf{Programming \& Data:} Python, SQL, R, Pandas, NumPy, Scikit-learn, PyTorch, TensorFlow, XGBoost, Statistical Analysis, EDA \\
+    \textbf{Cloud \& Infrastructure:} AWS, GCP, BigQuery, Apache Spark, Docker, FastAPI, Pydantic, PostgreSQL, ETL Pipelines \\
+    \textbf{Tools \& Visualization:} Tableau, Power BI, matplotlib, Git, Claude, Cursor AI, Jupyter, Vector Databases (LanceDB, Qdrant)
+    \end{onecolentry}
+
+    \vspace{0.06 cm}
+    
+    \section{Professional Experience}
+
+    \begin{twocolentry}{\textit{Aug 2025 - Present}}
+        \textbf{Founding AI Engineer}
+        
+        \textit{Parcyl.ai - Austin, TX (Remote)}
+    \end{twocolentry}
+    \begin{onecolentry}
+    \begin{itemize}
+        \item Built conversational AI platform (ScoutGPT) using Python, LangChain, and LangGraph, performing extensive EDA and feature engineering on complex raw datasets (200M rows, 14 tables) to design intent classification, entity recognition, and SQL generation pipelines
+        \item Designed database schema from scratch (PostgreSQL + PostGIS), building smart indexes and materialized views to optimize spatial query performance across 10+ relational tables for real estate data
+        \item Reduced query latency from 45-60 seconds to 0.25 seconds (p50) by implementing intelligent model routing — lightweight models for classification upfront, stronger models for complex generation downstream
+        \item Collaborated with founding team to translate business requirements into ML solutions, iteratively evaluating multiple model architectures and communicating performance tradeoffs to non-technical stakeholders
+    \end{itemize}
+    \end{onecolentry}
+
+    \vspace{0.10 cm}
+
+    \begin{twocolentry}{\textit{Feb 2024 - Dec 2025}}
+        \textbf{Data Science & Machine Learning Analyst}
+        
+        \textit{Rutgers Urban and Civic Informatics Laboratory - New Brunswick, NJ}
+    \end{twocolentry}
+    \begin{onecolentry}
+    \begin{itemize}
+        \item Developed ML framework using PyTorch and XGBoost achieving R\textsuperscript{2} of 0.85-0.92 across 40,000+ units through extensive feature engineering, hyperparameter tuning, and rigorous model validation with cross-validation splits
+
+        \item Built data pipelines with Apache Spark processing TB-scale unlabeled datasets, writing Python and SQL scripts to clean, standardize, and transform messy real-world data, reducing computation time by 80\%
+        \item Conducted exploratory data analysis on complex datasets, tracking performance metrics (precision, recall, F1) and documenting results while communicating technical findings to interdisciplinary teams
+    \end{itemize}
+    \end{onecolentry}
+
+    \vspace{0.10 cm}
+
+    \begin{twocolentry}{\textit{Jan 2026 - Present}}
+        \textbf{AI Applications Engineer}
+        
+        \textit{Cloud2 Labs - Remote}
+    \end{twocolentry}
+    \begin{onecolentry}
+    \begin{itemize}
+        \item Developed RouteLLM system using Python, FastAPI, and Pydantic for intelligent query routing with data validation, implementing classification logic and Docker containerization with CI/CD pipelines
+    \end{itemize}
+    \end{onecolentry}
+
+    \vspace{0.10 cm}
+
+    \begin{twocolentry}{\textit{Jul 2021 – Jul 2022}}
+        \textbf{Data Scientist}
+        
+        \textit{Google via DKSH Smollan - Mumbai, India}
+    \end{twocolentry}
+    \begin{onecolentry}
+        \begin{itemize}
+        \item Built automated ML pipelines on GCP using Python, SQL, and BigQuery for predictive analytics on 100+ products, implementing anomaly flagging in data quality checks and reducing dashboard load times by 50\%
+        \item Developed production data systems with model validation workflows, creating documentation explaining analytical approaches and performance metrics to business stakeholders and cross-functional teams
+    \end{itemize}
+    \end{onecolentry}
+
+\vspace{0.06 cm}
+
+    \section{Projects}
+
+    \begin{twocolentry}{\textit{Nov 2024 – Dec 2024}}
+        \textbf{Commodity Trading - Time-Series Anomaly Detection} \href{https://github.com/arpan1221}{GitHub}
+    \end{twocolentry}
+    \begin{onecolentry}
+    \begin{itemize}
+        \item Built time-series analytics platform integrating weather data with market indicators for coffee price prediction, implementing weather anomaly detection algorithms for frost events, drought conditions, and extreme rainfall using change-point detection techniques
+        \item Engineered rolling averages, lagged features, and technical indicators (MACD, RSI, Bollinger Bands) with backtesting validation across 2020-2024, evaluating strategy performance via Sharpe and Sortino ratios
+    \end{itemize}
+    \end{onecolentry}
+
+    \vspace{0.06 cm}
+
+    \begin{twocolentry}{\textit{Oct 2024 – Dec 2024}}
+        \textbf{Academic Paper Recommendation System} \href{https://github.com/arpan1221/Research_Paper_Recommendation_System}{GitHub}
+    \end{twocolentry}
+    \begin{onecolentry}
+    \begin{itemize}
+        \item Developed hybrid recommendation engine processing 99,942 papers using content-based filtering (TF-IDF, Sentence-BERT) and ensemble ranking methods with LanceDB vector database, achieving 78.9\% accuracy and 79.64\% F1 score
+    \end{itemize}
+    \end{onecolentry}
+
+    \vspace{0.06 cm}
+
+    \begin{twocolentry}{\textit{Sep 2023 – Dec 2023}}
+        \textbf{Credit Card Fraud Detection (Outlier Detection)} \href{https://github.com/arpan1221}{GitHub}
+    \end{twocolentry}
+    \begin{onecolentry}
+    \begin{itemize}
+        \item Built anomaly detection model processing 284,807+ transactions with extreme class imbalance (0.17\% fraud rate), achieving 95\% ROC AUC through SMOTE sampling, feature engineering, and precision/recall optimization with actionable risk scoring
+    \end{itemize}
+    \end{onecolentry}
+
+\vspace{0.06 cm}
+
+    \section{Education}
+
+    \begin{twocolentry}{\textit{Sep 2023 – May 2025}}
+        \textbf{Rutgers University} – New Brunswick, NJ
+        
+        \textit{Master of Science in Statistics and Data Science, GPA 3.8/4.0}
+    \end{twocolentry}
+    
+    \vspace{0.06cm}
+    
+    \begin{twocolentry}{\textit{Aug 2019 – Jun 2023}}
+        \textbf{Sardar Patel Institute of Technology} – Mumbai, India
+        
+        \textit{Bachelor of Technology in Electronics Engineering, Minor in Computer Engineering, GPA: 8.81/10}
+    \end{twocolentry}
+
+\end{document}

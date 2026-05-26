@@ -1,0 +1,183 @@
+%-------------------------
+% Resume in LaTeX
+%------------------------
+
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{fontawesome5}
+
+\input{glyphtounicode}
+
+% Font options
+\usepackage[sfdefault]{roboto}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Adjust margins
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-0.5in}
+\addtolength{\textheight}{1.0in}
+
+\urlstyle{same}
+
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Section formatting
+\titleformat{\section}{
+  \vspace{-6pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule\vspace{-5pt}]
+
+% Ensure PDF is machine readable
+\pdfgentounicode=1
+
+% Custom commands
+\newcommand{\resumeItem}[1]{
+  \item\small{
+    {#1 \vspace{-2pt}}
+  }
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & #2 \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
+
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+\begin{document}
+
+%----------HEADING----------
+\begin{center}
+    \textbf{\Huge Ganesharpan Annajirao Nookala} \\ \vspace{4pt}
+    \small \faPhone\ 732-470-6390 $|$ 
+    \href{mailto:arpan.nookala@rutgers.edu}{\faEnvelope\ arpan.nookala@rutgers.edu} $|$ 
+    \href{https://linkedin.com/in/yourprofile}{\faLinkedin\ LinkedIn} $|$
+    \href{https://github.com/yourprofile}{\faGithub\ GitHub} $|$
+    \href{https://portfolio.com}{\faGlobe\ Portfolio}
+\end{center}
+
+%-----------EDUCATION-----------
+\section{Education}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {Rutgers University}{New Brunswick, NJ}
+      {Master of Science in Statistics and Data Science, GPA: 3.5/4.0}{Sep 2023 -- May 2025}
+    \resumeSubheading
+      {Sardar Patel Institute of Technology}{Mumbai, India}
+      {Bachelor of Technology in Electronics Engineering, Minor in Computer Engineering, GPA: 8.81/10}{Aug 2019 -- Jun 2023}
+  \resumeSubHeadingListEnd
+
+%-----------TECHNICAL SKILLS-----------
+\section{Technical Skills}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+     \textbf{ML/CV Frameworks}{: PyTorch, TensorFlow, Keras, Scikit-learn, XGBoost, Computer Vision, Transfer Learning} \\
+     \textbf{MLOps \& Infrastructure}{: MLFlow, Docker, AWS (ECS, SageMaker, S3, EC2), GCP, Apache Spark, Model Deployment} \\
+     \textbf{Data Engineering}{: Python (Pandas, NumPy), SQL, PostgreSQL, BigQuery, ETL Pipelines, Data Processing} \\
+     \textbf{Geospatial \& Analytics}{: PostGIS, Spatial Indexing, GPS Data Processing, Coordinate Transformations, Visualization} \\
+    }}
+ \end{itemize}
+
+%-----------EXPERIENCE-----------
+\section{Experience}
+  \resumeSubHeadingListStart
+
+    \resumeSubheading
+      {Founding AI Engineer / GIS Engineer}{Aug 2025 -- Present}
+      {Syndnet}{Austin, TX}
+      \resumeItemListStart
+        \resumeItem{Architected and deployed scalable ML infrastructure on AWS using containerization (Docker, ECS) for real estate intelligence platform processing 10M+ property records with automated ETL pipelines}
+        \resumeItem{Built production data pipelines integrating geospatial databases (PostGIS) with cloud services, implementing spatial indexing strategies that improved query performance for location-based analytics by 95\%}
+        \resumeItem{Developing MLOps infrastructure with MLFlow for experiment tracking and SageMaker for model training and deployment, establishing monitoring systems for ML model evaluation and inference}
+        \resumeItem{Engineered geospatial feature extraction pipelines processing GPS coordinates and location data, creating interactive visualizations using React and Mapbox for real-time spatial pattern analysis}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Machine Learning Research Assistant}{Feb 2024 -- Present}
+      {Rutgers Urban and Civic Informatics Laboratory}{New Brunswick, NJ}
+      \resumeItemListStart
+        \resumeItem{Developed production-grade ML pipelines processing 40,000+ geographic units using PyTorch and TensorFlow, improving prediction accuracy from 60\% to 75\% balanced accuracy through stacked ensemble methods with XGBoost}
+        \resumeItem{Built distributed data processing infrastructure using Apache Spark for TB-scale datasets, reducing computation time by 93\% through optimized spatial partitioning and indexing strategies}
+        \resumeItem{Implemented feature engineering pipelines with demographic and spatial data, designing active sampling strategies that improved model performance on imbalanced datasets (SMOTE, class weighting, custom ensemble methods)}
+        \resumeItem{Collaborated with multidisciplinary team translating domain knowledge into actionable ML features, conducting rigorous model evaluation using precision, recall, and F1-score metrics}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Data Science Intern}{Jul 2021 -- Jul 2022}
+      {Google via DKSH Smollan}{Mumbai, India}
+      \resumeItemListStart
+        \resumeItem{Built production data pipeline on Google Cloud Platform processing 1000+ products using Python and SQL, integrating BigQuery to reduce dashboard load times by 50\%}
+        \resumeItem{Mentored team of 5 analysts, translating technical findings into actionable insights for non-technical stakeholders through clear documentation and visualizations}
+      \resumeItemListEnd
+
+  \resumeSubHeadingListEnd
+
+%-----------PROJECTS-----------
+\section{Projects}
+  \resumeSubHeadingListStart
+    \resumeProjectHeading
+        {\textbf{Fire Detection \& Localization System} $|$ \emph{TensorFlow, Keras, Computer Vision, Transfer Learning}}{2023}
+        \resumeItemListStart
+          \resumeItem{Developed image-based fire detection system using transfer learning with Google's Inception v3 architecture on 1000+ images, implementing computer vision techniques for real-time fire localization}
+          \resumeItem{Fine-tuned deep learning model using TensorFlow and Keras, optimizing inference performance for potential edge deployment scenarios}
+        \resumeItemListEnd
+    \resumeProjectHeading
+        {\textbf{ChatMap - Geospatial Search Platform} $|$ \emph{Next.js, Python, FastAPI, Vector DB}}{2025}
+        \resumeItemListStart
+          \resumeItem{Built end-to-end ML application with Next.js frontend and Python FastAPI backend, implementing AI-powered query classification achieving 95\% accuracy for routing spatial queries by intent}
+          \resumeItem{Designed real-time data pipelines integrating multiple geospatial APIs for POI discovery and GPS coordinate processing, creating interactive visualizations with semantic memory using vector databases}
+        \resumeItemListEnd
+    \resumeProjectHeading
+        {\textbf{Academic Paper Recommendation System} $|$ \emph{Python, Pandas, NumPy, Scikit-learn, Statistical Modeling}}{2024}
+        \resumeItemListStart
+          \resumeItem{Built ML recommendation system processing 99,942 papers, developing ranking algorithm achieving 78.9\% accuracy through rigorous evaluation using precision, recall, and F1-score metrics with A/B testing}
+        \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+%-----------PUBLICATIONS-----------
+\section{Publications}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+     \textbf{Deep Reinforcement Learning based Intelligent Traffic Control} - IEEE TENSYMP 2023 (First Author) \\
+     \textbf{Deep Reinforcement Learning for Automated Stock Trading} - Springer 2022 (Co-Author)
+    }}
+ \end{itemize}
+
+\end{document}

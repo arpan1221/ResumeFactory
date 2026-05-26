@@ -1,0 +1,172 @@
+\documentclass[11pt, letterpaper]{article}
+
+\usepackage[
+    ignoreheadfoot,
+    top=0.2 cm,
+    bottom=-0.3 cm,
+    left=0.5 cm,
+    right=0.5 cm,
+    footskip=1.0 cm,
+]{geometry}
+\usepackage{titlesec}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage[dvipsnames]{xcolor}
+\definecolor{primaryColor}{RGB}{0, 79, 144}
+\usepackage{enumitem}
+\usepackage{amsmath}
+\usepackage[
+    pdftitle={Ganesharpan Annajirao Nookala's CV},
+    pdfauthor={Ganesharpan Annajirao Nookala},
+    pdfcreator={LaTeX},
+    colorlinks=true,
+    urlcolor=primaryColor
+]{hyperref}
+\usepackage{setspace}
+\setstretch{0.72}
+\usepackage[pscoord]{eso-pic}
+\usepackage{calc}
+\usepackage{bookmark}
+\usepackage{lastpage}
+\usepackage{changepage}
+\usepackage{paracol}
+\usepackage{ifthen}
+\usepackage{needspace}
+\usepackage{iftex}
+
+\ifPDFTeX
+    \input{glyphtounicode}
+    \pdfgentounicode=1
+    \usepackage[utf8]{inputenc}
+\fi
+
+\AtBeginEnvironment{adjustwidth}{\partopsep0pt}
+\pagestyle{empty}
+\setcounter{secnumdepth}{0}
+\setlength{\parindent}{0pt}
+\setlength{\topskip}{0pt}
+\setlength{\columnsep}{0cm}
+
+\titleformat{\section}{\needspace{2\baselineskip}\bfseries\large}{}{0pt}{}[\vspace{1pt}\titlerule]
+
+\titlespacing{\section}{-1pt}{0.08 cm}{0.04 cm}
+
+\renewcommand\labelitemi{$\circ$}
+
+\newenvironment{onecolentry}{
+    \begin{adjustwidth}{0.2 cm}{0.2 cm}
+}{
+    \end{adjustwidth}
+}
+
+\newenvironment{twocolentry}[2][]{
+    \onecolentry
+    \def\secondColumn{#2}
+    \setcolumnwidth{\fill, 4.5 cm}
+    \begin{paracol}{2}
+}{
+    \switchcolumn \raggedleft \secondColumn
+    \end{paracol}
+    \endonecolentry
+}
+
+\newenvironment{highlights}{
+    \begin{itemize}[
+        topsep=0.05 cm,
+        parsep=0.05 cm,
+        partopsep=0pt,
+        itemsep=0pt,
+        leftmargin=0.4 cm + 10pt
+    ]
+}{
+    \end{itemize}
+}
+
+\begin{document}
+
+\begin{center}
+    \textbf{\fontsize{16pt}{16pt}\selectfont Ganesharpan Annajirao Nookala}
+
+    \vspace{0.10 cm}
+
+    \normalsize
+    Austin, TX
+    \quad $\vert$ \quad
+    \href{mailto:arpan.nookala@rutgers.edu}{arpan.nookala@rutgers.edu}
+    \quad $\vert$ \quad
+    732-470-6390
+    \quad $\vert$ \quad
+    \href{https://linkedin.com/in/arpan-nookala}{LinkedIn}
+    \quad $\vert$ \quad
+    \href{https://github.com/arpan-nookala}{GitHub}
+\end{center}
+
+\vspace{0.05 cm}
+
+\section{Technical Skills}
+\begin{onecolentry}
+\textbf{Languages:} Python (FastAPI, SQLAlchemy, AsyncPG, Pandas), TypeScript / JavaScript (Next.js, Node.js, React), SQL, Go (learning), Bash \\
+\textbf{Backend, APIs \& Infra:} REST API design, OAuth2, third-party API integration, rate limiting / pagination / retry logic, microservices, gRPC (familiar), Docker / BuildKit, Kubernetes, CI/CD, Git \\
+\textbf{Cloud \& Data:} AWS (S3, ECS), GCP (BigQuery, Vertex AI, Cloud Functions), Snowflake, PostgreSQL, DuckDB, Dagster, Spark, ETL connectors, schema design, query optimization \\
+\textbf{AI / LLM Systems:} LangChain, LangGraph, RAG, Agentic Workflows, vLLM, TGI, PyTorch, HuggingFace Transformers \\
+\textbf{Observability:} Langfuse, LangSmith, Grafana, performance profiling, A/B testing, production monitoring
+\end{onecolentry}
+
+\section{Experience}
+
+\begin{twocolentry}{Aug 2025 -- Present}
+    \textbf{Founding Full-Stack AI Engineer} -- Parcyl.ai (formerly Syndnet), Austin, TX
+\end{twocolentry}
+
+\begin{highlights}
+    \item Own \textbf{end-to-end product delivery} as a founding engineer --- architected the backend (NestJS, Prisma ORM), TypeScript/Next.js frontend, and data infrastructure; ship user-facing features weekly using spec-driven development (BMAD framework)
+    \item Designed and deployed scalable \textbf{ETL integration pipelines} from Snowflake through Dagster to DuckDB/MotherDuck, handling data ingestion, schema reconciliation, geospatial enrichment, and quality assurance across 200M+ rows from heterogeneous third-party sources
+    \item Built \textbf{ScoutGPT}, a production AI application layered on a DuckDB OLAP engine serving conversational search, context-aware analysis, and automated report generation; engineered intelligent model routing across multiple LLM providers, cutting end-to-end query latency from 45--60 seconds to 0.25 seconds
+    \item Drove \textbf{schema design, indexing, and query optimization} across the OLAP layer; participated in architecture reviews and maintained high standards for code quality, testing, and production reliability as the first engineer on the team
+\end{highlights}
+
+\begin{twocolentry}{Jan 2026 -- Present}
+    \textbf{AI Applications Engineer} -- Cloud2 Labs, Austin, TX
+\end{twocolentry}
+
+\begin{highlights}
+    \item Deployed \textbf{production inference infrastructure} on enterprise hardware, packaging custom Docker images via BuildKit and orchestrating containerized pods with FastAPI serving layers, vLLM, and TGI behind load-balanced endpoints
+    \item Instrumented \textbf{observability and evaluation} using Langfuse, LangSmith, and Grafana, tracking end-to-end latency, token usage, TTFT, and error rates across production workloads; validated RouteLLM matrix-factorization routing selected the optimal model \textbf{80\%} of the time through systematic benchmarking
+    \item Collaborated with cross-functional engineering and product teams to translate enterprise requirements into deployable solutions; established model lifecycle workflows and communicated performance/cost tradeoffs to stakeholders
+\end{highlights}
+
+\begin{twocolentry}{Feb 2024 -- Dec 2025}
+    \textbf{Machine Learning Research Engineer} -- Rutgers Urban \& Civic Informatics Lab, New Brunswick, NJ
+\end{twocolentry}
+
+\begin{highlights}
+    \item Trained \textbf{deep hurdle models} in PyTorch with heterogeneous feature augmentation, improving classification accuracy from \textbf{55\% to 75\%} using focal loss and subspace tuning
+    \item Reimplemented the \textbf{Iterative Proportional Fitting} algorithm from R to vectorized Python/NumPy, restructuring convergence logic and matrix operations for a \textbf{6x computational speedup}
+    \item Constructed \textbf{CTABGAN} synthetic data generators with PyTorch and XGBoost across 40,000+ geographic units, validated with spatial autocorrelation analysis; automated Spark pipelines for TB-scale preprocessing, reducing computation time by \textbf{80\%}
+\end{highlights}
+
+\begin{twocolentry}{Jul 2021 -- Jul 2022}
+    \textbf{Data Scientist} -- DKSH Smollan (Client: Google), Mumbai, India
+\end{twocolentry}
+
+\begin{highlights}
+    \item Built \textbf{automated data integration pipelines} in Python and Selenium on GCP Cloud Functions, extracting product data from web sources, handling rate limiting and retry logic, and loading 5,000+ SKUs through Cloud SQL into BigQuery
+    \item Optimized BigQuery-backed dashboards through query tuning, caching, and materialized view design, reducing dashboard load times by \textbf{50\%}; ran A/B tests on banner placements and performed Vertex AI sentiment analysis on customer feedback
+\end{highlights}
+
+\section{Projects}
+\begin{onecolentry}
+\begin{highlights}
+    \item \textbf{Foldex -- Document Integration \& RAG Pipeline} \href{https://github.com/arpan1221/foldex}{[GitHub]} \textit{(Dec 2025)} --- Built end-to-end system consuming the \textbf{Google Drive API with OAuth2 authentication}, processing 10+ document formats through a FastAPI backend with ChromaDB vector storage and containerized Docker deployment
+    \item \textbf{ChatMap -- Multi-Agent Geospatial App} \href{https://github.com/arpan1221}{[GitHub]} \textit{(Oct 2025)} --- Full-stack application with \textbf{Next.js (TypeScript) frontend} and Python backend, coordinating multi-agent workflows over Ollama (Llama 3.2), Qdrant, and LangChain with query-complexity detection
+    \item \textbf{Research Paper Recommender} \href{https://github.com/arpan1221/Research_Paper_Recommendation_System}{[GitHub]} \textit{(Dec 2024)} --- Hybrid recommender over \textbf{99,942 academic papers} using TF-IDF, Sentence-BERT, and AllenAI-Specter embeddings in LanceDB; fine-tuned SBERT to \textbf{78.9\%} accuracy, 79.64\% F1
+\end{highlights}
+\end{onecolentry}
+
+\section{Education}
+\begin{onecolentry}
+\textbf{M.S. Statistics \& Data Science}, Rutgers University, New Brunswick, NJ \textit{(GPA: 3.8/4.0)} \hfill Sep 2023 -- May 2025 \\
+\textbf{B.Tech Electronics Engineering, Minor in Computer Engineering}, Sardar Patel Institute of Technology, Mumbai \textit{(8.81/10)} \hfill Aug 2019 -- Jun 2023
+\end{onecolentry}
+
+\end{document}

@@ -1,0 +1,239 @@
+\documentclass[20pt, letterpaper]{article}
+
+% Packages:
+\usepackage[
+    ignoreheadfoot,
+    top=0.25 cm,
+    bottom=0 cm,
+    left=0.5 cm,
+    right=0.5 cm,
+    footskip=1.0 cm,
+]{geometry}
+\usepackage{titlesec}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage[dvipsnames]{xcolor}
+\definecolor{primaryColor}{RGB}{0, 79, 144}
+\usepackage{enumitem}
+\usepackage{fontawesome5}
+\usepackage{amsmath}
+\usepackage[
+    pdftitle={Phani Kumari Nookala's CV},
+    pdfauthor={Phani Kumari Nookala},
+    pdfcreator={LaTeX},
+    colorlinks=true,
+    urlcolor=primaryColor
+]{hyperref}
+\usepackage{setspace}
+\setstretch{0.80}
+\usepackage[pscoord]{eso-pic}
+\usepackage{calc}
+\usepackage{bookmark}
+\usepackage{lastpage}
+\usepackage{changepage}
+\usepackage{paracol}
+\usepackage{ifthen}
+\usepackage{needspace}
+\usepackage{iftex}
+
+\ifPDFTeX
+    \input{glyphtounicode}
+    \pdfgentounicode=1
+    \usepackage[utf8]{inputenc}
+    \usepackage{lmodern}
+\fi
+
+% Settings
+\AtBeginEnvironment{adjustwidth}{\partopsep0pt}
+\pagestyle{empty}
+\setcounter{secnumdepth}{0}
+\setlength{\parindent}{0pt}
+\setlength{\topskip}{0pt}
+\setlength{\columnsep}{0cm}
+
+\makeatletter
+\let\ps@customFooterStyle\ps@plain
+\patchcmd{\ps@customFooterStyle}{\thepage}{
+    \color{gray}\textit{}
+}{}{} 
+\makeatother
+\pagestyle{customFooterStyle}
+
+\titleformat{\section}{\needspace{4\baselineskip}\bfseries\large}{}{0pt}{}[\vspace{1pt}\titlerule]
+
+\titlespacing{\section}{
+    -1pt
+}{
+    0.20 cm
+}{
+    0.12 cm
+}
+
+\renewcommand\labelitemi{$\circ$}
+\newenvironment{highlights}{
+    \begin{itemize}[
+        topsep=0.06 cm,
+        parsep=0.06 cm,
+        partopsep=0pt,
+        itemsep=0pt,
+        leftmargin=0.4 cm + 10pt
+    ]
+}{
+    \end{itemize}
+}
+
+\newenvironment{onecolentry}{
+    \begin{adjustwidth}{
+        0.2 cm + 0.00001 cm
+    }{
+        0.2 cm + 0.00001 cm
+    }
+}{
+    \end{adjustwidth}
+}
+
+\newenvironment{twocolentry}[2][]{
+    \onecolentry
+    \def\secondColumn{#2}
+    \setcolumnwidth{\fill, 4.5 cm}
+    \begin{paracol}{2}
+}{
+    \switchcolumn \raggedleft \secondColumn
+    \end{paracol}
+    \endonecolentry
+}
+
+\newenvironment{header}{
+    \setlength{\topsep}{0pt}\par\kern\topsep\centering\linespread{1.5}
+}{
+    \par\kern\topsep
+}
+
+\let\hrefWithoutArrow\href
+\renewcommand{\href}[2]{\hrefWithoutArrow{#1}{\ifthenelse{\equal{#2}{}}{ }{#2 }\raisebox{.15ex}{\footnotesize \faExternalLink*}}}
+
+\begin{document}
+    \newcommand{\AND}{\unskip
+        \cleaders\copy\ANDbox\hskip\wd\ANDbox
+        \ignorespaces
+    }
+    \newsavebox\ANDbox
+    \sbox\ANDbox{}
+
+    \begin{header}
+        \textbf{\fontsize{20 pt}{20 pt}\selectfont Phani Kumari Nookala}
+
+        \vspace{0.15 cm}
+
+        \normalsize
+        \mbox{{\color{black}\footnotesize\faMapMarker*}\hspace*{0.13cm}Mumbai , India}%
+        \kern 0.25 cm%
+        \AND%
+        \kern 0.25 cm%
+        \mbox{\hrefWithoutArrow{mailto:pknookala@gmail.com}{\color{black}{\footnotesize\faEnvelope[regular]}\hspace*{0.13cm}pknookala@gmail.com}}%
+        \kern 0.25 cm%
+        \AND%
+        \kern 0.25 cm%
+        \mbox{\hrefWithoutArrow{tel:+91-9930248425}{\color{black}{\footnotesize\faPhone*}\hspace*{0.13cm}+91-9930248425}}%
+        \AND%
+        \kern 0.25 cm%
+        \mbox{\href{https://www.linkedin.com/in/phani-kumari-a07182279/}{\color{black}{\footnotesize\faLinkedinIn}\hspace*{0.13cm}LinkedIn}}%
+        \kern 0.25 cm%
+    \end{header}
+    \vspace{0.15 cm}
+    \section{Professional Summary}
+    \begin{onecolentry}
+    Native Telugu speaker from Visakhapatnam with deep expertise in Coastal Andhra dialect, contemporary Telugu media, and cultural traditions. Experienced in quality assurance, customer communication, and detail-oriented review work across 15+ years of professional experience. Passionate about Telugu literature, Carnatic music, and exploring AI tools for creative applications. Seeking to leverage linguistic expertise and cultural knowledge to improve AI-generated content accuracy and cultural alignment.
+    \end{onecolentry}
+\vspace{0.15 cm}
+    \section{Language \& Cultural Expertise}
+    \begin{onecolentry}
+    \textbf{Telugu Language:} Native fluency in speaking, reading, and writing with expertise in Coastal Andhra (Visakhapatnam) dialect, modern colloquial usage, traditional expressions, and regional idioms \\
+    
+    \textbf{Cultural Knowledge:} Deep understanding of Telugu festivals, traditions, cuisine, religious practices, and contemporary Telugu cinema, TV shows, and social media trends \\
+    
+    \textbf{Artistic Background:} Trained in Carnatic music with strong appreciation for Telugu devotional melodies, classical compositions, and regional folk traditions \\
+    
+    \textbf{English Proficiency:} Professional working proficiency with experience in business communication and customer correspondence
+    \end{onecolentry}
+\vspace{0.15 cm}
+    \section{Technical Skills}
+    \begin{onecolentry}
+    \textbf{AI \& Technology:} Familiar with ChatGPT and generative AI tools for health, wellness, and creative applications; comfortable learning new software and digital platforms independently \\
+    
+    \textbf{Communication Tools:} Email correspondence, phone support, documentation, quality review, and feedback provision \\
+    
+    \textbf{Core Competencies:} Attention to detail, accuracy verification, inconsistency identification, cross-cultural communication, and creative problem-solving
+    \end{onecolentry}
+\vspace{0.15 cm}
+    \section{Professional Experience}
+    \begin{twocolentry}{\textit{2010 – 2011}}
+        \textbf{Customer Care Executive}
+        
+        \textit{Kwench Library Services Private Limited}
+    \end{twocolentry}
+    \begin{onecolentry}
+    \begin{itemize}
+        \item Managed customer communications via email and phone for online library services serving corporate clients, resolving 50+ complaints weekly through clear communication and attention to detail
+        \item Evaluated customer feedback and identified service inconsistencies, contributing to measurable improvements in customer satisfaction scores
+        \item Documented client issues and provided detailed feedback to internal teams for service enhancement
+        \item Collaborated with cross-functional teams to ensure accurate information delivery and cultural appropriateness in customer interactions
+    \end{itemize}
+    \end{onecolentry}
+
+    \vspace{0.15cm}
+
+    \begin{twocolentry}{\textit{1995 – 1996}}
+        \textbf{Accounts Assistant}
+        
+        \textit{Anukamp Engineers Private Limited}
+    \end{twocolentry}
+    \begin{onecolentry}
+    \begin{itemize}
+        \item Maintained financial records and performed quality checks on 10-15 accounting documents daily, ensuring accuracy and identifying discrepancies before finalization
+        \item Reviewed documentation for consistency and completeness, demonstrating keen attention to detail in data verification
+        \item Collaborated with senior accountants to refine record-keeping processes and improve documentation standards
+    \end{itemize}
+    \end{onecolentry}
+
+    \vspace{0.15 cm}
+
+    \begin{twocolentry}{\textit{1995 – 1996}}
+        \textbf{Office Assistant}
+        
+        \textit{HPL India Private Limited}
+    \end{twocolentry}
+    \begin{onecolentry}
+    \begin{itemize}
+        \item Processed and reviewed administrative documents and records with focus on accuracy and error identification
+        \item Supported data entry and document management operations requiring careful attention to formatting and consistency
+        \item Maintained organized filing systems and ensured document quality standards were met across all submissions
+    \end{itemize}
+    \end{onecolentry}
+
+    \section{Education}
+    \begin{twocolentry}{\textit{Mar 1989 - Mar 1991}}
+        \textbf{Master of Commerce (M.Com)}
+        
+        \textit{Andhra University} – Correspondence Program
+    \end{twocolentry}
+\vspace{0.15 cm}
+
+    \begin{twocolentry}{\textit{Apr 1986 - Apr 1989}}
+        \textbf{Bachelor's in Commerce (B.Com)}
+        
+        \textit{Andhra University}
+    \end{twocolentry}
+    \vspace{0.15 cm}
+    \section{Additional Qualifications}
+    \begin{onecolentry}
+    \textbf{Cultural Engagement:} Regular consumer of Telugu cinema, television, news media, and contemporary social media content; deep knowledge of Telugu literature and regional storytelling traditions \\
+    
+    \textbf{Creative Skills:} Experienced in traditional crafts and visual design, demonstrating appreciation for aesthetic quality and cultural authenticity in creative work \\
+    
+    \textbf{AI Interest:} Active user of generative AI tools including ChatGPT for wellness, recipes, and creative exploration; eager to experiment with frontier AI systems and provide meaningful feedback on linguistic and cultural accuracy \\
+    
+    \textbf{Work Arrangement:} Available for remote work with flexible scheduling; capable of dedicating 10+ hours per week to quality review and feedback tasks
+    \end{onecolentry}
+
+\end{document}

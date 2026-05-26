@@ -1,0 +1,262 @@
+\documentclass[11pt, letterpaper]{article}
+% Packages:
+\usepackage[
+    ignoreheadfoot,
+    top=0.25 cm,
+    bottom=0 cm,
+    left=0.5 cm,
+    right=0.5 cm,
+    footskip=1.0 cm,
+]{geometry}
+\usepackage{titlesec}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage[dvipsnames]{xcolor}
+\definecolor{primaryColor}{RGB}{0, 79, 144}
+\usepackage{enumitem}
+\usepackage{fontawesome5}
+\usepackage{amsmath}
+\usepackage[
+    pdftitle={Ganesharpan Annajirao Nookala's CV},
+    pdfauthor={Ganesharpan Annajirao Nookala},
+    pdfcreator={LaTeX},
+    colorlinks=true,
+    urlcolor=primaryColor
+]{hyperref}
+\usepackage{setspace}
+\setstretch{0.80}
+\usepackage[pscoord]{eso-pic}
+\usepackage{calc}
+\usepackage{bookmark}
+\usepackage{lastpage}
+\usepackage{changepage}
+\usepackage{paracol}
+\usepackage{ifthen}
+\usepackage{needspace}
+\usepackage{iftex}
+
+\ifPDFTeX
+    \input{glyphtounicode}
+    \pdfgentounicode=1
+    \usepackage[utf8]{inputenc}
+    \usepackage{lmodern}
+\fi
+
+% Settings
+\AtBeginEnvironment{adjustwidth}{\partopsep0pt}
+\pagestyle{empty}
+\setcounter{secnumdepth}{0}
+\setlength{\parindent}{0pt}
+\setlength{\topskip}{0pt}
+\setlength{\columnsep}{0cm}
+
+\makeatletter
+\let\ps@customFooterStyle\ps@plain
+\patchcmd{\ps@customFooterStyle}{\thepage}{
+    \color{gray}\textit{}
+}{}{} 
+\makeatother
+\pagestyle{customFooterStyle}
+
+\titleformat{\section}{\needspace{4\baselineskip}\bfseries\large}{}{0pt}{}[\vspace{1pt}\titlerule]
+
+\titlespacing{\section}{
+    -1pt
+}{
+    0.20 cm
+}{
+    0.12 cm
+}
+
+\renewcommand\labelitemi{$\circ$}
+\newenvironment{highlights}{
+    \begin{itemize}[
+        topsep=0.06 cm,
+        parsep=0.06 cm,
+        partopsep=0pt,
+        itemsep=0pt,
+        leftmargin=0.4 cm + 10pt
+    ]
+}{
+    \end{itemize}
+}
+
+\newenvironment{onecolentry}{
+    \begin{adjustwidth}{
+        0.2 cm + 0.00001 cm
+    }{
+        0.2 cm + 0.00001 cm
+    }
+}{
+    \end{adjustwidth}
+}
+
+\newenvironment{twocolentry}[2][]{
+    \onecolentry
+    \def\secondColumn{#2}
+    \setcolumnwidth{\fill, 4.5 cm}
+    \begin{paracol}{2}
+}{
+    \switchcolumn \raggedleft \secondColumn
+    \end{paracol}
+    \endonecolentry
+}
+
+\newenvironment{header}{
+    \setlength{\topsep}{0pt}\par\kern\topsep\centering\linespread{1.5}
+}{
+    \par\kern\topsep
+}
+
+\let\hrefWithoutArrow\href
+\renewcommand{\href}[2]{\hrefWithoutArrow{#1}{\ifthenelse{\equal{#2}{}}{ }{#2 }\raisebox{.15ex}{\footnotesize \faExternalLink*}}}
+
+\begin{document}
+    \newcommand{\AND}{\unskip
+        \cleaders\copy\ANDbox\hskip\wd\ANDbox
+        \ignorespaces
+    }
+    \newsavebox\ANDbox
+    \sbox\ANDbox{}
+
+    \begin{header}
+        \textbf{\fontsize{16 pt}{16 pt}\selectfont Ganesharpan Annajirao Nookala}
+
+        \vspace{0.05 cm}
+
+        \normalsize
+        \mbox{{\color{black}\footnotesize\faMapMarker*}\hspace*{0.13cm}Austin, TX}%
+        \kern 0.25 cm%
+        \AND%
+        \kern 0.25 cm%
+        \mbox{\hrefWithoutArrow{mailto:arpan.nookala@rutgers.edu}{\color{black}{\footnotesize\faEnvelope[regular]}\hspace*{0.13cm}arpan.nookala@rutgers.edu}}%
+        \kern 0.25 cm%
+        \AND%
+        \kern 0.25 cm%
+        \mbox{\hrefWithoutArrow{tel:+1-732-470-6390}{\color{black}{\footnotesize\faPhone*}\hspace*{0.13cm}+1 732-470-6390}}%
+        \kern 0.25 cm%
+        \AND%
+        \kern 0.25 cm%
+        \mbox{\href{https://www.linkedin.com/in/arpan-nookala/}{\color{black}{\footnotesize\faLinkedinIn}\hspace*{0.13cm}LinkedIn}}%
+        \kern 0.25 cm%
+        \AND%
+        \kern 0.25 cm%
+        \mbox{\href{https://github.com/arpan1221}{\color{black}{\footnotesize\faGithub}\hspace*{0.13cm}GitHub}}%
+    \end{header}
+\vspace{0.1 cm}
+    \section{Technical Skills}
+    \begin{onecolentry}
+    \textbf{ML/AI:} PyTorch, TensorFlow, Scikit-learn, HuggingFace Transformers, LangChain, LangGraph, RAG Systems, Multi-Agent Orchestration, Prompt Engineering, Chain-of-Thought, NLP, Semantic Search \\
+    \textbf{MLOps:} Docker, Weights \& Biases, Model Versioning, CI/CD, GPU Infrastructure, Experiment Tracking \\
+    \textbf{Databases:} PostgreSQL, Qdrant, ChromaDB, LanceDB, Vector Embeddings (Sentence-BERT) \\
+    \textbf{Development:} Python, FastAPI, NumPy, Pandas, Git, REST APIs, Agile/Sprint Planning
+    \end{onecolentry}
+
+    \vspace{0.1 cm}
+    
+    \section{Experience}
+    \begin{twocolentry}{\textit{Jan 2026 - Present}}
+        \textbf{AI Applications Engineer}
+        
+        \textit{Cloud2 Labs - Remote}
+    \end{twocolentry}
+    \begin{onecolentry}
+    \begin{itemize}
+        \item Developed a RouteLLM orchestrator implementing intelligent query routing between CPU-based (Qwen2.5:4B) and GPU-accelerated (Qwen2.5:32B-instruct) models for cost-optimized inference in enterprise on-premise deployment stack
+    \end{itemize}
+    \end{onecolentry}
+
+    \vspace{0.15 cm}
+
+    \begin{twocolentry}{\textit{Aug 2025 - Present}}
+        \textbf{Founding AI Engineer}
+        
+        \textit{Syndnet (AI Startup) - Austin, TX}
+    \end{twocolentry}
+    \begin{onecolentry}
+    \begin{itemize}
+        \item Architected production-scale RAG system for real estate intelligence platform using LangChain and multi-agent orchestration, implementing intelligent query routing between DistilBERT for intent classification, BERT-NER for entity extraction, and Llama 3.2 for SQL generation through agentic workflow design
+       
+        \item Developed advanced prompt engineering strategies using chain-of-thought reasoning and few-shot learning, improving model accuracy by 18\% and reducing hallucinations through structured prompt templates and output validation
+        \item Built full-stack ML deployment using FastAPI microservices with Docker containerization, PostgreSQL+PostGIS for geospatial data, and CI/CD pipelines for continuous model serving, collaborating in Agile sprints with 2-person founding team
+    \end{itemize}
+    \end{onecolentry}
+
+    \vspace{0.15 cm}
+
+   \begin{twocolentry}{\textit{Feb 2024 - Dec 2025}}
+        \textbf{Machine Learning Research Engineer}
+        
+        \textit{Rutgers Urban and Civic Informatics Laboratory - New Brunswick, NJ}
+    \end{twocolentry}
+    \begin{onecolentry}
+    \begin{itemize}
+        \item Developed heterogeneous feature augmentation framework using PyTorch for deep learning models and stacked ensemble architecture with XGBoost, achieving 12 percentage point performance improvement and R² of 0.85-0.9 across 40,000+ geographic units through hyperparameter tuning and feature engineering
+        \item Implemented distributed training workflows on GPU infrastructure, processing TB-scale mobility datasets with Apache Spark and optimizing model training pipelines through experiment tracking and systematic ablation studies
+        \item Engineered custom PyTorch data loaders and NumPy vectorized operations with parallel processing, reducing model training time by 80\% through algorithmic optimization and efficient GPU memory management
+    \end{itemize}
+    \end{onecolentry}
+
+    \vspace{0.15 cm}
+
+    \begin{twocolentry}{\textit{Jul 2021 – Jul 2022}}
+        \textbf{Data Scientist \& ML Engineer}
+        
+        \textit{Google via DKSH Smollan - Mumbai, India}
+    \end{twocolentry}
+    \begin{onecolentry}
+        \begin{itemize}
+        \item Built automated ML pipelines on Google Cloud Platform processing 100+ smartphone products, implementing feature engineering, model training workflows, and deployment automation that reduced dashboard load times by 50\%
+        \item Developed production data pipelines with Python, implementing ETL workflows, model monitoring, and performance optimization strategies using BigQuery and Cloud SQL for scalable ML infrastructure
+    \end{itemize}
+    \end{onecolentry}
+\vspace{0.1 cm}
+    \section{AI/ML Projects}
+    \begin{twocolentry}{\textit{Dec 2025}}
+        \textbf{Foldex - Local-First Multimodal RAG System} \href{https://github.com/arpan1221/foldex}{GitHub}
+    \end{twocolentry}
+    \begin{onecolentry}
+    \begin{itemize}
+        \item Built comprehensive multimodal RAG application processing PDFs, Office documents, audio, and images using Unstructured.io for intelligent content extraction and Whisper for audio transcription, deployed via Docker with complete CI/CD pipeline
+    \end{itemize}
+    \end{onecolentry}
+
+    \vspace{0.1 cm}
+
+    \begin{twocolentry}{\textit{Oct 2025}}
+        \textbf{ChatMap - Multi-Agent Geospatial NLP System} \href{https://github.com/arpan1221/ChatMap}{GitHub}
+    \end{twocolentry}
+    \begin{onecolentry}
+    \begin{itemize}
+        \item Designed intelligent agent orchestration with LangChain implementing automatic query complexity detection and coordinated multi-step reasoning, utilizing local Llama 3.2 inference with optimized prompt engineering for geospatial semantic search
+    \end{itemize}
+    \end{onecolentry}
+
+    \vspace{0.1 cm}
+
+    \begin{twocolentry}{\textit{Oct 2024 – Dec 2024}}
+        \textbf{Research paper recommendation system} \href{https://github.com/arpan1221/Research_Paper_Recommendation_System}{GitHub}
+    \end{twocolentry}
+    \begin{onecolentry}
+    \begin{itemize}
+        \item Developed hybrid recommendation model processing 99,942 academic papers using TF-IDF, Sentence-BERT embeddings, and AllenAI-Specter with Scikit-learn ensemble methods, achieving 78.9\% accuracy through systematic hyperparameter tuning tracked with Weights \& Biases for experiment reproducibility and model versioning
+    \end{itemize}
+    \end{onecolentry}
+\vspace{0.1 cm}
+    \section{Education}
+    \begin{twocolentry}{\textit{Sep 2023 – May 2025}}
+        \textbf{Rutgers University} – New Brunswick, NJ
+        
+        \textit{Master of Science in Statistics and Data Science, GPA 3.8/4.0}
+    \end{twocolentry}
+    
+    \vspace{0.1cm}
+    \begin{twocolentry}{\textit{Aug 2019 – Jun 2023}}
+        \textbf{Sardar Patel Institute of Technology} – Mumbai, India
+        
+        \textit{Bachelor of Technology in Electronics Engineering, Minor in Computer Engineering, GPA: 8.81/10}
+    \end{twocolentry}
+\vspace{0.1 cm}
+   
+
+\end{document}

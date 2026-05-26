@@ -1,0 +1,247 @@
+\documentclass[10.75pt, letterpaper]{article}
+
+% Packages:
+\usepackage[
+    ignoreheadfoot,
+    top=0.25 cm,
+    bottom=0 cm,
+    left=0.5 cm,
+    right=0.5 cm,
+    footskip=1.0 cm,
+]{geometry}
+\usepackage{titlesec}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage[dvipsnames]{xcolor}
+\definecolor{primaryColor}{RGB}{0, 79, 144}
+\usepackage{enumitem}
+\usepackage{fontawesome5}
+\usepackage{amsmath}
+\usepackage[
+    pdftitle={Ganesharpan Annajirao Nookala's CV},
+    pdfauthor={Ganesharpan Annajirao Nookala},
+    pdfcreator={LaTeX},
+    colorlinks=true,
+    urlcolor=primaryColor
+]{hyperref}
+\usepackage{setspace}
+\setstretch{0.9}
+\usepackage[pscoord]{eso-pic}
+\usepackage{calc}
+\usepackage{bookmark}
+\usepackage{lastpage}
+\usepackage{changepage}
+\usepackage{paracol}
+\usepackage{ifthen}
+\usepackage{needspace}
+\usepackage{iftex}
+
+\ifPDFTeX
+    \input{glyphtounicode}
+    \pdfgentounicode=1
+    \usepackage[utf8]{inputenc}
+    \usepackage{lmodern}
+\fi
+
+% Settings
+\AtBeginEnvironment{adjustwidth}{\partopsep0pt}
+\pagestyle{empty}
+\setcounter{secnumdepth}{0}
+\setlength{\parindent}{0pt}
+\setlength{\topskip}{0pt}
+\setlength{\columnsep}{0cm}
+
+\makeatletter
+\let\ps@customFooterStyle\ps@plain
+\patchcmd{\ps@customFooterStyle}{\thepage}{
+    \color{gray}\textit{}
+}{}{} 
+\makeatother
+\pagestyle{customFooterStyle}
+
+\titleformat{\section}{\needspace{4\baselineskip}\bfseries\large}{}{0pt}{}[\vspace{1pt}\titlerule]
+
+\titlespacing{\section}{
+    -1pt
+}{
+    0.3 cm
+}{
+    0.2 cm
+}
+
+\renewcommand\labelitemi{$\circ$}
+\newenvironment{highlights}{
+    \begin{itemize}[
+        topsep=0.10 cm,
+        parsep=0.10 cm,
+        partopsep=0pt,
+        itemsep=0pt,
+        leftmargin=0.4 cm + 10pt
+    ]
+}{
+    \end{itemize}
+}
+
+\newenvironment{onecolentry}{
+    \begin{adjustwidth}{
+        0.2 cm + 0.00001 cm
+    }{
+        0.2 cm + 0.00001 cm
+    }
+}{
+    \end{adjustwidth}
+}
+
+\newenvironment{twocolentry}[2][]{
+    \onecolentry
+    \def\secondColumn{#2}
+    \setcolumnwidth{\fill, 4.5 cm}
+    \begin{paracol}{2}
+}{
+    \switchcolumn \raggedleft \secondColumn
+    \end{paracol}
+    \endonecolentry
+}
+
+\newenvironment{header}{
+    \setlength{\topsep}{0pt}\par\kern\topsep\centering\linespread{1.5}
+}{
+    \par\kern\topsep
+}
+
+\let\hrefWithoutArrow\href
+\renewcommand{\href}[2]{\hrefWithoutArrow{#1}{\ifthenelse{\equal{#2}{}}{ }{#2 }\raisebox{.15ex}{\footnotesize \faExternalLink*}}}
+
+\begin{document}
+    \newcommand{\AND}{\unskip
+        \cleaders\copy\ANDbox\hskip\wd\ANDbox
+        \ignorespaces
+    }
+    \newsavebox\ANDbox
+    \sbox\ANDbox{}
+
+    \begin{header}
+        \textbf{\fontsize{16 pt}{16 pt}\selectfont Ganesharpan Annajirao Nookala}
+
+        \vspace{0.15 cm}
+
+        \normalsize
+        \mbox{{\color{black}\footnotesize\faMapMarker*}\hspace*{0.13cm}New Jersey}%
+        \kern 0.25 cm%
+        \AND%
+        \kern 0.25 cm%
+        \mbox{\hrefWithoutArrow{mailto:arpan.nookala@rutgers.edu}{\color{black}{\footnotesize\faEnvelope[regular]}\hspace*{0.13cm}arpan.nookala@rutgers.edu}}%
+        \kern 0.25 cm%
+        \AND%
+        \kern 0.25 cm%
+        \mbox{\hrefWithoutArrow{tel:+1-732-470-6390}{\color{black}{\footnotesize\faPhone*}\hspace*{0.13cm}+1 732-470-6390}}%
+        \kern 0.25 cm%
+        \AND%
+        \kern 0.25 cm%
+        \mbox{\href{https://www.linkedin.com/in/arpan-nookala/}{\color{black}{\footnotesize\faLinkedinIn}\hspace*{0.13cm}LinkedIn}}%
+        \kern 0.25 cm%
+        \AND%
+        \kern 0.25 cm%
+        \mbox{\href{https://github.com/arpannookala12}{\color{black}{\footnotesize\faGithub}\hspace*{0.13cm}GitHub}}%
+        \kern 0.25 cm%
+        \AND%
+        \kern 0.25 cm%
+        \mbox{\href{https://v0-lego-f1-portfolio.vercel.app/}{\color{black}{\footnotesize\faGlobe}\hspace*{0.13cm}Portfolio}}%
+    \end{header}
+    
+    \section{Technical Skills}
+    \begin{itemize}[leftmargin=*]
+        \item \textbf{Programming \& Data Science:} \textbf{Python} (NumPy, Pandas, Scikit-learn, Statsmodels), \textbf{SQL}, R, JavaScript, \textbf{TensorFlow, PyTorch}
+        
+        \item \textbf{Machine Learning:} Supervised Learning, Feature Engineering, Model Validation, Predictive Analytics, Classification/Regression, Ensemble Methods
+        \item \textbf{Financial Analytics:} \textbf{Alternative Data Analysis}, Technical Indicators (MACD, RSI, Bollinger Bands), \textbf{Trading Strategy Development}, Risk Management
+        \item \textbf{Cloud \& Tools:} \textbf{AWS SageMaker}, Google Cloud, Apache Spark, Git, Data Visualization (Matplotlib, Seaborn), \textbf{Big Data Processing}
+    \end{itemize}
+    
+    \section{Experience}
+    \begin{twocolentry}{\textit{Feb 24 - Present}}
+        \textbf{Data Science \& Machine Learning Analyst}
+        
+        \textit{Rutgers Urban and Civic Informatics Laboratory}
+    \end{twocolentry}
+    \begin{onecolentry}
+        \begin{itemize}
+            \item Conducting Small Area Estimation for telework propensity modeling across \textbf{40,000+ census block groups} in 12 states, integrating multi-modal datasets (10-20GB) from federal survey sources using \textbf{Python, R, and SQL}
+            \item Developed \textbf{advanced machine learning models} including XGBoost binary classifiers (F1 score: 0.85) and ensemble transfer learning frameworks, demonstrating expertise in \textbf{applied AI/ML techniques}
+            \item Engineered \textbf{6x performance optimization} through vectorized NumPy operations and algorithmic improvements, showcasing quantitative problem-solving and computational efficiency
+            \item Built \textbf{comprehensive data processing pipelines} using Apache Spark and modern data formats, implementing best practices for \textbf{large-scale data management}
+            \item \textbf{Collaborated with research stakeholders} to identify data science opportunities, effectively communicating complex analytical findings to academic supervisors
+        \end{itemize}
+    \end{onecolentry}
+
+    \vspace{0.1 cm}
+
+    \begin{twocolentry}{\textit{Jul 21 – Jul 22}}
+        \textbf{Data Scientist}
+        
+        \textit{Google via DKSH Smollan}
+    \end{twocolentry}
+    \begin{onecolentry}
+        \begin{itemize}
+            \item Developed automated data collection systems for \textbf{pricing analysis across 100+ products and 25 global markets}, implementing scalable web scraping and data processing solutions
+            \item Achieved \textbf{50\% performance improvement} in dashboard systems through Google BigQuery optimization and cloud-based analytics infrastructure
+            \item Built interactive \textbf{business intelligence dashboards} using Looker Studio, providing data-driven insights for market trend analysis and strategic decision-making
+            \item \textbf{Led cross-functional collaboration} with 5 junior analysts, managing project deliverables and ensuring quality standards for global stakeholder reporting
+        \end{itemize}
+    \end{onecolentry}
+
+    \section{Projects}
+    \begin{twocolentry}{\textit{2023 - 2024}}
+        \textbf{Commodity Trading Strategy with Alternative Weather Data}
+    \end{twocolentry}
+    \begin{onecolentry}
+        \begin{itemize}
+            \item Developed \textbf{quantitative trading strategy} integrating weather data with traditional technical analysis for coffee commodity markets, demonstrating practical application of \textbf{alternative data in financial analytics}
+            \item Implemented \textbf{comprehensive risk management framework} with position sizing based on weather anomalies, technical indicators (MACD, RSI, Bollinger Bands), and volatility measures improving strategy robustness
+        \end{itemize}
+    \end{onecolentry}
+
+    \begin{twocolentry}{\textit{Oct 24 – Dec 24}}
+        \textbf{ML-Powered Recommendation System}
+    \end{twocolentry}
+    \begin{onecolentry}
+        \begin{itemize}
+            \item Built recommendation engine using advanced NLP techniques (TF-IDF, fine-tuned SBERT), achieving \textbf{78.9\% accuracy and F1 score of 79.64\%} with efficient vector database implementation (LanceDB)
+        \end{itemize}
+    \end{onecolentry}
+
+    \begin{twocolentry}{}
+        \textbf{Financial Risk Analytics: Fraud Detection}
+    \end{twocolentry}
+    \begin{onecolentry}
+        \begin{itemize}
+            \item Developed \textbf{classification model} for fraud detection using logistic regression and SMOTE sampling, achieving \textbf{78\% ROC AUC score} with advanced feature engineering including weight of evidence and information value calculations
+        \end{itemize}
+    \end{onecolentry}
+
+    \section{Publications}
+    \begin{twocolentry}{\textit{Jul 22 – Aug 23}}
+        \textbf{Deep Reinforcement Learning based Intelligent Traffic Control}
+        
+        \textit{First authored and presented at IEEE TENSYMP 2023 conference (Canberra, Australia)}
+    \end{twocolentry}
+    
+    \begin{twocolentry}{\textit{Jul 21 – Oct 22}}
+        \textbf{Deep Reinforcement Learning for Automated Stock Trading}
+        
+        \textit{Second authored and presented at 26th International Symposium on Methodologies for Intelligent Systems (Cosenza, Italy)}
+    \end{twocolentry}
+
+    \section{Education}
+    \begin{twocolentry}{\textit{Sep 23 – May 25}}
+        \textbf{Rutgers University – New Brunswick, New Jersey}
+        
+        \textit{Master of Science in Data Science, GPA 3.8/4}
+    \end{twocolentry}
+    \begin{twocolentry}{\textit{Aug 19 – Jun 23}}
+        \textbf{Sardar Patel Institute of Technology – Mumbai, India}
+        
+        \textit{Bachelor of Technology in Electronics Engineering, Minor in Computer Engineering, GPA: 8.81/10}
+    \end{twocolentry}
+
+\end{document}

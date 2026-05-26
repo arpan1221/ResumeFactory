@@ -1,0 +1,202 @@
+\documentclass[10.75pt, letterpaper]{article}
+
+% Use existing template packages and settings
+\usepackage[ignoreheadfoot, top=0.25 cm, bottom=0 cm, left=0.5 cm, right=0.5 cm, footskip=1.0 cm]{geometry}
+\usepackage{titlesec}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage[dvipsnames]{xcolor}
+\definecolor{primaryColor}{RGB}{0, 79, 144}
+\usepackage{enumitem}
+\usepackage{fontawesome5}
+\usepackage{amsmath}
+\usepackage[pdftitle={Ganesharpan Annajirao Nookala's CV}, pdfauthor={Ganesharpan Annajirao Nookala}, pdfcreator={LaTeX}, colorlinks=true, urlcolor=primaryColor]{hyperref}
+\usepackage{setspace}
+\setstretch{0.9}
+\usepackage[pscoord]{eso-pic}
+\usepackage{calc}
+\usepackage{bookmark}
+\usepackage{lastpage}
+\usepackage{changepage}
+\usepackage{paracol}
+\usepackage{ifthen}
+\usepackage{needspace}
+\usepackage{iftex}
+
+\ifPDFTeX
+    \input{glyphtounicode}
+    \pdfgentounicode=1
+    \usepackage[utf8]{inputenc}
+    \usepackage{lmodern}
+\fi
+
+% Settings
+\AtBeginEnvironment{adjustwidth}{\partopsep0pt}
+\pagestyle{empty}
+\setcounter{secnumdepth}{0}
+\setlength{\parindent}{0pt}
+\setlength{\topskip}{0pt}
+\setlength{\columnsep}{0cm}
+
+\makeatletter
+\let\ps@customFooterStyle\ps@plain
+\patchcmd{\ps@customFooterStyle}{\thepage}{\color{gray}\textit{}}{}{}
+\makeatother
+\pagestyle{customFooterStyle}
+
+\titleformat{\section}{\needspace{4\baselineskip}\bfseries\large}{}{0pt}{}[\vspace{1pt}\titlerule]
+\titlespacing{\section}{-1pt}{0.3 cm}{0.2 cm}
+
+\renewcommand\labelitemi{$\circ$}
+\newenvironment{highlights}{\begin{itemize}[topsep=0.10 cm, parsep=0.10 cm, partopsep=0pt, itemsep=0pt, leftmargin=0.4 cm + 10pt]}{\end{itemize}}
+
+\newenvironment{onecolentry}{\begin{adjustwidth}{0.2 cm + 0.00001 cm}{0.2 cm + 0.00001 cm}}{\end{adjustwidth}}
+
+\newenvironment{twocolentry}[2][]{\onecolentry \def\secondColumn{#2} \setcolumnwidth{\fill, 4.5 cm} \begin{paracol}{2}}{\switchcolumn \raggedleft \secondColumn \end{paracol} \endonecolentry}
+
+\newenvironment{header}{\setlength{\topsep}{0pt}\par\kern\topsep\centering\linespread{1.5}}{\par\kern\topsep}
+
+\let\hrefWithoutArrow\href
+\renewcommand{\href}[2]{\hrefWithoutArrow{#1}{\ifthenelse{\equal{#2}{}}{ }{#2 }\raisebox{.15ex}{\footnotesize \faExternalLink*}}}
+
+\begin{document}
+    \newcommand{\AND}{\unskip \cleaders\copy\ANDbox\hskip\wd\ANDbox \ignorespaces}
+    \newsavebox\ANDbox
+    \sbox\ANDbox{}
+
+    \begin{header}
+        \textbf{\fontsize{16 pt}{16 pt}\selectfont Ganesharpan Annajirao Nookala}
+
+        \vspace{0.15 cm}
+
+        \normalsize
+        \mbox{{\color{black}\footnotesize\faMapMarker*}\hspace*{0.13cm}New York, NY}%
+        \kern 0.25 cm%
+        \AND%
+        \kern 0.25 cm%
+        \mbox{\hrefWithoutArrow{mailto:arpan.nookala@rutgers.edu}{\color{black}{\footnotesize\faEnvelope[regular]}\hspace*{0.13cm}arpan.nookala@rutgers.edu}}%
+        \kern 0.25 cm%
+        \AND%
+        \kern 0.25 cm%
+        \mbox{\hrefWithoutArrow{tel:+1-732-470-6390}{\color{black}{\footnotesize\faPhone*}\hspace*{0.13cm}+1 732-470-6390}}%
+        \kern 0.25 cm%
+        \AND%
+        \kern 0.25 cm%
+        \mbox{\href{https://www.linkedin.com/in/arpan-nookala/}{\color{black}{\footnotesize\faLinkedinIn}\hspace*{0.13cm}LinkedIn}}%
+        \kern 0.25 cm%
+        \AND%
+        \kern 0.25 cm%
+        \mbox{\href{https://github.com/arpannookala12}{\color{black}{\footnotesize\faGithub}\hspace*{0.13cm}GitHub}}%
+        \kern 0.25 cm%
+        \AND%
+        \kern 0.25 cm%
+        \mbox{\href{https://v0-lego-f1-portfolio.vercel.app/}{\color{black}{\footnotesize\faGlobe}\hspace*{0.13cm}Portfolio}}%
+    \end{header}
+
+    \section{Technical Skills}
+    \begin{onecolentry}
+    \textbf{Programming \& Software Development:} Python, C++ (Learning), Java, JavaScript, Object-Oriented Programming, Software Engineering Principles, Code Quality \& Testing \\
+    \textbf{System Architecture \& Performance:} GPU Computing, High-Performance Computing, Performance Optimization, System Profiling, Distributed Computing, Apache Spark \\
+    \textbf{Development Tools \& Platforms:} Docker, Kubernetes, Linux, Git/GitHub, CI/CD, Debugging Tools, Source Code Control, Development Processes \\
+    \textbf{AI/ML \& GPU Technologies:} PyTorch, TensorFlow, HuggingFace Transformers, ROCm (Learning), GPU Programming Concepts, Multi-Agent Systems \\
+    \textbf{Cloud \& Infrastructure:} Google Cloud (Functions, BigQuery, Kubernetes Engine), AWS, Microservices Architecture, REST APIs, Database Management
+    \end{onecolentry}
+
+    \section{Experience}
+    \begin{twocolentry}{\textit{Feb 24 - Present}}
+        \textbf{Data Science \& Machine Learning Analyst}
+        
+        \textit{Rutgers Urban and Civic Informatics Laboratory}
+    \end{twocolentry}
+    \begin{onecolentry}
+    \begin{itemize}
+        \item \textbf{Delivered strategic insights} through comprehensive data analysis across \textbf{40,000+ geographic regions}, developing predictive models that improved decision-making accuracy by \textbf{11.7 percentage points} for policy and business applications
+        \item \textbf{Conducted advanced campaign measurement and ROI analysis} using Python, SQL, and statistical modeling techniques, processing TB-scale datasets to identify key performance drivers and optimization opportunities
+        \item \textbf{Built automated reporting systems} achieving \textbf{6x performance improvement} through algorithm optimization, enabling real-time tracking and monitoring of key business metrics across multiple stakeholder groups
+        \item \textbf{Collaborated with senior leadership and functional partners} to assess project feasibility, ensure data integrity, and provide actionable recommendations during periods of organizational change and strategic planning
+        \item \textbf{Developed innovative visual analytics solutions} translating complex statistical findings into compelling case studies and executive dashboards, supporting data-driven decision making across diverse business functions
+        \item \textbf{Led end-to-end project delivery} with full accountability, managing multiple concurrent initiatives while maintaining high data quality standards and meeting tight deadlines in fast-paced environment
+    \end{itemize}
+    \end{onecolentry}
+
+    \vspace{0.2 cm}
+
+    \begin{twocolentry}{\textit{Jul 21 – Jul 22}}
+        \textbf{Data Scientist}
+        
+        \textit{Google via DKSH Smollan}
+    \end{twocolentry}
+    \begin{onecolentry}
+        \begin{itemize}
+        \item \textbf{Drove strategic business growth} through comprehensive market analysis of \textbf{100+ consumer products} across global markets, building automated data pipelines and campaign measurement frameworks
+        \item \textbf{Led cross-functional team of 5 analysts} in high-pressure environment, delivering marketing analytics and ROI analysis that directly supported acquisition strategy and product positioning decisions
+        \item \textbf{Optimized business performance by 50\%} through data-driven insights and statistical analysis, implementing automated quality control systems that ensured 99.9\% data accuracy for executive reporting
+        \item \textbf{Built comprehensive campaign measurement systems} tracking customer acquisition metrics and conversion rates, providing actionable insights that influenced product launch strategies and marketing investments
+        \item \textbf{Established strong stakeholder partnerships} with marketing teams and senior leadership, translating complex analytical findings into clear business recommendations and strategic guidance
+    \end{itemize}
+    \end{onecolentry}
+
+    \section{Projects}
+    \begin{twocolentry}{\textit{Dec 24 - Present}}
+        \textbf{Advanced Analytics and Insights Platform}
+    \end{twocolentry}
+    \begin{onecolentry}
+        \begin{itemize}
+        \item \textbf{Developing customer-focused analytics solution} using multi-agent AI systems and advanced statistical methods, designed to enhance business intelligence and campaign measurement capabilities
+        \item \textbf{Implementing real-time performance tracking} with comprehensive monitoring and quality assurance, ensuring reliable delivery of actionable insights for strategic decision-making
+    \end{itemize}
+    \end{onecolentry}
+
+    \vspace{0.15 cm}
+
+    \begin{twocolentry}{\textit{Oct 24 – Dec 24}}
+        \textbf{Customer Recommendation and Analytics Engine}
+    \end{twocolentry}
+    \begin{onecolentry}
+        \begin{itemize}
+        \item \textbf{Built sophisticated customer analytics system} achieving \textbf{78.9\% accuracy} in customer segmentation and recommendation delivery, processing 10,000+ customer interactions with optimized response times
+        \item \textbf{Optimized campaign performance} through advanced statistical modeling and A/B testing methodologies, enabling data-driven marketing decisions and improved customer acquisition strategies
+    \end{itemize}
+    \end{onecolentry}
+
+    \section{Publications \& Research}
+    \begin{twocolentry}{\textit{Aug 23}}
+    \textbf{Deep Reinforcement Learning for Traffic Optimization \href{https://doi.org/10.1109/TENSYMP55890.2023.10223639}{Publication Link}}
+    \end{twocolentry}
+    \begin{onecolentry}
+        \textit{First authored at IEEE TENSYMP 2023 - Applied advanced analytics and statistical modeling for performance optimization}
+    \end{onecolentry}
+    
+    \vspace{0.1 cm}
+    \begin{twocolentry}{\textit{Oct 22}}
+    \textbf{Machine Learning for Financial Market Analysis \href{https://link.springer.com/chapter/10.1007/978-3-031-16564-1_18}{Publication Link}}
+    \end{twocolentry}
+    \begin{onecolentry}
+        \textit{Co-authored at International Symposium on Intelligent Systems - Financial analytics and predictive modeling applications}
+    \end{onecolentry}
+
+    \section{Education}
+    \begin{twocolentry}{\textit{Sep 23 – May 25}}
+        \textbf{Rutgers University – New Brunswick, New Jersey}
+        
+        \textit{Master of Science in Data Science, GPA 3.8/4}
+    \end{twocolentry}
+    \begin{onecolentry}
+        \textit{Relevant Coursework: Statistical Methods, Marketing Analytics, Financial Modeling, Advanced Data Mining, Business Intelligence}
+    \end{onecolentry}
+    \vspace{0.1cm}
+    \begin{twocolentry}{\textit{Aug 19 – Jun 23}}
+        \textbf{Sardar Patel Institute of Technology – Mumbai, India}
+    \end{twocolentry}
+    \begin{onecolentry}
+        \textit{Bachelor of Technology in Electronics Engineering, Minor in Computer Engineering, GPA: 8.81/10}
+    \end{onecolentry}
+
+    \section{Additional Qualifications}
+    \begin{onecolentry}
+    \textbf{Project Management:} Experience managing multiple concurrent analytical projects and leading technical teams in fast-paced environments with minimal supervision \\
+    \textbf{Communication:} Proven track record presenting research findings at international conferences and delivering technical insights to diverse stakeholder groups \\
+    \textbf{Problem-Solving:} Strong analytical aptitude demonstrated through innovative algorithm optimization and novel approaches to complex data challenges
+    \end{onecolentry}
+
+\end{document}
