@@ -10,11 +10,13 @@ import asyncio
 import logging
 import re
 import uuid
+from pathlib import Path
 from typing import Annotated
 
 from fastapi import APIRouter, BackgroundTasks, Depends, Header, HTTPException, status
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, StreamingResponse
 
+from app import events
 from app.api.jobs import JobStore, get_job_store
 from app.config import Settings, get_settings
 from app.generation.orchestrator import run_pipeline
@@ -80,6 +82,32 @@ _ARTIFACT_ALLOWLIST = frozenset(
 )
 
 
+@router.get("/jobs/{job_id}/events", dependencies=[Depends(require_api_key)])
+async def stream_events(job_id: str) -> StreamingResponse:
+    """SSE stream of per-stage pipeline events for the live run view.
+
+    Replays history, then yields live events until a terminal stage. The
+    connection ends after `complete` or `failed` is emitted.
+
+    Registered before the catch-all /{filename} route so it isn't shadowed.
+    """
+    import json as _json
+    from collections.abc import AsyncIterator
+
+    async def gen() -> AsyncIterator[str]:
+        async for event in events.subscribe(job_id):
+            yield f"data: {_json.dumps(event, default=str)}\n\n"
+
+    return StreamingResponse(
+        gen(),
+        media_type="text/event-stream",
+        headers={
+            "cache-control": "no-cache",
+            "x-accel-buffering": "no",  # disable nginx/render buffering
+        },
+    )
+
+
 @router.get("/jobs/{job_id}/{filename}", dependencies=[Depends(require_api_key)])
 async def get_artifact(
     job_id: str,
@@ -87,7 +115,11 @@ async def get_artifact(
     settings: Settings = Depends(get_settings),
 ) -> FileResponse:
     """Serve a generated artifact file. Job_id must be a UUID; filename must
-    be in the allowlist — no traversal, no log files, no leaking other jobs."""
+    be in the allowlist — no traversal, no log files, no leaking other jobs.
+
+    Sets Content-Disposition so downloads land as
+    RESUME_GANESH_ARPAN_NOOKALA_<COMPANY>.pdf instead of resume.pdf.
+    """
     if not _UUID_RE.match(job_id):
         raise HTTPException(status.HTTP_400_BAD_REQUEST, detail="invalid job_id")
     if filename not in _ARTIFACT_ALLOWLIST:
@@ -95,7 +127,49 @@ async def get_artifact(
     path = settings.output_dir / job_id / filename
     if not path.exists() or not path.is_file():
         raise HTTPException(status.HTTP_404_NOT_FOUND, detail="artifact not found")
-    return FileResponse(path)
+    download_name = _download_filename(path, settings.output_dir / job_id / "metadata.json")
+    return FileResponse(path, filename=download_name)
+
+
+_FILENAME_PREFIXES = {
+    "resume.pdf":        "RESUME_GANESH_ARPAN_NOOKALA",
+    "resume.tex":        "RESUME_GANESH_ARPAN_NOOKALA",
+    "cover_letter.pdf":  "COVER_GANESH_ARPAN_NOOKALA",
+    "cover_letter.tex":  "COVER_GANESH_ARPAN_NOOKALA",
+    "answers.json":      "ANSWERS_GANESH_ARPAN_NOOKALA",
+    "bundle.zip":        "BUNDLE_GANESH_ARPAN_NOOKALA",
+}
+
+
+def _download_filename(path: Path, metadata_path: Path) -> str:
+    """Build the user-facing download filename per the project's convention."""
+    import json as _json
+
+    name = path.name
+    prefix = _FILENAME_PREFIXES.get(name)
+    if not prefix:
+        return name
+    company_slug = "UNKNOWN"
+    try:
+        if metadata_path.exists():
+            md = _json.loads(metadata_path.read_text(encoding="utf-8"))
+            raw = md.get("company") or md.get("classifier", {}).get("company") or ""
+            company_slug = _slug(raw) or "UNKNOWN"
+    except Exception:  # noqa: BLE001
+        pass
+    return f"{prefix}_{company_slug}{path.suffix}"
+
+
+def _slug(s: str) -> str:
+    """Conservative slug: uppercase, alnum + underscore only."""
+    out = []
+    for ch in s.upper():
+        if ch.isalnum():
+            out.append(ch)
+        elif ch in (" ", "-", "_", ".", "/"):
+            if out and out[-1] != "_":
+                out.append("_")
+    return "".join(out).strip("_")
 
 
 async def _run_job(job_id: str, payload: JobInput, store: JobStore) -> None:
@@ -105,4 +179,5 @@ async def _run_job(job_id: str, payload: JobInput, store: JobStore) -> None:
         store.update(job_id, result)
     except Exception as exc:  # noqa: BLE001
         log.exception("job %s failed", job_id)
+        events.publish(job_id, "failed", f"{type(exc).__name__}: {exc}")
         store.fail(job_id, str(exc))

@@ -6,12 +6,14 @@ app/generation/.
 
 from __future__ import annotations
 
+import asyncio
 import logging
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 
+from app import events
 from app.api import queue_routes, routes
 from app.config import get_settings
 from app.queue.poller import get_poller
@@ -31,6 +33,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     _configure_logging()
     log = logging.getLogger(__name__)
     log.info("resume-factory starting")
+    events.set_loop(asyncio.get_running_loop())
     worker = get_worker()
     poller = get_poller()
     await worker.start()

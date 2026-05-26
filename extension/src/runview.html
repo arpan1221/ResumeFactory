@@ -1,0 +1,44 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Resume Factory · Run view</title>
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      body.runview { max-width: 880px; margin: 0 auto; padding: 24px; }
+      .head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--border); margin-bottom: 12px; }
+      .head h1 { margin: 0; font-size: 16px; }
+      .head .meta { color: var(--muted); font-size: 12px; }
+      ol.events { list-style: none; margin: 0; padding: 0; }
+      .ev { display: grid; grid-template-columns: 80px 160px 1fr; gap: 12px; padding: 6px 0; border-bottom: 1px dashed var(--border); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
+      .ev .ts { color: var(--muted); }
+      .ev .stage { font-weight: 600; }
+      .ev .stage.complete { color: var(--ok); }
+      .ev .stage.failed { color: var(--error); }
+      .ev .stage.start, .ev .stage.classify, .ev .stage.retrieve, .ev .stage.generate, .ev .stage.fact_check, .ev .stage.faithfulness, .ev .stage.score, .ev .stage.refine, .ev .stage.compile_resume, .ev .stage.cover_letter, .ev .stage.questions, .ev .stage.persist { color: var(--accent); }
+      .ev .msg { word-break: break-word; }
+      .ev .data { color: var(--muted); font-size: 11px; margin-top: 2px; }
+      .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); margin-right: 6px; animation: pulse 1.4s infinite; }
+      .dot.idle { animation: none; background: var(--muted); }
+      .dot.done { animation: none; background: var(--ok); }
+      .dot.err { animation: none; background: var(--error); }
+      @keyframes pulse { 0% { opacity: 0.4; } 50% { opacity: 1; } 100% { opacity: 0.4; } }
+      .artifacts { margin-top: 16px; display: flex; gap: 8px; flex-wrap: wrap; }
+      .artifacts a { padding: 6px 10px; border: 1px solid var(--border); border-radius: 4px; }
+    </style>
+  </head>
+  <body class="runview">
+    <div class="head">
+      <div>
+        <span id="dot" class="dot"></span>
+        <h1 id="title">Run view</h1>
+        <div class="meta" id="meta"></div>
+      </div>
+      <div class="meta" id="elapsed">0s</div>
+    </div>
+    <div id="error" class="error" hidden></div>
+    <ol id="events" class="events"></ol>
+    <div id="artifacts" class="artifacts" hidden></div>
+    <script type="module" src="runview.js"></script>
+  </body>
+</html>

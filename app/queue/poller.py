@@ -110,23 +110,34 @@ class Poller:
             )
             return
 
+        # Fan out: each surviving job's post-generation tail (~60-90s of
+        # Anthropic calls + LaTeX compile) runs concurrently via to_thread,
+        # so a batch of N jobs no longer takes N * 90s end-to-end. The
+        # asyncio.to_thread inside _finish_job means each job gets its own
+        # worker thread; Anthropic's per-org rate limit caps real parallelism.
+        async def _one(job: qstore.QueueJob, outcome: Any) -> float:
+            outcome_type = getattr(outcome, "type", None)
+            try:
+                if outcome_type == "succeeded":
+                    return await self._finish_job(job, outcome.message)
+                err = _result_error_text(outcome)
+                await self._handle_failed_result(job, err)
+                return 0.0
+            except Exception as exc:  # noqa: BLE001
+                log.exception("job %s post-batch failed: %s", job.id, exc)
+                await self._store.update_job(job.id, status="failed", error=str(exc))
+                return 0.0
+
+        coros = []
         for entry in results_iter:
             job = by_custom.get(getattr(entry, "custom_id", None))
             if job is None:
                 log.warning("unknown custom_id %s in batch %s", entry.custom_id, batch.id)
                 continue
-            outcome = getattr(entry, "result", None)
-            outcome_type = getattr(outcome, "type", None)
-            try:
-                if outcome_type == "succeeded":
-                    cost = await self._finish_job(job, outcome.message)
-                    total_cost += cost
-                else:
-                    err = _result_error_text(outcome)
-                    await self._handle_failed_result(job, err)
-            except Exception as exc:  # noqa: BLE001
-                log.exception("job %s post-batch failed: %s", job.id, exc)
-                await self._store.update_job(job.id, status="failed", error=str(exc))
+            coros.append(_one(job, getattr(entry, "result", None)))
+        if coros:
+            costs = await asyncio.gather(*coros, return_exceptions=False)
+            total_cost = sum(costs)
 
         await self._store.update_batch(
             batch.id,

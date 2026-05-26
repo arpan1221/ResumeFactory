@@ -13,6 +13,7 @@ from __future__ import annotations
 import logging
 import time
 
+from app import events
 from app.agents import (
     application_questions,
     classifier,
@@ -51,12 +52,19 @@ def run_pipeline(job_id: str, payload: JobInput) -> JobResult:
     flags: list[str] = []
 
     log.info("[%s] pipeline start", job_id)
+    events.publish(job_id, "start", "pipeline starting",
+                   role=payload.role_title, company=payload.company)
 
     # ---- Stage 1: classify ----
+    events.publish(job_id, "classify", "classifying job description")
     cls = classifier.classify(payload.job_description, notes=payload.notes)
     log.info("[%s] archetype=%s confidence=%.2f", job_id, cls.archetype, cls.confidence)
+    events.publish(job_id, "classify_done", f"archetype={cls.archetype.value}",
+                   archetype=cls.archetype.value, confidence=cls.confidence,
+                   role_title=cls.role_title, company=cls.company)
 
     # ---- Stage 2: retrieve ----
+    events.publish(job_id, "retrieve", "retrieving experience chunks + scaffold")
     bundle = retriever.retrieve(cls, payload.job_description)
     log.info(
         "[%s] retrieval: scaffold=%s experience_chunks=%d",
@@ -64,9 +72,18 @@ def run_pipeline(job_id: str, payload: JobInput) -> JobResult:
         bundle.scaffold_resume_path,
         len(bundle.experience_chunks),
     )
+    scaffold = bundle.scaffold_resume_path or "none"
+    events.publish(job_id, "retrieve_done",
+                   f"{len(bundle.experience_chunks)} chunks, scaffold={scaffold}",
+                   experience_chunks=len(bundle.experience_chunks),
+                   scaffold=bundle.scaffold_resume_path)
 
     # ---- Stage 3: generate ----
+    events.publish(job_id, "generate", "generating first-pass resume (Sonnet)")
     resume = resume_generator.generate(payload, cls, bundle)
+    events.publish(job_id, "generate_done", "draft ready",
+                   tex_chars=len(resume.tex),
+                   bullets=len(resume.claim_map.mapping))
 
     return run_post_generation(
         job_id=job_id,
@@ -102,11 +119,29 @@ def run_post_generation(
         flags = []
 
     # ---- Stages 4-6: fact-check, faithfulness gate, score, conditionally refine ----
+    events.publish(job_id, "fact_check", "fact-checking claims against corpus")
     fc = fact_checker.check(resume, bundle)
     if fc.hard_failed:
+        events.publish(job_id, "failed", "prohibited claim detected",
+                       prohibited=fc.prohibited_claim_flags)
         raise FactCheckHardFail(fc.prohibited_claim_flags)
+    events.publish(job_id, "fact_check_done",
+                   f"passed={fc.passed} unsupported={len(fc.unsupported_claims)}",
+                   passed=fc.passed, unsupported=fc.unsupported_claims)
+
+    events.publish(job_id, "faithfulness", "running per-bullet faithfulness gate")
     faith = faithfulness.gate(resume, bundle)
+    events.publish(job_id, "faithfulness_done",
+                   f"checked={faith.bullets_checked} stripped={len(faith.stripped_bullet_ids)}",
+                   bullets_checked=faith.bullets_checked,
+                   stripped=faith.stripped_bullet_ids,
+                   tier2_calls=faith.tier2_calls)
+
+    events.publish(job_id, "score", "scoring ATS rubric")
     ats = scorer.score(payload.job_description, resume.tex, cls)
+    events.publish(job_id, "score_done", f"ats={ats.score}",
+                   ats=ats.score,
+                   missing_keywords=ats.missing_keywords)
     log.info(
         "[%s] pass-1: ats=%d fact_check_passed=%s unsupported=%d "
         "faith_checked=%d faith_stripped=%d tier2=%d",
@@ -127,6 +162,7 @@ def run_post_generation(
     )
     if needs_refine:
         log.info("[%s] running refinement pass", job_id)
+        events.publish(job_id, "refine", "running refinement pass")
         # Surface stripped bullets to the refinement as unsupported_claims so
         # the generator knows exactly what to drop or rephrase.
         merged_unsupported = list(fc.unsupported_claims) + [
@@ -156,12 +192,17 @@ def run_post_generation(
             fc.passed,
             len(faith.stripped_bullet_ids),
         )
+        events.publish(job_id, "refine_done",
+                       f"ats={ats.score} fc={fc.passed} stripped={len(faith.stripped_bullet_ids)}",
+                       ats=ats.score, fact_check_passed=fc.passed,
+                       stripped=faith.stripped_bullet_ids)
         if not faith.passed:
             flags.append(
                 f"faithfulness_stripped:{','.join(faith.stripped_bullet_ids)}"
             )
 
     # ---- Stage 7: compile resume ----
+    events.publish(job_id, "compile_resume", "compiling resume.tex with pdflatex")
     resume_compile = latex_compile.compile_with_page_check(
         tex_source=resume.tex,
         out_dir=settings.output_dir / job_id,
@@ -172,8 +213,13 @@ def run_post_generation(
     if resume_compile.page_count != 1:
         flags.append(f"resume_page_count_{resume_compile.page_count}")
         # Future: one trim refinement pass here. For v1 we flag and ship.
+    events.publish(job_id, "compile_resume_done",
+                   f"success={resume_compile.success} pages={resume_compile.page_count}",
+                   success=resume_compile.success,
+                   pages=resume_compile.page_count)
 
     # ---- Stage 8: cover letter ----
+    events.publish(job_id, "cover_letter", "generating cover letter (Sonnet)")
     cover_tex = cover_letter.generate(payload, cls, bundle, resume.tex)
     cover_compile = latex_compile.compile_with_page_check(
         tex_source=cover_tex,
@@ -183,10 +229,14 @@ def run_post_generation(
     )
     if not cover_compile.success:
         flags.append("cover_letter_compile_failed")
+    events.publish(job_id, "cover_letter_done",
+                   f"success={cover_compile.success}",
+                   success=cover_compile.success)
 
     # ---- Stage 9: application questions (conditional) ----
     answers = []
     if payload.questions:
+        events.publish(job_id, "questions", f"answering {len(payload.questions)} questions")
         answers = application_questions.answer(
             questions=payload.questions,
             payload=payload,
@@ -194,8 +244,11 @@ def run_post_generation(
             bundle=bundle,
             resume_tex=resume.tex,
         )
+        events.publish(job_id, "questions_done", f"{len(answers)} answers generated",
+                       answers=len(answers))
 
     # ---- Stage 10: persist and write back ----
+    events.publish(job_id, "persist", "writing artifacts to disk")
     paths = persist.save_artifacts(
         job_id=job_id,
         resume_tex=resume.tex,
@@ -217,6 +270,10 @@ def run_post_generation(
 
     if ats.missing_keywords:
         flags.append(f"missing_keywords:{','.join(ats.missing_keywords)}")
+
+    events.publish(job_id, "complete",
+                   f"done in {elapsed:.1f}s · ats={ats.score} quality={quality}",
+                   elapsed_s=elapsed, ats=ats.score, quality=quality, flags=flags)
 
     return JobResult(
         job_id=job_id,

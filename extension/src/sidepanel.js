@@ -66,11 +66,21 @@ function renderRow(job) {
       <a class="link" target="_blank" rel="noopener" data-action="pdf" data-id="${job.id}">resume.pdf</a>
       <a class="link" target="_blank" rel="noopener" data-action="cover" data-id="${job.id}">cover.pdf</a>
       <a class="link" target="_blank" rel="noopener" data-action="bundle" data-id="${job.id}">bundle.zip</a>
+      <a class="link" data-action="watch" data-id="${job.id}" href="#">watch</a>
       ${job.url ? `<a class="link" target="_blank" rel="noopener" href="${escape(job.url)}">JD source</a>` : ""}
     </div>
   `;
   li.querySelectorAll(".link[data-action]").forEach((a) => {
-    a.addEventListener("click", (e) => openArtifact(e, a.dataset.action, a.dataset.id));
+    a.addEventListener("click", (e) => {
+      if (a.dataset.action === "watch") {
+        e.preventDefault();
+        chrome.tabs.create({
+          url: chrome.runtime.getURL(`src/runview.html?id=${encodeURIComponent(a.dataset.id)}`),
+        });
+        return;
+      }
+      openArtifact(e, a.dataset.action, a.dataset.id);
+    });
   });
   return li;
 }
